@@ -177,6 +177,20 @@ func TestTokeniseOptions(t *testing.T) {
 	}
 }
 
+func TestMatchTimeout(t *testing.T) {
+	original := MatchTimeout
+	t.Cleanup(func() { MatchTimeout = original })
+	MatchTimeout = time.Millisecond
+	lexer := mustNewLexer(t, &Config{Name: "slow"}, Rules{"root": {{`(a+)+b`, Text, nil}}})
+	it, err := lexer.Tokenise(strings.Repeat("a", 64))
+	assert.NoError(t, err)
+	assert.Equal(t, time.Millisecond, lexer.rules["root"][0].Regexp.MatchTimeout)
+	assert.Panics(t, func() {
+		for range it {
+		}
+	})
+}
+
 func TestEnsureLFFunc(t *testing.T) {
 	tests := []struct{ in, out string }{
 		{in: "", out: ""},
