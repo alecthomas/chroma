@@ -13,7 +13,7 @@
       <rule pattern="\s+">
         <token type="Text"/>
       </rule>
-      <rule pattern="%.*\n">
+      <rule pattern="%.*(?:\n|$)">
         <token type="Comment"/>
       </rule>
       <rule words="receive after begin catch query case cond when let fun end try of if" suffix="\b">

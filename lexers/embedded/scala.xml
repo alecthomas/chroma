@@ -54,7 +54,7 @@
       <rule pattern="[^\S\n]+">
         <token type="Text"/>
       </rule>
-      <rule pattern="//.*?\n">
+      <rule pattern="//.*?(?:\n|$)">
         <token type="CommentSingle"/>
       </rule>
       <rule pattern="/\*">
@@ -176,7 +176,7 @@
         </bygroups>
         <pop depth="1"/>
       </rule>
-      <rule pattern="//.*?\n">
+      <rule pattern="//.*?(?:\n|$)">
         <token type="CommentSingle"/>
         <pop depth="1"/>
       </rule>
@@ -242,7 +242,7 @@
         <token type="Operator"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="//.*?\n">
+      <rule pattern="//.*?(?:\n|$)">
         <token type="CommentSingle"/>
         <pop depth="1"/>
       </rule>
