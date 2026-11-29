@@ -20,10 +20,10 @@ jobs:
     timeout-minutes: 10
     steps:
       # Without a ref, pull_request_target checks out the base branch, so this runs trusted code.
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: cashapp/activate-hermit@cea9af7913204a965fd488637a8d1811bba2e616 # v1
+      - uses: cashapp/activate-hermit@12a728b03ad41eace0f9abaf98a035e7e8ea2318 # ratchet:cashapp/activate-hermit@v1.1.4
       - name: Approve CI and enable auto-merge for eligible changes
         env:
           GH_TOKEN: ${{ github.token }}
