@@ -1,0 +1,9 @@
+[
+  {"type":"KeywordDeclaration","value":"class"},
+  {"type":"Text","value":" "},
+  {"type":"NameClass","value":"Foo"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"{"},
+  {"type":"Text","value":"\n    "},
+  {"type":"CommentSingle","value":"// comment at end of file"}
+]

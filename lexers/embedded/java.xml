@@ -19,7 +19,7 @@
       <rule pattern="[^\S\n]+">
         <token type="TextWhitespace" />
       </rule>
-      <rule pattern="(//.*?)(\n)">
+      <rule pattern="(//.*?)(\n|$)">
         <bygroups>
           <token type="CommentSingle" />
           <token type="TextWhitespace" />
