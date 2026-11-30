@@ -1,0 +1,16 @@
+char a = '\u0041', b = '\x41', c = '\'', d = 'e';
+char f = '\U00000041';
+string raw = """a "quoted" b""";
+string lines = """
+    first "line"
+    second ""line""
+    """;
+string four = """"three """ quotes"""";
+string interpolated = $"""{a} {b}""";
+string braces = $$"""{ "json": {{a}} }""";
+ReadOnlySpan<byte> utf8 = "text"u8, rawUtf8 = """text"""u8, verbatim = @"C:\"u8;
+int hex = 0xFF_FF, binary = 0b1010_0001;
+var unsigned = 0x1FUL + 1u + 2UL + 3LU + 4l;
+var money = 1.5m + 1_000.5M + 1e3f + 2.5e-1_0d + 5D;
+var range = list[1..5];
+var plain = "" + "text" + @"a ""b"" c" + $"{a}";
