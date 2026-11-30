@@ -1,0 +1,13 @@
+[
+  {"type":"Error","value":"\""},
+  {"type":"NameOther","value":"unfinished"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"KeywordDeclaration","value":"var"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"NameOther","value":"next"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Punctuation","value":"="},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralString","value":"\"escaped \\\"quote\\\" and trailing slash\\\\\""},
+  {"type":"TextWhitespace","value":"\n"}
+]
