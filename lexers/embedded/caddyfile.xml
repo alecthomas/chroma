@@ -10,9 +10,11 @@
       <rule pattern="(^|\s+)#.*\n">
         <token type="CommentSingle"/>
       </rule>
-      <rule pattern="^\s*(\{)\s*$">
+      <rule pattern="(^\s*)(\{)(\s*$)">
         <bygroups>
+          <token type="Text"/>
           <token type="Punctuation"/>
+          <token type="Text"/>
         </bygroups>
         <push state="globals"/>
       </rule>

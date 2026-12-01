@@ -116,6 +116,19 @@ func TestPlan9RCLoneBacktick(t *testing.T) {
 	}
 }
 
+func TestCaddyfileGlobalBlockIndentation(t *testing.T) {
+	lexer := lexers.Get("caddyfile")
+	for _, input := range []string{" {\n}\n", "\t{\n}\n", "  {  \n}\n"} {
+		it, err := lexer.Tokenise(input)
+		assert.NoError(t, err)
+		var b strings.Builder
+		for _, token := range slices.Collect(it) {
+			b.WriteString(token.Value)
+		}
+		assert.Equal(t, input, b.String())
+	}
+}
+
 func TestGet(t *testing.T) {
 	t.Run("ByName", func(t *testing.T) {
 		assert.True(t, lexers.Get("xml") == lexers.GlobalLexerRegistry.Get("XML"))
