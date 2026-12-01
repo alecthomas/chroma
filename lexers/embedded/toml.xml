@@ -25,6 +25,9 @@
       <rule pattern="\d{2}:\d{2}(:\d{2}(\.\d+)?)?">
         <token type="LiteralDate"/>
       </rule>
+      <rule pattern="[+-]?[0-9](?:_?[0-9])*(?:\.[0-9](?:_?[0-9])*)?[eE][+-]?[0-9](?:_?[0-9])*(?=[ \t]*(?:[#,\]}]|\r?$))">
+        <token type="LiteralNumberFloat"/>
+      </rule>
       <rule pattern="[+-]?[0-9](_?\d)*\.\d+">
         <token type="LiteralNumberFloat"/>
       </rule>
