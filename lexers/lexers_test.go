@@ -116,6 +116,23 @@ func TestPlan9RCLoneBacktick(t *testing.T) {
 	}
 }
 
+func TestDevicetreeStatusSemicolon(t *testing.T) {
+	lexer := lexers.Get("devicetree")
+	for _, input := range []string{
+		"/ {\n\tstatus = \"ok\";\n};\n",
+		"/ {\n\tstatus = \"okay\";\n};\n",
+		"/ {\n\tstatus = \"custom-value\";\n};\n",
+	} {
+		it, err := lexer.Tokenise(input)
+		assert.NoError(t, err)
+		var b strings.Builder
+		for _, token := range slices.Collect(it) {
+			b.WriteString(token.Value)
+		}
+		assert.Equal(t, input, b.String())
+	}
+}
+
 func TestGet(t *testing.T) {
 	t.Run("ByName", func(t *testing.T) {
 		assert.True(t, lexers.Get("xml") == lexers.GlobalLexerRegistry.Get("XML"))
