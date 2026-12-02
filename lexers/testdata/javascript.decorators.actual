@@ -1,0 +1,10 @@
+@sealed
+@registry.register("widget")
+export class Widget {
+  @observable count = 0;
+  @action.bound
+  increment() { this.count++; }
+  @memoize() get total() { return this.count * 2; }
+  @log_calls static create() { return new Widget(); }
+}
+const email = "user@example.com";
