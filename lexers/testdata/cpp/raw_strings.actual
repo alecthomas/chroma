@@ -1,0 +1,9 @@
+auto narrow = R"label(he said "hello"
+wrong)different"
+next line)label";
+auto utf8 = u8R"label(he said "hello"
+next line)label";
+auto utf16 = uR"(he said "hello")";
+auto utf32 = UR"abcdefghijklmnop(he said "hello")abcdefghijklmnop";
+auto wide = LR"(he said "hello")";
+int after = 42;

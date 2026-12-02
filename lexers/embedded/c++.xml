@@ -136,7 +136,7 @@
       <rule pattern="\[\[.+\]\]">
         <token type="NameAttribute"/>
       </rule>
-      <rule pattern="(R)(&#34;)([^\\()\s]{,16})(\()((?:.|\n)*?)(\)\3)(&#34;)">
+      <rule pattern="((?:u8|u|U|L)?R)(&#34;)([^\\()\s]{0,16})(\()((?:.|\n)*?)(\)\3)(&#34;)">
         <bygroups>
           <token type="LiteralStringAffix"/>
           <token type="LiteralString"/>
