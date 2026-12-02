@@ -1,0 +1,24 @@
+interface Node {
+  id: ID!
+}
+
+type User implements Node & Entity {
+  id: ID!
+}
+
+type Post implements & Node & Entity @key(fields: "id") {
+  id: ID!
+}
+
+union SearchResult = User | Post
+
+union Media @tag(name: "media") =
+  | Photo
+  # comment between members
+  | Video
+
+extend union SearchResult = Comment
+
+type Query {
+  me: User
+}
