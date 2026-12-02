@@ -1,0 +1,27 @@
+.card {
+  color: red;
+
+  &:hover {
+    color: blue;
+  }
+
+  > .title, a:focus-visible {
+    font-weight: bold
+  }
+
+  content: "{";
+
+  @media (width > 600px) {
+    padding: 0;
+
+    .icon { margin: 1px; }
+  }
+}
+
+@media screen {
+  a:hover { color: red; }
+}
+
+@font-face {
+  font-family: "Example";
+}
