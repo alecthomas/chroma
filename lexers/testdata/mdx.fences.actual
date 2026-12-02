@@ -21,3 +21,11 @@ const x = 1
 `````
 
 After *em*.
+
+``` js
+const spaced = 1
+```
+
+~~~	js
+const tabbed = 2
+~~~~~
