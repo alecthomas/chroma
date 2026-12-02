@@ -95,21 +95,73 @@ func TestFileReason(t *testing.T) {
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			pr := &pullRequest{mergeBase: "base", head: "head", content: func(_ context.Context, path, ref string) (string, error) {
-				switch {
-				case ref == "head":
-					return test.head, nil
-				case lexerPath.MatchString(path):
-					return baseLexer, nil
-				case stylePath.MatchString(path):
-					return baseStyle, nil
-				default:
-					return "", fmt.Errorf("unexpected fetch of %s at %s", path, ref)
-				}
-			}}
-			actual, err := pr.fileReason(t.Context(), test.status, test.path)
+			actual, err := fakePullRequest(test.head).fileReason(t.Context(), test.status, test.path)
 			assert.NoError(t, err)
 			assert.Equal(t, test.expected, actual)
 		})
 	}
+}
+
+func TestReviewGoTests(t *testing.T) {
+	syntaxChange := strings.Replace(baseLexer, `pattern="x"`, `pattern="y"`, 1)
+	configChange := strings.Replace(baseLexer, "<alias>real</alias>", "<alias>python</alias>", 1)
+	tests := []struct {
+		name     string
+		head     string
+		files    []changedFile
+		expected []string
+	}{
+		{
+			name: "SyntaxChangeWithModifiedTest",
+			head: syntaxChange,
+			files: []changedFile{
+				{Status: "modified", Filename: "lexers/embedded/real.xml"},
+				{Status: "modified", Filename: "lexers/real_test.go"},
+				{Status: "modified", Filename: "lexers/real.go"},
+			},
+			expected: []string{"lexers/real_test.go"},
+		},
+		{
+			name: "ConfigChangeWithTest",
+			head: configChange,
+			files: []changedFile{
+				{Status: "modified", Filename: "lexers/embedded/real.xml"},
+				{Status: "added", Filename: "lexers/real_test.go"},
+			},
+		},
+		{
+			name: "SyntaxChangeWithRemovedTest",
+			head: syntaxChange,
+			files: []changedFile{
+				{Status: "modified", Filename: "lexers/embedded/real.xml"},
+				{Status: "removed", Filename: "lexers/real_test.go"},
+			},
+		},
+		{
+			name:  "TestWithoutLexerChange",
+			files: []changedFile{{Status: "added", Filename: "lexers/real_test.go"}},
+		},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			_, actual, err := fakePullRequest(test.head).review(t.Context(), test.files)
+			assert.NoError(t, err)
+			assert.Equal(t, test.expected, actual)
+		})
+	}
+}
+
+func fakePullRequest(head string) *pullRequest {
+	return &pullRequest{mergeBase: "base", head: "head", content: func(_ context.Context, path, ref string) (string, error) {
+		switch {
+		case ref == "head":
+			return head, nil
+		case lexerPath.MatchString(path):
+			return baseLexer, nil
+		case stylePath.MatchString(path):
+			return baseStyle, nil
+		default:
+			return "", fmt.Errorf("unexpected fetch of %s at %s", path, ref)
+		}
+	}}
 }

@@ -114,30 +114,40 @@ func (pr *pullRequest) ineligibleReasons(ctx context.Context, baseSHA string, ch
 	if len(files) != changedFiles {
 		return []string{fmt.Sprintf("only %d of %d changed files could be listed", len(files), changedFiles)}, nil
 	}
-	var goTests, reasons []string
-	for _, file := range files {
-		if file.Status == "added" && strings.HasSuffix(file.Filename, "_test.go") {
-			goTests = append(goTests, file.Filename)
-			continue
+	reasons, goTests, err := pr.review(ctx, files)
+	if err != nil {
+		return nil, err
+	}
+	if len(goTests) > 0 {
+		if err := pr.commentOnGoTests(ctx, goTests); err != nil {
+			return nil, err
 		}
+	}
+	return reasons, nil
+}
+
+// review returns why files are ineligible, and the Go tests to flag if a lexer's syntax also changed.
+func (pr *pullRequest) review(ctx context.Context, files []changedFile) (reasons, goTests []string, err error) {
+	syntaxChanged := false
+	for _, file := range files {
 		reason, err := pr.fileReason(ctx, file.Status, file.Filename)
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 		if reason != "" {
 			reasons = append(reasons, reason)
 		}
+		switch {
+		case strings.HasSuffix(file.Filename, "_test.go") && file.Status != "removed":
+			goTests = append(goTests, file.Filename)
+		case lexerPath.MatchString(file.Filename) && reason == "":
+			syntaxChanged = true
+		}
 	}
-	if len(goTests) == 0 || len(reasons) > 0 {
-		return reasons, nil
+	if !syntaxChanged {
+		goTests = nil
 	}
-	if err := pr.commentOnGoTests(ctx, goTests); err != nil {
-		return nil, err
-	}
-	for _, path := range goTests {
-		reasons = append(reasons, path+" adds a Go test")
-	}
-	return reasons, nil
+	return reasons, goTests, nil
 }
 
 type changedFile struct {
@@ -233,9 +243,9 @@ func (pr *pullRequest) commentOnGoTests(ctx context.Context, paths []string) err
 	}
 	body := &strings.Builder{}
 	body.WriteString(goTestsMarker + "\n" +
-		"Lexer and style changes should be tested with `lexers/testdata` files, not Go tests. " +
+		"If the lexer change is syntax only, test it with the data-driven `lexers/testdata` files, not Go tests. " +
 		"Add a `.actual` input, generate its `.expected` output with " +
-		"`RECORD=true go test ./lexers`, and remove:\n\n")
+		"`RECORD=true go test ./lexers`, and remove the changes to:\n\n")
 	for _, path := range paths {
 		fmt.Fprintf(body, "- `%s`\n", path)
 	}
