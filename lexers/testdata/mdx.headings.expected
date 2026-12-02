@@ -14,5 +14,17 @@
   {"type":"Text","value":"\nParagraph\n\n"},
   {"type":"GenericSubheading","value":"---\n"},
   {"type":"Text","value":"\nParagraph\n\n"},
-  {"type":"GenericSubheading","value":"___\n"}
+  {"type":"GenericSubheading","value":"___\n"},
+  {"type":"Text","value":"\n"},
+  {"type":"GenericHeading","value":"One-space level one\n ===\n"},
+  {"type":"Text","value":"\n"},
+  {"type":"GenericSubheading","value":"One-space level two\n ---\n"},
+  {"type":"Text","value":"\n"},
+  {"type":"GenericHeading","value":"Two-space level one\n  ===\n"},
+  {"type":"Text","value":"\n"},
+  {"type":"GenericSubheading","value":"Two-space level two\n  ---\n"},
+  {"type":"Text","value":"\n"},
+  {"type":"GenericHeading","value":"Three-space level one\n   ===\n"},
+  {"type":"Text","value":"\n"},
+  {"type":"GenericSubheading","value":"Three-space level two\n   ---\n"}
 ]

@@ -24,3 +24,21 @@ Paragraph
 Paragraph
 
 ___
+
+One-space level one
+ ===
+
+One-space level two
+ ---
+
+Two-space level one
+  ===
+
+Two-space level two
+  ---
+
+Three-space level one
+   ===
+
+Three-space level two
+   ---
