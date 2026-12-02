@@ -377,29 +377,18 @@ func selexer(path, contents string) (lexer chroma.Lexer, err error) {
 		return lexers.Analyse(contents), nil
 	}
 
-	if lexer := lexers.Get(cli.Lexer); lexer != nil {
-		return lexer, nil
+	builtin := lexers.Get(cli.Lexer)
+	if builtin != nil && !strings.EqualFold(filepath.Ext(cli.Lexer), ".xml") {
+		return builtin, nil
 	}
 
 	_, err = os.Stat(cli.Lexer)
 	if errors.Is(err, os.ErrNotExist) {
-		return nil, nil
+		return builtin, nil
 	} else if err != nil {
 		return nil, err
 	}
-	cwd, err := os.Getwd()
-	if err != nil {
-		return nil, err
-	}
-	absPath, err := filepath.Abs(cli.Lexer)
-	if err != nil {
-		return nil, err
-	}
-	path, err = filepath.Rel(cwd, absPath)
-	if err != nil {
-		return nil, err
-	}
-	lexer, err = chroma.NewXMLLexer(os.DirFS("."), path)
+	lexer, err = chroma.NewXMLLexer(os.DirFS(filepath.Dir(cli.Lexer)), filepath.Base(cli.Lexer))
 	if err != nil {
 		return nil, err
 	}
