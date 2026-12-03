@@ -1,0 +1,20 @@
+hex_upper: 0xABCD
+hex_mixed: 0xAbCd
+exponent_upper: 1.2E+3
+exponent_integer: 1E3
+infinity_title: .Inf
+infinity_upper: .INF
+infinity_negative: -.Inf
+infinity_positive: +.INF
+nan_mixed: .NaN
+nan_upper: .NAN
+lowercase_controls: [0xabcd, 1.2e+3, .inf, .nan, 0o17, -12]
+flow_controls: [0xABCD, 1E3, -.Inf, .NAN]
+comment_control: 0xABCD # a comment
+quoted_controls: ["0xABCD", '1E3', ".INF", '.NaN']
+uppercase_prefix: 0XABCD
+hex_suffix: 0xABCDsuffix
+exponent_suffix: 1E3suffix
+infinity_suffix: .INFsuffix
+invalid_infinity_case: .iNF
+invalid_nan_case: .nAn
