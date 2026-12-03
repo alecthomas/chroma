@@ -1,0 +1,22 @@
+[
+  {"type":"Name","value":"tuple"},
+  {"type":"Punctuation","value":"."},
+  {"type":"LiteralNumberInteger","value":"0"},
+  {"type":"Punctuation","value":"."},
+  {"type":"LiteralNumberInteger","value":"1"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"Name","value":"tuple"},
+  {"type":"Punctuation","value":"."},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralNumberInteger","value":"0"},
+  {"type":"Punctuation","value":"."},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralNumberInteger","value":"1"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"LiteralNumberFloat","value":"0.1"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"LiteralNumberInteger","value":"0"},
+  {"type":"Operator","value":".."},
+  {"type":"LiteralNumberInteger","value":"1"},
+  {"type":"TextWhitespace","value":"\n"}
+]

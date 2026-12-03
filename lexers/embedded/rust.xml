@@ -311,6 +311,13 @@
       <rule pattern="\.\.=?">
         <token type="Operator"/>
       </rule>
+      <rule pattern="(\.)(\s*)([0-9]+)">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="TextWhitespace"/>
+          <token type="LiteralNumberInteger"/>
+        </bygroups>
+      </rule>
       <rule pattern="[{}()\[\],.;]">
         <token type="Punctuation"/>
       </rule>
