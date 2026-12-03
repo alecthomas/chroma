@@ -1,0 +1,9 @@
+val a = """He said "hi""""
+val b = $$"""{"name": "$$name", "cost": "$9.99"}"""
+val c = "${items.joinToString { it.name }} done"
+val d = $$"price: $9.99 for $$item and $${cost + 1}"
+val e = """
+  ${list.map { x -> "${x.name}" }.joinToString()}
+"""
+val f = """"quoted""""
+val g = 1
