@@ -1,0 +1,8 @@
+const id = <T,>(x: T) => x;
+const withDefault = <T = string>(x: T) => x;
+const nested = <T = Record<string, unknown>>(x: T): T => x;
+const bounded = <T extends unknown[]>(x: T) => x[0];
+const constParam = <const T extends readonly string[]>(x: T) => x;
+const pair = async <K, V = K>(k: K, v: V) => [k, v];
+const element = <Item key={id} />;
+const child = <T>text</T>;
