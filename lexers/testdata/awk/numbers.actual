@@ -1,0 +1,13 @@
+BEGIN {
+	big = 1e5
+	half = .5
+	tiny = 1.5e-3
+	huge = 2E+10
+	whole = 1.
+	sci = 1.e3
+	hex = 0X1F + 0x1f
+	print big, half, tiny, huge, whole, sci, hex
+	e = 7
+	f = "f"
+	print 1e, 1.5f
+}
