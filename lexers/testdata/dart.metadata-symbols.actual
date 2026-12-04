@@ -1,0 +1,14 @@
+@override
+Widget build(BuildContext context) => const Text('hi');
+
+@Deprecated('Use bar instead')
+@pkg.Annotation.named(1)
+void foo() {}
+
+final a = #foo;
+final b = #foo.bar.baz;
+final ops = [#+, #-, #unary-, #~/, #[], #[]=, #<<, #>>>, #<=, #==];
+
+final m = {'k': 1};
+final s = "${m['k']} and ${f({1: 2})} and ${[for (var x in xs) {x}]}.";
+final t = '''multi ${() { return {'a': 1}; }()} line''';
