@@ -1,0 +1,25 @@
+-module(literals).
+-export([numbers/0, strings/0]).
+
+numbers() ->
+    {1.5, -0.25, 2.0e-3, 6.022E23, 1_000.000_1, 1_000_000, 16#FF_FF, 2#1010, $a}.
+
+strings() ->
+    Plain = "a ~p~n",
+    Joined = "" "b",
+    Vanilla = ~"binary \"quoted\"",
+    Bin = ~b"caf\x{e9}",
+    Str = ~s{curly {braces\}},
+    Verbatim = ~B[\d+],
+    Re = ~S/^\s*$/,
+    Triple = """
+        Line "1"
+        Line "2"
+        """,
+    Sigil = ~B"""
+        \n stays verbatim
+        """,
+    More = """""
+        """"
+        """"",
+    {Plain, Joined, Vanilla, Bin, Str, Verbatim, Re, Triple, Sigil, More}.
