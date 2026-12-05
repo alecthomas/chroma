@@ -657,12 +657,73 @@ func StyleEntryToCSS(e chroma.StyleEntry) string {
 	return strings.Join(styles, "; ")
 }
 
+// splitDeclarations splits CSS declarations on semicolons, ignoring semicolons
+// inside quoted strings and parentheses (eg. data: URLs).
+func splitDeclarations(s string) []string {
+	var out []string
+	var quote byte
+	depth, start := 0, 0
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		switch {
+		case c == '\\':
+			i++
+		case quote != 0:
+			if c == quote {
+				quote = 0
+			}
+		case c == '"' || c == '\'':
+			quote = c
+		case c == '(':
+			depth++
+		case c == ')' && depth > 0:
+			depth--
+		case c == ';' && depth == 0:
+			out = append(out, s[start:i])
+			start = i + 1
+		}
+	}
+	return append(out, s[start:])
+}
+
+// collapseSpace collapses runs of whitespace outside quoted strings into a
+// single space and trims the ends.
+func collapseSpace(s string) string {
+	var sb strings.Builder
+	var quote byte
+	space := false
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if quote == 0 && (c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\f') {
+			space = true
+			continue
+		}
+		if space && sb.Len() > 0 {
+			sb.WriteByte(' ')
+		}
+		space = false
+		sb.WriteByte(c)
+		switch {
+		case c == '\\' && i+1 < len(s):
+			i++
+			sb.WriteByte(s[i])
+		case quote != 0:
+			if c == quote {
+				quote = 0
+			}
+		case c == '"' || c == '\'':
+			quote = c
+		}
+	}
+	return sb.String()
+}
+
 // formatStyle normalises CSS declarations, dropping empty ones. If compress is
 // set, it also removes optional spaces and shortens 6-digit colours to 3.
 func formatStyle(s string, compress bool) string {
 	out := []string{}
-	for p := range strings.SplitSeq(s, ";") {
-		p = strings.Join(strings.Fields(p), " ")
+	for _, p := range splitDeclarations(s) {
+		p = collapseSpace(p)
 		if p == "" {
 			continue
 		}
