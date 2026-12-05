@@ -614,3 +614,18 @@ func TestStyleCache(t *testing.T) {
 
 	assert.Equal(t, styleCacheLimit, len(f.styleCache.cache))
 }
+
+func TestFormatStyleKeepsSemicolonsAndSpacesInValues(t *testing.T) {
+	css := `background: url(data:image/svg+xml;base64,PHN2Zz4=);  content: 'a  b; c';`
+	assert.Equal(t, `background: url(data:image/svg+xml;base64,PHN2Zz4=); content: 'a  b; c'`, formatStyle(css, false))
+	assert.Equal(t, `background:url(data:image/svg+xml;base64,PHN2Zz4=);content:'a  b; c'`, formatStyle(css, true))
+}
+
+func TestWriteCSSCustomCSSDataURL(t *testing.T) {
+	f := New(WithClasses(true), WithCustomCSS(map[chroma.TokenType]string{
+		chroma.Comment: `background-image: url(data:image/svg+xml;base64,PHN2Zz4=)`,
+	}))
+	var buf bytes.Buffer
+	assert.NoError(t, f.WriteCSS(&buf, styles.Fallback))
+	assert.Contains(t, buf.String(), `url(data:image/svg+xml;base64,PHN2Zz4=)`)
+}
