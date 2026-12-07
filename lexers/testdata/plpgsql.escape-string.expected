@@ -1,0 +1,17 @@
+[
+  {"type":"Keyword","value":"RAISE"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Keyword","value":"NOTICE"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralStringAffix","value":"E"},
+  {"type":"LiteralStringSingle","value":"'it"},
+  {"type":"LiteralStringEscape","value":"\\'"},
+  {"type":"LiteralStringSingle","value":"s %"},
+  {"type":"LiteralStringEscape","value":"\\n"},
+  {"type":"LiteralStringSingle","value":"'"},
+  {"type":"Punctuation","value":","},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Name","value":"x"},
+  {"type":"Punctuation","value":";"},
+  {"type":"TextWhitespace","value":"\n"}
+]

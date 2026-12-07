@@ -1,0 +1,1 @@
+RAISE NOTICE E'it\'s %\n', x;

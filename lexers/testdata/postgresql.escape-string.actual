@@ -1,0 +1,2 @@
+SELECT E'it\'s', e'a''b\\', E'\x41\101\u00e9\U0001F600\q' AS x;
+SELECT 'C:\', U&'d\0061t' AS y;
