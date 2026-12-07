@@ -1,0 +1,2 @@
+const msg = ref(1);
+// comment at end of file
