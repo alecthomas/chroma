@@ -1,0 +1,5 @@
+sf = [inf, +inf, -inf, nan, +nan, -nan]
+hex = 0xDEAD_beef
+oct = 0o755
+bin = 0b1101_0110
+inf = { nan = 1 }
