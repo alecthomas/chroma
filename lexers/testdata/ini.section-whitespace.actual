@@ -1,0 +1,8 @@
+[section]  
+key = value
+
+[tabbed]	
+name = x
+
+[plain]
+other = y
