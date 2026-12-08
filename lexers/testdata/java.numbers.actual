@@ -1,0 +1,5 @@
+int value2 = 42 + 0xFF + 0b11 + 077;
+long count = 0L + 1_000L;
+double $sum = obj.value2 + .25 + 3.14 + 12e3 + 1_000E-2f + 42F + 0x1.fp3;
+int limit = ready ?
+    10 : 20;
