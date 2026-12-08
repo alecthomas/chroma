@@ -17,7 +17,7 @@
       <rule pattern="###[^#].*?###">
         <token type="CommentMultiline"/>
       </rule>
-      <rule pattern="#(?!##[^#]).*?\n">
+      <rule pattern="#(?!##[^#]).*?(?:\n|$)">
         <token type="CommentSingle"/>
       </rule>
     </state>

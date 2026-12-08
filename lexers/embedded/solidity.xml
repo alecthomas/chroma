@@ -216,7 +216,7 @@
       </rule>
     </state>
     <state name="comments">
-      <rule pattern="//([\w\W]*?\n)">
+      <rule pattern="//([\w\W]*?(?:\n|$))">
         <token type="CommentSingle"/>
       </rule>
       <rule pattern="/[*][\w\W]*?[*]/">

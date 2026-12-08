@@ -1,0 +1,4 @@
+server {
+    listen 80;
+}
+# comment at end of file

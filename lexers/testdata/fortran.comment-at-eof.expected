@@ -1,0 +1,20 @@
+[
+  {"type":"Keyword","value":"program"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Name","value":"hello"},
+  {"type":"TextWhitespace","value":"\n  "},
+  {"type":"Keyword","value":"print"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Operator","value":"*"},
+  {"type":"Punctuation","value":","},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralStringSingle","value":"'Hello'"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"Keyword","value":"end"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Keyword","value":"program"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Name","value":"hello"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"Comment","value":"! comment at end of file"}
+]

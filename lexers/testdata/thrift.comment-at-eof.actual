@@ -1,0 +1,4 @@
+struct User {
+  1: string name
+}
+// comment at end of file
