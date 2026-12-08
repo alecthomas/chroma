@@ -1,0 +1,4 @@
+contract C {
+    uint x = 1;
+}
+// comment at end of file

@@ -1,0 +1,4 @@
+program hello
+  print *, 'Hello'
+end program hello
+! comment at end of file

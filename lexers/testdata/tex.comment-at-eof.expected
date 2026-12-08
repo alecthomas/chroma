@@ -1,0 +1,8 @@
+[
+  {"type":"Keyword","value":"\\section"},
+  {"type":"NameBuiltin","value":"{"},
+  {"type":"Text","value":"Intro"},
+  {"type":"NameBuiltin","value":"}"},
+  {"type":"Text","value":"\nSome text.\n"},
+  {"type":"Comment","value":"% comment at end of file"}
+]

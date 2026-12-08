@@ -64,10 +64,10 @@
       <rule pattern="\n">
         <token type="Text"/>
       </rule>
-      <rule pattern="rem\b.*?\n">
+      <rule pattern="rem\b.*?(?:\n|$)">
         <token type="Comment"/>
       </rule>
-      <rule pattern="&#39;.*?\n">
+      <rule pattern="&#39;.*?(?:\n|$)">
         <token type="Comment"/>
       </rule>
       <rule pattern="#If\s.*?\sThen|#ElseIf\s.*?\sThen|#Else|#End\s+If|#Const|#ExternalSource.*?\n|#End\s+ExternalSource|#Region.*?\n|#End\s+Region|#ExternalChecksum">

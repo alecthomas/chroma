@@ -1,0 +1,18 @@
+[
+  {"type":"KeywordDeclaration","value":"struct"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"NameClass","value":"User"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Punctuation","value":"{"},
+  {"type":"TextWhitespace","value":"\n  "},
+  {"type":"LiteralNumberInteger","value":"1"},
+  {"type":"Punctuation","value":":"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"KeywordType","value":"string"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Name","value":"name"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"Punctuation","value":"}"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"Comment","value":"// comment at end of file"}
+]

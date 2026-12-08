@@ -1,0 +1,15 @@
+[
+  {"type":"Keyword","value":"Dim"},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"x"},
+  {"type":"Text","value":" "},
+  {"type":"OperatorWord","value":"As"},
+  {"type":"Text","value":" "},
+  {"type":"KeywordType","value":"Integer"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"="},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"1"},
+  {"type":"Text","value":"\n"},
+  {"type":"Comment","value":"' comment at end of file"}
+]
