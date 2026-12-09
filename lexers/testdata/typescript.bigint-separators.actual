@@ -1,0 +1,3 @@
+const big: bigint[] = [0n, 10n, 1_000_000n, 0b1010n, 0o777n, 0xFFn, 0XDEAD_BEEFn];
+const masks = [0b1010_0101, 0o7_7_7, 0xFF_FF_FF];
+const max: bigint = 2n ** 64n - 1n;
