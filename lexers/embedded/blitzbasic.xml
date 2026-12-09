@@ -136,6 +136,9 @@
           <token type="NameClass"/>
         </bygroups>
       </rule>
+      <rule pattern="\n">
+        <token type="TextWhitespace"/>
+      </rule>
     </state>
   </rules>
 </lexer>
