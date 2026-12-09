@@ -1,0 +1,13 @@
+[
+  {"type":"Keyword","value":"REPORT"},
+  {"type":"Text","value":" "},
+  {"type":"NameVariable","value":"zhello"},
+  {"type":"Punctuation","value":"."},
+  {"type":"Text","value":"\n"},
+  {"type":"Keyword","value":"WRITE"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringSingle","value":"'Hello'"},
+  {"type":"Punctuation","value":"."},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentSingle","value":"\" comment at end of file"}
+]

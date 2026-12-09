@@ -1,0 +1,19 @@
+[
+  {"type":"KeywordReserved","value":"import"},
+  {"type":"Text","value":" "},
+  {"type":"NameOther","value":"QtQuick"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberFloat","value":"2.0"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameOther","value":"Rectangle"},
+  {"type":"Text","value":" "},
+  {"type":"Punctuation","value":"{"},
+  {"type":"Text","value":" "},
+  {"type":"Keyword","value":"width:"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberInteger","value":"100"},
+  {"type":"Text","value":" "},
+  {"type":"Punctuation","value":"}"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentSingle","value":"// comment at end of file"}
+]

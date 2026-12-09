@@ -1,0 +1,10 @@
+[
+  {"type":"Keyword","value":"Procedure"},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"Test"},
+  {"type":"Punctuation","value":"()"},
+  {"type":"Text","value":"\n"},
+  {"type":"Keyword","value":"EndProcedure"},
+  {"type":"Text","value":"\n"},
+  {"type":"Comment","value":"// comment at end of file"}
+]
