@@ -1,0 +1,14 @@
+[
+  {"type":"NameBuiltin","value":"cube"},
+  {"type":"Punctuation","value":"(["},
+  {"type":"LiteralNumber","value":"10"},
+  {"type":"Punctuation","value":","},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumber","value":"10"},
+  {"type":"Punctuation","value":","},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumber","value":"10"},
+  {"type":"Punctuation","value":"]);"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentSingle","value":"// comment at end of file"}
+]

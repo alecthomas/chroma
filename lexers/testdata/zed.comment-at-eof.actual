@@ -1,0 +1,3 @@
+from file.json
+| yield this
+// comment at end of file
