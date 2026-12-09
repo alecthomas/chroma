@@ -1,0 +1,4 @@
+define method square (x :: <integer>)
+  x * x
+end method;
+// comment at end of file

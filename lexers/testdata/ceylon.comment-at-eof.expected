@@ -1,0 +1,19 @@
+[
+  {"type":"NameDecorator","value":"shared"},
+  {"type":"Text","value":" "},
+  {"type":"KeywordType","value":"void"},
+  {"type":"Text","value":" "},
+  {"type":"NameFunction","value":"run"},
+  {"type":"Operator","value":"()"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"{"},
+  {"type":"Text","value":"\n    "},
+  {"type":"Name","value":"print"},
+  {"type":"Operator","value":"("},
+  {"type":"LiteralString","value":"\"hello\""},
+  {"type":"Operator","value":");"},
+  {"type":"Text","value":"\n"},
+  {"type":"Operator","value":"}"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentSingle","value":"// comment at end of file"}
+]

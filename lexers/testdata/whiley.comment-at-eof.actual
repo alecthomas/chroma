@@ -1,0 +1,3 @@
+function square(int x) -> int:
+    return x * x
+// comment at end of file

@@ -1,0 +1,4 @@
+shared void run() {
+    print("hello");
+}
+// comment at end of file
