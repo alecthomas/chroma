@@ -1,0 +1,5 @@
+constexpr long double pi = 3.14159265358979323846L;
+constexpr long double half = 0.5l + .25L + 2.L;
+constexpr long double tiny = 1e-300L;
+constexpr float eps = 1.0e-6f + 1e3F + 1'000.5e-2f;
+constexpr double plain = 1.5 + 2e10;
