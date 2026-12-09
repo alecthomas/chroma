@@ -1,0 +1,5 @@
+mask = 0b1010
+perms = 0o755
+small = 1.5e-3
+big = 2e10
+hex = 0xff
