@@ -1,0 +1,8 @@
+struct MyStruct {
+    #[foo(bar = '[')]
+    x: bool,
+    #[foo(bar = ']', baz = '"')]
+    y: bool,
+    #[foo(bar = b'[', baz = '\'')]
+    z: u8,
+}
