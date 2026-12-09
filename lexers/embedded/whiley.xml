@@ -19,7 +19,7 @@
       <rule pattern="/[*](.|\n)*?[*]/">
         <token type="CommentMultiline"/>
       </rule>
-      <rule pattern="//.*?\n">
+      <rule pattern="//.*?(?:\n|$)">
         <token type="CommentSingle"/>
       </rule>      
       <rule words="function import from method property type with variant" suffix="\b">
