@@ -1,0 +1,7 @@
+#import <Foundation/Foundation.h>
+long double pi = 3.14159265358979323846L;
+long double half = 0.5l + .25L + 2.L;
+long double tiny = 1e-300L;
+float eps = 1.0e-6f + 1e3F + .5e2f;
+double plain = 1.5 + 2e10;
+float pick(BOOL flag) { return flag ? 1e30f : 0; }
