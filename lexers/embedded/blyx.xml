@@ -1,0 +1,196 @@
+<lexer>
+  <config>
+    <name>Blyx</name>
+    <alias>blyx</alias>
+    <filename>*.blyx</filename>
+    <mime_type>text/x-blyx</mime_type>
+    <ensure_nl>true</ensure_nl>
+  </config>
+  <rules>
+    <state name="root">
+      <rule pattern="#!(?!\[)[^\r\n]*">
+        <token type="CommentHashbang"/>
+        <push state="base"/>
+      </rule>
+      <rule>
+        <push state="base"/>
+      </rule>
+    </state>
+    <state name="base">
+      <rule pattern="\s+">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule pattern="//[/!][^\r\n]*">
+        <token type="LiteralStringDoc"/>
+      </rule>
+      <rule pattern="//[^\r\n]*">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule pattern="/\*">
+        <token type="CommentMultiline"/>
+        <push state="comment"/>
+      </rule>
+      <rule pattern="#!?\[">
+        <token type="CommentPreproc"/>
+        <push state="attribute"/>
+      </rule>
+      <rule words="fn task" suffix="\b">
+        <token type="KeywordDeclaration"/>
+        <push state="funcname"/>
+      </rule>
+      <rule words="struct enum trait actor type" suffix="\b">
+        <token type="KeywordDeclaration"/>
+        <push state="typename"/>
+      </rule>
+      <rule pattern="mod\b">
+        <token type="KeywordDeclaration"/>
+        <push state="modname"/>
+      </rule>
+      <rule words="let const" suffix="\b">
+        <token type="KeywordDeclaration"/>
+      </rule>
+      <rule words="true false null" suffix="\b">
+        <token type="KeywordConstant"/>
+      </rule>
+      <rule pattern="self\b">
+        <token type="NameBuiltinPseudo"/>
+      </rule>
+      <rule words="as async await break continue dyn else extern for generate gpu if impl in loop match move mut orchestrate parallel pub reason ref return spawn super tensor unsafe use where while" suffix="\b">
+        <token type="Keyword"/>
+      </rule>
+      <rule words="u8 u16 u32 u64 u128 usize i8 i16 i32 i64 i128 isize f16 f32 f64 bool char str String vector arglist unit" suffix="\b">
+        <token type="KeywordType"/>
+      </rule>
+      <rule pattern="\b(?:print|println|assert|assert_eq)!">
+        <token type="NameBuiltin"/>
+      </rule>
+      <rule pattern="[_\p{L}]\w*!">
+        <token type="NameFunctionMagic"/>
+      </rule>
+      <rule pattern="&#39;(?:\\(?:[&#39;&#34;\\nrt0]|u\{[0-9a-fA-F]{1,6}\})|[^&#39;\\\r\n])&#39;">
+        <token type="LiteralStringChar"/>
+      </rule>
+      <rule pattern="&#34;">
+        <token type="LiteralString"/>
+        <push state="string"/>
+      </rule>
+      <rule pattern="0[bB][01][01_]*(?:[iu](?:8|16|32|64|128|size))?">
+        <token type="LiteralNumberBin"/>
+      </rule>
+      <rule pattern="0[oO][0-7][0-7_]*(?:[iu](?:8|16|32|64|128|size))?">
+        <token type="LiteralNumberOct"/>
+      </rule>
+      <rule pattern="0[xX][0-9a-fA-F][0-9a-fA-F_]*(?:[iu](?:8|16|32|64|128|size))?">
+        <token type="LiteralNumberHex"/>
+      </rule>
+      <rule pattern="[0-9][0-9_]*(?:\.[0-9][0-9_]*(?:[eE][+-]?[0-9][0-9_]*)?|[eE][+-]?[0-9][0-9_]*)(?:f(?:16|32|64))?">
+        <token type="LiteralNumberFloat"/>
+      </rule>
+      <rule pattern="[0-9][0-9_]*f(?:16|32|64)\b">
+        <token type="LiteralNumberFloat"/>
+      </rule>
+      <rule pattern="[0-9][0-9_]*(?:[iu](?:8|16|32|64|128|size))?">
+        <token type="LiteralNumberInteger"/>
+      </rule>
+      <rule pattern="::">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="(?:&lt;&lt;=|&gt;&gt;=|\.\.=|\.\.\.|\.\.|-&gt;|=&gt;|==|!=|&lt;=|&gt;=|&amp;&amp;|\|\||&lt;&lt;|&gt;&gt;|[-+*/%&amp;|^]=|[-+*/%&amp;|^&lt;&gt;!=~@?$])">
+        <token type="Operator"/>
+      </rule>
+      <rule pattern="[{}()\[\],.;:]">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="[_\p{L}]\w*">
+        <token type="Name"/>
+      </rule>
+    </state>
+    <state name="comment">
+      <rule pattern="[^*/]+">
+        <token type="CommentMultiline"/>
+      </rule>
+      <rule pattern="/\*">
+        <token type="CommentMultiline"/>
+        <push/>
+      </rule>
+      <rule pattern="\*/">
+        <token type="CommentMultiline"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[*/]">
+        <token type="CommentMultiline"/>
+      </rule>
+    </state>
+    <state name="string">
+      <rule pattern="&#34;">
+        <token type="LiteralString"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\\(?:[&#34;\\nrt0]|u\{[0-9a-fA-F]{1,6}\})">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="[^\\&#34;]+">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="\\.">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="\\">
+        <token type="LiteralString"/>
+      </rule>
+    </state>
+    <state name="attribute">
+      <rule pattern="&#34;">
+        <token type="LiteralString"/>
+        <push state="string"/>
+      </rule>
+      <rule pattern="\[">
+        <token type="CommentPreproc"/>
+        <push/>
+      </rule>
+      <rule pattern="\]">
+        <token type="CommentPreproc"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^&#34;\[\]]+">
+        <token type="CommentPreproc"/>
+      </rule>
+    </state>
+    <state name="funcname">
+      <rule pattern="\s+">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule pattern="[_\p{L}]\w*">
+        <token type="NameFunction"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <pop depth="1"/>
+      </rule>
+    </state>
+    <state name="typename">
+      <rule pattern="\s+">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule pattern="[_\p{L}]\w*">
+        <token type="NameClass"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <pop depth="1"/>
+      </rule>
+    </state>
+    <state name="modname">
+      <rule pattern="\s+">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule pattern="[_\p{L}]\w*">
+        <token type="NameNamespace"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <pop depth="1"/>
+      </rule>
+    </state>
+  </rules>
+</lexer>

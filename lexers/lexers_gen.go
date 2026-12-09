@@ -473,6 +473,19 @@ var embeddedLexers = []struct {
 		},
 		CaseInsensitive: true,
 	}},
+	{"embedded/blyx.xml", chroma.Config{
+		Name: "Blyx",
+		Aliases: []string{
+			"blyx",
+		},
+		Filenames: []string{
+			"*.blyx",
+		},
+		MimeTypes: []string{
+			"text/x-blyx",
+		},
+		EnsureNL: true,
+	}},
 	{"embedded/bnf.xml", chroma.Config{
 		Name: "BNF",
 		Aliases: []string{
