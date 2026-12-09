@@ -1,0 +1,2 @@
+active proctype main() { skip }
+// comment at end of file

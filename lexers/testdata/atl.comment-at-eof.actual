@@ -1,0 +1,3 @@
+module Test;
+create OUT : MM from IN : MM;
+-- comment at end of file

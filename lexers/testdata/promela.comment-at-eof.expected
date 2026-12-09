@@ -1,0 +1,16 @@
+[
+  {"type":"KeywordDeclaration","value":"active"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"KeywordDeclaration","value":"proctype"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Name","value":"main"},
+  {"type":"Punctuation","value":"()"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Punctuation","value":"{"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Keyword","value":"skip"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Punctuation","value":"}"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"CommentSingle","value":"// comment at end of file"}
+]
