@@ -1,0 +1,5 @@
+for i in 0..5:
+  echo i
+let r = 1..10
+let f = 1.5
+let e = 2e3
