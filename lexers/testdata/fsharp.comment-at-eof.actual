@@ -1,0 +1,2 @@
+let square x = x * x
+// comment at end of file

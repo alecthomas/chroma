@@ -1,0 +1,4 @@
+actor Main
+  new create(env: Env) =>
+    None
+// comment at end of file

@@ -1,0 +1,4 @@
+export fn main() void = {
+	return;
+};
+// comment at end of file
