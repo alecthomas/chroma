@@ -1,0 +1,4 @@
+def square(x) {
+  return x * x;
+}
+// comment at end of file

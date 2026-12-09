@@ -1,0 +1,11 @@
+[
+  {"type":"Keyword","value":"see"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringDouble","value":"\"hello\""},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"+"},
+  {"type":"Text","value":" "},
+  {"type":"NameBuiltinPseudo","value":"nl"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentSingle","value":"// comment at end of file"}
+]
