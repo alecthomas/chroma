@@ -1,0 +1,17 @@
+[
+  {"type":"KeywordNamespace","value":"using"},
+  {"type":"Text","value":" "},
+  {"type":"NameNamespace","value":"Toybox.System"},
+  {"type":"Punctuation","value":";"},
+  {"type":"Text","value":"\n"},
+  {"type":"KeywordDeclaration","value":"var"},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"x"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"="},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberInteger","value":"1"},
+  {"type":"Punctuation","value":";"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentSingle","value":"// comment at end of file"}
+]

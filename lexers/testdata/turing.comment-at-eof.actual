@@ -1,0 +1,3 @@
+var x : int := 1
+put x
+% comment at end of file

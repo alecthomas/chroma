@@ -1,0 +1,15 @@
+[
+  {"type":"Keyword","value":"let"},
+  {"type":"Text","value":"\n    "},
+  {"type":"Name","value":"Source"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"="},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberInteger","value":"1"},
+  {"type":"Text","value":"\n"},
+  {"type":"Keyword","value":"in"},
+  {"type":"Text","value":"\n    "},
+  {"type":"Name","value":"Source"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentSingle","value":"// comment at end of file"}
+]

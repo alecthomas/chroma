@@ -1,0 +1,18 @@
+[
+  {"type":"Keyword","value":"var"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumber","value":"1"},
+  {"type":"Operator","value":".."},
+  {"type":"LiteralNumber","value":"10"},
+  {"type":"Punctuation","value":":"},
+  {"type":"Text","value":" "},
+  {"type":"NameOther","value":"x"},
+  {"type":"Punctuation","value":";"},
+  {"type":"Text","value":"\n"},
+  {"type":"Keyword","value":"solve"},
+  {"type":"Text","value":" "},
+  {"type":"Keyword","value":"satisfy"},
+  {"type":"Punctuation","value":";"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentSingle","value":"% comment at end of file"}
+]

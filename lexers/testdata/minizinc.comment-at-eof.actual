@@ -1,0 +1,3 @@
+var 1..10: x;
+solve satisfy;
+% comment at end of file
