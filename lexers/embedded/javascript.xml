@@ -40,7 +40,24 @@
         <token type="LiteralStringBacktick"/>
       </rule>
     </state>
+    <state name="expression">
+      <rule pattern="\{">
+        <token type="Punctuation"/>
+        <push state="expression" state="slashstartsregex"/>
+      </rule>
+      <rule pattern="\}">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="root"/>
+      </rule>
+    </state>
     <state name="interp-inside">
+      <rule pattern="\{">
+        <token type="Punctuation"/>
+        <push state="expression" state="slashstartsregex"/>
+      </rule>
       <rule pattern="\}">
         <token type="LiteralStringInterpol"/>
         <pop depth="1"/>

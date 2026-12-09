@@ -1,0 +1,7 @@
+<script>
+const obj = `val=${ { a: 1 }.a }`;
+const fn = `items=${items.map((x) => { return x + 1; }).join(",")}`;
+const deep = `deep=${ { outer: { inner: 2 } }.outer.inner }`;
+const nested = `a=${`${ { b: 3 }.b }`}`;
+const re = `ok=${(() => { /foo/.test(s); { /bar/.test(s); } return true; })()}`;
+</script>
