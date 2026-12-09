@@ -1,0 +1,4 @@
+fraction = 3.14_15
+signed = -1_000.00_25
+exponent = +1.2_5e1_0
+ordinary = 2.5
