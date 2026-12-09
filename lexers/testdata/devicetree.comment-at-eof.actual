@@ -1,0 +1,5 @@
+/dts-v1/;
+/ {
+    model = "test";
+};
+// comment at end of file

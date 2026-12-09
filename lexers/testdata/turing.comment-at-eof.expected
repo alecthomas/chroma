@@ -1,0 +1,19 @@
+[
+  {"type":"KeywordDeclaration","value":"var"},
+  {"type":"Text","value":" "},
+  {"type":"NameOther","value":"x"},
+  {"type":"Text","value":" "},
+  {"type":"Punctuation","value":":"},
+  {"type":"Text","value":" "},
+  {"type":"KeywordType","value":"int"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":":="},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberInteger","value":"1"},
+  {"type":"Text","value":"\n"},
+  {"type":"Keyword","value":"put"},
+  {"type":"Text","value":" "},
+  {"type":"NameOther","value":"x"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentSingle","value":"% comment at end of file"}
+]
