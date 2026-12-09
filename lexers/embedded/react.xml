@@ -70,7 +70,7 @@
     <state name="expression">
       <rule pattern="{">
         <token type="Punctuation"/>
-        <push/>
+        <push state="expression" state="slashstartsregex"/>
       </rule>
       <rule pattern="}">
         <token type="Punctuation"/>
@@ -98,6 +98,10 @@
       </rule>
     </state>
     <state name="interp-inside">
+      <rule pattern="\{">
+        <token type="Punctuation"/>
+        <push state="expression" state="slashstartsregex"/>
+      </rule>
       <rule pattern="\}">
         <token type="LiteralStringInterpol"/>
         <pop depth="1"/>
