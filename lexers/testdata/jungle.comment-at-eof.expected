@@ -1,0 +1,9 @@
+[
+  {"type":"Name","value":"project"},
+  {"type":"Punctuation","value":"."},
+  {"type":"Name","value":"manifest"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"="},
+  {"type":"Text","value":" manifest.xml\n"},
+  {"type":"CommentSingle","value":"# comment at end of file"}
+]

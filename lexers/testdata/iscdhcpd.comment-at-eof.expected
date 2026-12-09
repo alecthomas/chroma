@@ -1,0 +1,8 @@
+[
+  {"type":"NameVariable","value":"default-lease-time"},
+  {"type":"Text","value":" "},
+  {"type":"NameVariable","value":"600"},
+  {"type":"Punctuation","value":";"},
+  {"type":"Text","value":"\n"},
+  {"type":"Comment","value":"# comment at end of file"}
+]
