@@ -32,7 +32,7 @@
   {"type":"Text","value":" "},
   {"type":"OperatorWord","value":"in"},
   {"type":"Text","value":" "},
-  {"type":"LiteralNumberFloat","value":"0"},
+  {"type":"LiteralNumberInteger","value":"0"},
   {"type":"Punctuation","value":".."},
   {"type":"LiteralNumberInteger","value":"5"},
   {"type":"Punctuation","value":":"},
