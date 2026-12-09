@@ -1,0 +1,2 @@
+square := method(x, x * x)
+// comment at end of file

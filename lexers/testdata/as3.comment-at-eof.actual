@@ -1,0 +1,4 @@
+package {
+    public class A {}
+}
+// comment at end of file

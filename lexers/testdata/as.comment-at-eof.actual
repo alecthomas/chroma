@@ -1,0 +1,4 @@
+function square(x:Number):Number {
+    return x * x;
+}
+// comment at end of file
