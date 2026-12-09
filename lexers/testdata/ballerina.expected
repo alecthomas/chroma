@@ -19,7 +19,7 @@
   {"type":"Name","value":"port"},
   {"type":"Operator","value":":"},
   {"type":"Text","value":" "},
-  {"type":"Name","value":"9090"},
+  {"type":"LiteralNumberInteger","value":"9090"},
   {"type":"Text","value":"\n"},
   {"type":"Operator","value":"};"},
   {"type":"Text","value":"\n"}
