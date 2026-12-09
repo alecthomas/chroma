@@ -1,0 +1,2 @@
+MsgBox(0, "Title", "Hello")
+Local $x = 1

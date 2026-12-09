@@ -1,0 +1,12 @@
+[
+  {"type":"NameVariable","value":"Print"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringDouble","value":"\"Hello\""},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"NameVariable","value":"x"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"="},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberInteger","value":"1"},
+  {"type":"TextWhitespace","value":"\n"}
+]

@@ -1,0 +1,12 @@
+[
+  {"type":"NameAttribute","value":"prefix"},
+  {"type":"Operator","value":"="},
+  {"type":"Text","value":"/usr"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"NameTag","value":"Name"},
+  {"type":"Punctuation","value":":"},
+  {"type":"Text","value":" foo\n"},
+  {"type":"NameTag","value":"Version"},
+  {"type":"Punctuation","value":":"},
+  {"type":"Text","value":" 1.0\n"}
+]

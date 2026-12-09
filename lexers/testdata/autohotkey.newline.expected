@@ -1,0 +1,12 @@
+[
+  {"type":"Name","value":"x"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":":="},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberInteger","value":"1"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"NameBuiltin","value":"MsgBox"},
+  {"type":"Text","value":" "},
+  {"type":"NameVariable","value":"%x%"},
+  {"type":"TextWhitespace","value":"\n"}
+]

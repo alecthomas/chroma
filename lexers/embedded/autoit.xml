@@ -64,6 +64,7 @@
     </state>
     <state name="garbage">
       <rule pattern="[^\S\n]"><token type="Text"/></rule>
+      <rule pattern="\n"><token type="TextWhitespace"/></rule>
     </state>
   </rules>
 </lexer>
