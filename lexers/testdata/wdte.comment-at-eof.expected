@@ -1,0 +1,12 @@
+[
+  {"type":"NameVariable","value":"let"},
+  {"type":"Text","value":" "},
+  {"type":"NameVariable","value":"x"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"=\u003e"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberInteger","value":"1"},
+  {"type":"Operator","value":";"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentSingle","value":"# comment at end of file"}
+]

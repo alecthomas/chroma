@@ -1,0 +1,14 @@
+[
+  {"type":"GenericHeading","value":"example.com"},
+  {"type":"Text","value":" "},
+  {"type":"Punctuation","value":"{"},
+  {"type":"Text","value":"\n\t"},
+  {"type":"Keyword","value":"root"},
+  {"type":"Text","value":" "},
+  {"type":"NameDecorator","value":"*"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralString","value":"/srv"},
+  {"type":"Text","value":"\n"},
+  {"type":"Punctuation","value":"}"},
+  {"type":"CommentSingle","value":"\n# comment at end of file"}
+]

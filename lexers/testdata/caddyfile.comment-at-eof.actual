@@ -1,0 +1,4 @@
+example.com {
+	root * /srv
+}
+# comment at end of file

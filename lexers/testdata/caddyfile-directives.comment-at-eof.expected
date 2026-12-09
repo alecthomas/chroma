@@ -1,0 +1,8 @@
+[
+  {"type":"Keyword","value":"root"},
+  {"type":"Text","value":" "},
+  {"type":"NameDecorator","value":"*"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralString","value":"/srv"},
+  {"type":"CommentSingle","value":"\n# comment at end of file"}
+]

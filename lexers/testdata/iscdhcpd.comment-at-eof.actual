@@ -1,0 +1,2 @@
+default-lease-time 600;
+# comment at end of file
