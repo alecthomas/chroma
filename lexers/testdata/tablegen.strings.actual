@@ -1,0 +1,5 @@
+def X {
+  string a = "plain";
+  string b = "say \"hi\"\n";
+  string c = "back\\slash";
+}
