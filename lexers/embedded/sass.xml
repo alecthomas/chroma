@@ -247,6 +247,9 @@
       <rule pattern="[ \t]*\n">
         <token type="Text"/>
       </rule>
+      <rule pattern="[ \t]+">
+        <token type="TextWhitespace"/>
+      </rule>
       <rule pattern="@import">
         <token type="Keyword"/>
         <push state="import"/>
