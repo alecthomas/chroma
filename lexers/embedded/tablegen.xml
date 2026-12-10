@@ -46,8 +46,9 @@
       <rule>
         <include state="whitespace"/>
       </rule>
-      <rule pattern="c?&#34;[^&#34;]*?&#34;">
+      <rule pattern="c?&#34;">
         <token type="LiteralString"/>
+        <push state="dqs"/>
       </rule>
       <rule>
         <include state="keyword"/>
@@ -86,6 +87,21 @@
       </rule>
       <rule pattern="^\s*#endif">
         <token type="CommentPreproc"/>
+      </rule>
+    </state>
+    <state name="dqs">
+      <rule pattern="&#34;">
+        <token type="LiteralString"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\\[\\&#39;&#34;tn]">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="[^\\&#34;]+">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="\\">
+        <token type="LiteralString"/>
       </rule>
     </state>
   </rules>
