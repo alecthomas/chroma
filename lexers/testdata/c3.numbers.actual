@@ -1,0 +1,7 @@
+fn void main()
+{
+    float a = 1.5;
+    double b = 2.5e-3;
+    int c = 1_000;
+    int[] d = e[1..5];
+}
