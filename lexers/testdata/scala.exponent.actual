@@ -1,0 +1,4 @@
+val a = 1e10
+val b = 2E-3f
+val c = 1.5e3
+val d = 7
