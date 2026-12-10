@@ -1,0 +1,4 @@
+let a: F64 = 1.5
+let b: F64 = 2e3
+let c: F64 = 1.5e-3
+let d: U32 = 7
