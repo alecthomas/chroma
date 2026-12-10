@@ -1,0 +1,23 @@
+[
+  {"type":"Keyword","value":"SELECT"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralNumberFloat","value":"1.5"},
+  {"type":"Punctuation","value":","},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralNumberFloat","value":".25"},
+  {"type":"Punctuation","value":","},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralNumberFloat","value":"2e3"},
+  {"type":"Punctuation","value":","},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralNumberFloat","value":"1.5E-3"},
+  {"type":"Punctuation","value":","},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralNumberInteger","value":"7"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Keyword","value":"FROM"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Name","value":"t"},
+  {"type":"Punctuation","value":";"},
+  {"type":"TextWhitespace","value":"\n"}
+]
