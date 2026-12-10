@@ -13,6 +13,26 @@
       <rule pattern="//.*?(?:\n|$)">
         <token type="Comment"/>
       </rule>
+      <rule pattern="/\*">
+        <token type="CommentMultiline"/>
+        <push state="comment"/>
+      </rule>
+    </state>
+    <state name="comment">
+      <rule pattern="[^*/]+">
+        <token type="CommentMultiline"/>
+      </rule>
+      <rule pattern="/\*">
+        <token type="CommentMultiline"/>
+        <push/>
+      </rule>
+      <rule pattern="\*/">
+        <token type="CommentMultiline"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[*/]">
+        <token type="CommentMultiline"/>
+      </rule>
     </state>
     <state name="keyword">
       <rule words="multiclass foreach string class field defm bits code list def int let dag bit in" suffix="\b">

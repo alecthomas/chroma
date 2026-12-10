@@ -1,0 +1,17 @@
+[
+  {"type":"Comment","value":"// line comment\n"},
+  {"type":"CommentMultiline","value":"/* block /* nested */ comment */"},
+  {"type":"Text","value":"\n"},
+  {"type":"Keyword","value":"def"},
+  {"type":"Text","value":" "},
+  {"type":"NameVariable","value":"X"},
+  {"type":"Punctuation","value":";"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentMultiline","value":"/* multi\n   line */"},
+  {"type":"Text","value":"\n"},
+  {"type":"Keyword","value":"def"},
+  {"type":"Text","value":" "},
+  {"type":"NameVariable","value":"Y"},
+  {"type":"Punctuation","value":";"},
+  {"type":"Text","value":"\n"}
+]
