@@ -1,0 +1,8 @@
+export const Counter = component$(() => {
+  const count = useSignal(0);
+  return (
+    <button onClick$={() => count.value++} document:onKeyDown$={onKey} hidden$ aria-hidden>
+      {count.value}
+    </button>
+  );
+});
