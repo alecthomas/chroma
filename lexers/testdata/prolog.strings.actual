@@ -1,0 +1,3 @@
+path("C:\\").
+quote("say \"hi\"").
+line("a\nb").

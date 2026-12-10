@@ -11,7 +11,13 @@
   </config>
   <rules>
     <state name="string">
-      <rule pattern="[^&#39;]+">
+      <rule pattern="[^&#39;\\]+">
+        <token type="LiteralStringSingle"/>
+      </rule>
+      <rule pattern="\\[0&#39;&#34;bnrtZ\\%_]">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="\\">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule pattern="&#39;&#39;">
@@ -23,7 +29,13 @@
       </rule>
     </state>
     <state name="double-string">
-      <rule pattern="[^&#34;]+">
+      <rule pattern="[^&#34;\\]+">
+        <token type="LiteralStringDouble"/>
+      </rule>
+      <rule pattern="\\[0&#39;&#34;bnrtZ\\%_]">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="\\">
         <token type="LiteralStringDouble"/>
       </rule>
       <rule pattern="&#34;&#34;">
