@@ -1,0 +1,5 @@
+const Counter = () => (
+  <button onClick$={() => count.value++} preventdefault:click window:onScroll$={onScroll} hidden$>
+    {count.value}
+  </button>
+);
