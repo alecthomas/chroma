@@ -1,0 +1,6 @@
+// line comment
+/* block comment */
+/* unclosed block comment
+.a
+  // nested line comment
+  color: red

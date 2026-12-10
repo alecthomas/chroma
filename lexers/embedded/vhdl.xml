@@ -21,6 +21,9 @@
       <rule pattern="--.*?$">
         <token type="CommentSingle"/>
       </rule>
+      <rule pattern="/\*[\s\S]*?\*/">
+        <token type="CommentMultiline"/>
+      </rule>
       <rule pattern="&#39;(U|X|0|1|Z|W|L|H|-)&#39;">
         <token type="LiteralStringChar"/>
       </rule>
