@@ -1,0 +1,3 @@
+method main():
+    string s = "a \"quoted\" word\n\u0041"
+    int c = 'x'
