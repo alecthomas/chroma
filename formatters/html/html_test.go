@@ -338,6 +338,17 @@ func TestTableLinkeableLineNumbers(t *testing.T) {
 	assert.Contains(t, buf.String(), `/* LineLink */ .chroma .lnlinks { outline: none; text-decoration: none; color: inherit }`, buf.String())
 }
 
+func TestWriteCSSWithAllClassesSeparatesDeclarations(t *testing.T) {
+	f := New(WithAllClasses(true))
+
+	var buf bytes.Buffer
+	err := f.WriteCSS(&buf, styles.Get("monokai"))
+	assert.NoError(t, err)
+
+	assert.Contains(t, buf.String(), `/* PreWrapper */ .chroma { color:#f8f8f2;background-color:#272822;color:#f8f8f2;background-color:#272822;-webkit-text-size-adjust:none }`, buf.String())
+	assert.Contains(t, buf.String(), `/* LineLink */ .chroma .lnlinks { outline:none;text-decoration:none;color:inherit;color:#f8f8f2;background-color:#272822 }`, buf.String())
+}
+
 func TestTableLineNumberSpacing(t *testing.T) {
 	testCases := []struct {
 		baseLineNumber int
