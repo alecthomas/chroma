@@ -35,13 +35,16 @@
       <rule pattern="\$[_a-zA-Z][_\w]*">
         <token type="NameVariable"/>
       </rule>
+      <rule pattern="0x[\da-fA-F]+|0b[01]+">
+        <token type="LiteralNumber"/>
+      </rule>
       <rule pattern="\d*[_a-zA-Z][_\w]*">
         <token type="NameVariable"/>
       </rule>
       <rule pattern="\[\{[\w\W]*?\}\]">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="[+-]?\d+|0x[\da-fA-F]+|0b[01]+">
+      <rule pattern="[+-]?\d+">
         <token type="LiteralNumber"/>
       </rule>
       <rule pattern="[=&lt;&gt;{}\[\]()*.,!:;]">
