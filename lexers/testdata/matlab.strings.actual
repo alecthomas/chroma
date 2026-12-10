@@ -1,0 +1,4 @@
+a = "double";
+b = "say ""hi""";
+c = 'single';
+d = x';
