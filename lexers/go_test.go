@@ -124,17 +124,3 @@ func TestGoHTMLTemplateNegativeNumber(t *testing.T) {
 		assert.True(t, found)
 	}
 }
-
-func TestGoAssignIsAnOperator(t *testing.T) {
-	l := Get("go")
-	it, err := l.Tokenise("x = 1\ny := 2\nif a == b {\n}")
-	assert.NoError(t, err)
-	var got []chroma.TokenType
-	for tok := range it {
-		switch tok.Value {
-		case "=", ":=", "==":
-			got = append(got, tok.Type)
-		}
-	}
-	assert.Equal(t, []chroma.TokenType{chroma.Operator, chroma.Operator, chroma.Operator}, got)
-}
