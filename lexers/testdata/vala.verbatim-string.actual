@@ -1,0 +1,2 @@
+string v = """A "verbatim" string with \n,
+   spanning lines.""";

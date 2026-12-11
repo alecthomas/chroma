@@ -33,7 +33,7 @@
       <rule pattern="&#39;(?!#)[\w!$%*+&lt;=&gt;?/.#-]+">
         <token type="LiteralStringSymbol"/>
       </rule>
-      <rule pattern="\\(.|[a-z]+)">
+      <rule pattern="\\(newline|space|tab|formfeed|backspace|return|u[0-9a-fA-F]{4}|o[0-7]{1,3}|.)">
         <token type="LiteralStringChar"/>
       </rule>
       <rule pattern="::?#?(?!#)[\w!$%*+&lt;=&gt;?/.#-]+">
