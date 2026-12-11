@@ -2260,6 +2260,7 @@ var embeddedLexers = []struct {
 			"Justfile",
 			"justfile",
 			".justfile",
+			"*.just",
 		},
 		MimeTypes: []string{
 			"text/x-makefile",
