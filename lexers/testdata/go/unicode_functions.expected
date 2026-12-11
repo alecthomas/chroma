@@ -72,7 +72,7 @@
   {"type":"TextWhitespace","value":" "},
   {"type":"NameOther","value":"接口"},
   {"type":"TextWhitespace","value":" "},
-  {"type":"Punctuation","value":"="},
+  {"type":"Operator","value":"="},
   {"type":"TextWhitespace","value":" "},
   {"type":"NameOther","value":"类型"},
   {"type":"Punctuation","value":"{}"},

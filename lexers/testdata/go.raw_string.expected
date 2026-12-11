@@ -7,7 +7,7 @@
   {"type":"TextWhitespace","value":" "},
   {"type":"NameOther","value":"greeting"},
   {"type":"TextWhitespace","value":" "},
-  {"type":"Punctuation","value":"="},
+  {"type":"Operator","value":"="},
   {"type":"TextWhitespace","value":" "},
   {"type":"LiteralString","value":"`Hello, "},
   {"type":"CommentPreproc","value":"{{"},
