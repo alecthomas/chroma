@@ -605,6 +605,9 @@ func (f *Formatter) styleToCSS(style *chroma.Style) map[chroma.TokenType]string 
 		classes[t] = styleEntryCSS + classes[t]
 	}
 	classes[chroma.Background] += `;` + f.tabWidthStyle()
+	if classes[chroma.PreWrapper] != `` {
+		classes[chroma.PreWrapper] += `;`
+	}
 	classes[chroma.PreWrapper] += classes[chroma.Background]
 	classes[chroma.PreWrapper] += ` -webkit-text-size-adjust: none;`
 	// Make PreWrapper a grid to show highlight style with full width.
@@ -632,7 +635,7 @@ func (f *Formatter) styleToCSS(style *chroma.Style) map[chroma.TokenType]string 
 	classes[chroma.LineHighlight] = `display: flex; ` + classes[chroma.LineHighlight]
 	classes[chroma.LineTable] = "border-spacing: 0; padding: 0; margin: 0; border: 0;" + classes[chroma.LineTable]
 	classes[chroma.LineTableTD] = "vertical-align: top; padding: 0; margin: 0; border: 0;" + classes[chroma.LineTableTD]
-	classes[chroma.LineLink] = "outline: none; text-decoration: none; color: inherit" + classes[chroma.LineLink]
+	classes[chroma.LineLink] = "outline: none; text-decoration: none; color: inherit;" + classes[chroma.LineLink]
 	return classes
 }
 
