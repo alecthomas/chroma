@@ -14,7 +14,7 @@
   {"type":"Text","value":" "},
   {"type":"Operator","value":"="},
   {"type":"Text","value":" "},
-  {"type":"Name","value":"1"},
+  {"type":"LiteralNumberInteger","value":"1"},
   {"type":"Operator","value":";"},
   {"type":"Text","value":"\n"},
   {"type":"Operator","value":"}"},
