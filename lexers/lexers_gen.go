@@ -935,6 +935,17 @@ var embeddedLexers = []struct {
 		},
 		EnsureNL: true,
 	}},
+	{"embedded/d2.xml", chroma.Config{
+		Name: "D2",
+		Aliases: []string{
+			"d2",
+			"d2lang",
+		},
+		Filenames: []string{
+			"*.d2",
+		},
+		EnsureNL: true,
+	}},
 	{"embedded/dart.xml", chroma.Config{
 		Name: "Dart",
 		Aliases: []string{
