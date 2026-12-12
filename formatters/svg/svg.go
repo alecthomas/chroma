@@ -74,7 +74,29 @@ func (f *Formatter) Format(w io.Writer, style *chroma.Style, iterator iter.Seq[c
 			}
 		}
 	}()
-	return f.writeSVG(w, style, slices.Collect(chroma.SplitTokensIntoLines(iterator)))
+	lines := slices.Collect(chroma.SplitTokensIntoLines(iterator))
+	for index, line := range lines {
+		lines[index] = stripLineEnding(line)
+	}
+	return f.writeSVG(w, style, lines)
+}
+
+func stripLineEnding(line []chroma.Token) []chroma.Token {
+	last := len(line) - 1
+	if last < 0 || !strings.HasSuffix(line[last].Value, "\n") {
+		return line
+	}
+	line[last].Value = strings.TrimSuffix(line[last].Value, "\n")
+	for last >= 0 && line[last].Value == "" {
+		last--
+	}
+	if last >= 0 {
+		line[last].Value = strings.TrimSuffix(line[last].Value, "\r")
+		if line[last].Value == "" {
+			last--
+		}
+	}
+	return line[:last+1]
 }
 
 var svgEscaper = strings.NewReplacer(

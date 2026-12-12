@@ -59,6 +59,33 @@ func TestUnsetColoursAreOmitted(t *testing.T) {
 	assert.NotContains(t, w.String(), "<rect")
 }
 
+func TestLineEndingsDoNotTakeUpColumns(t *testing.T) {
+	style, err := chroma.NewStyle("line-ending-background", chroma.StyleEntries{
+		chroma.Keyword: "bg:#ff0000",
+	})
+	assert.NoError(t, err)
+	for _, tt := range []struct{ name, ending string }{
+		{"LF", "\n"},
+		{"CRLF", "\r\n"},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			var w strings.Builder
+			assert.NoError(t, New().Format(&w, style, chroma.Literator(
+				chroma.Token{Type: chroma.Keyword, Value: "x" + tt.ending},
+				chroma.Token{Type: chroma.Keyword, Value: tt.ending},
+				chroma.Token{Type: chroma.Text, Value: "y"},
+			)))
+			out := w.String()
+			assert.Contains(t, out, `<svg width="8px"`)
+			assert.Contains(t, out, `id="x" x="0ch" y="0.250000em" width="1ch"`)
+			assert.Equal(t, 1, strings.Count(out, "<rect"))
+			assert.Equal(t, 3, strings.Count(out, "<text "))
+			assert.Contains(t, out, `xml:space="preserve">x</text>`)
+			assert.Contains(t, out, `xml:space="preserve">y</text>`)
+		})
+	}
+}
+
 func decodeSVG(t *testing.T, doc string) (fontFamily, style string) {
 	t.Helper()
 	dec := xml.NewDecoder(strings.NewReader(doc))
