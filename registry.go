@@ -114,12 +114,13 @@ func (l *LexerRegistry) Get(name string) Lexer {
 	return slices.MinFunc(candidates, compareLexersByPriority)
 }
 
-// MatchMimeType attempts to find a lexer for the given MIME type.
+// MatchMimeType attempts to find a lexer for the given MIME type. The match
+// is case-insensitive, as MIME types are.
 func (l *LexerRegistry) MatchMimeType(mimeType string) Lexer {
 	matched := []Lexer{}
 	for _, l := range l.lexers {
 		for _, lmt := range l.Config().MimeTypes {
-			if mimeType == lmt {
+			if strings.EqualFold(mimeType, lmt) {
 				matched = append(matched, l)
 			}
 		}
