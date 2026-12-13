@@ -1,0 +1,18 @@
+#include <stdio.h>
+
+struct Δομή {
+    int مرحبا;
+};
+
+static int جمع(int س) {
+    return س + 1;
+}
+
+int main(void) {
+    struct Δομή 变量 = { 1 };
+    int ñandú = جمع(变量.مرحبا);
+    if (ñandú > 0) goto نهاية;
+نهاية:
+    printf("%d\n", ñandú);
+    return 0;
+}
