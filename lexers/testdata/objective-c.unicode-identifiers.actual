@@ -1,0 +1,24 @@
+@interface Δομή
+{
+    int مرحبا;
+}
+- (int)جمع:(int)س;
+@end
+
+@implementation Δομή
+- (int)جمع:(int)س {
+    return س + مرحبا;
+}
+@end
+
+static int مضاعف(int قيمة) {
+    return قيمة * 2;
+}
+
+int main(void) {
+    Δομή *变量 = 0;
+    int ñandú = مضاعف(1);
+    if (变量 != 0) goto نهاية;
+نهاية:
+    return ñandú;
+}

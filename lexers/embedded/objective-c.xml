@@ -70,7 +70,7 @@
       </rule>
     </state>
     <state name="root">
-      <rule pattern="^([-+])(\s*)(\(.*?\))?(\s*)([a-zA-Z$_][\w$]*:?)">
+      <rule pattern="^([-+])(\s*)(\(.*?\))?(\s*)([$_\p{L}][\w$]*:?)">
         <bygroups>
           <token type="Punctuation"/>
           <token type="Text"/>
@@ -83,7 +83,7 @@
       <rule>
         <include state="whitespace"/>
       </rule>
-      <rule pattern="((?:[\w*\s])+?(?:\s|[*]))([a-zA-Z_]\w*)(\s*\([^;]*?\))([^;{]*)(\{)">
+      <rule pattern="((?:[\w*\s])+?(?:\s|[*]))([_\p{L}]\w*)(\s*\([^;]*?\))([^;{]*)(\{)">
         <bygroups>
           <usingself state="root"/>
           <token type="NameFunction"/>
@@ -93,7 +93,7 @@
         </bygroups>
         <push state="function"/>
       </rule>
-      <rule pattern="((?:[\w*\s])+?(?:\s|[*]))([a-zA-Z_]\w*)(\s*\([^;]*?\))([^;]*)(;)">
+      <rule pattern="((?:[\w*\s])+?(?:\s|[*]))([_\p{L}]\w*)(\s*\([^;]*?\))([^;]*)(;)">
         <bygroups>
           <usingself state="root"/>
           <token type="NameFunction"/>
@@ -236,14 +236,14 @@
       <rule words="true false NULL" suffix="\b">
         <token type="NameBuiltin"/>
       </rule>
-      <rule pattern="([a-zA-Z_]\w*)(\s*)(:)(?!:)">
+      <rule pattern="([_\p{L}]\w*)(\s*)(:)(?!:)">
         <bygroups>
           <token type="NameLabel"/>
           <token type="Text"/>
           <token type="Punctuation"/>
         </bygroups>
       </rule>
-      <rule pattern="[a-zA-Z_]\w*">
+      <rule pattern="[_\p{L}]\w*">
         <token type="Name"/>
       </rule>
     </state>
@@ -257,14 +257,14 @@
       <rule pattern="\.\.\.">
         <token type="Punctuation"/>
       </rule>
-      <rule pattern="(\(.*?\))(\s*)([a-zA-Z$_][\w$]*)">
+      <rule pattern="(\(.*?\))(\s*)([$_\p{L}][\w$]*)">
         <bygroups>
           <usingself state="root"/>
           <token type="Text"/>
           <token type="NameVariable"/>
         </bygroups>
       </rule>
-      <rule pattern="[a-zA-Z$_][\w$]*:">
+      <rule pattern="[$_\p{L}][\w$]*:">
         <token type="NameFunction"/>
       </rule>
       <rule pattern=";">
@@ -293,7 +293,7 @@
       </rule>
     </state>
     <state name="oc_classname">
-      <rule pattern="([a-zA-Z$_][\w$]*)(\s*:\s*)([a-zA-Z$_][\w$]*)?(\s*)(\{)">
+      <rule pattern="([$_\p{L}][\w$]*)(\s*:\s*)([$_\p{L}][\w$]*)?(\s*)(\{)">
         <bygroups>
           <token type="NameClass"/>
           <token type="Text"/>
@@ -303,7 +303,7 @@
         </bygroups>
         <push state="#pop" state="oc_ivars"/>
       </rule>
-      <rule pattern="([a-zA-Z$_][\w$]*)(\s*:\s*)([a-zA-Z$_][\w$]*)?">
+      <rule pattern="([$_\p{L}][\w$]*)(\s*:\s*)([$_\p{L}][\w$]*)?">
         <bygroups>
           <token type="NameClass"/>
           <token type="Text"/>
@@ -311,7 +311,7 @@
         </bygroups>
         <pop depth="1"/>
       </rule>
-      <rule pattern="([a-zA-Z$_][\w$]*)(\s*)(\([a-zA-Z$_][\w$]*\))(\s*)(\{)">
+      <rule pattern="([$_\p{L}][\w$]*)(\s*)(\([$_\p{L}][\w$]*\))(\s*)(\{)">
         <bygroups>
           <token type="NameClass"/>
           <token type="Text"/>
@@ -321,7 +321,7 @@
         </bygroups>
         <push state="#pop" state="oc_ivars"/>
       </rule>
-      <rule pattern="([a-zA-Z$_][\w$]*)(\s*)(\([a-zA-Z$_][\w$]*\))">
+      <rule pattern="([$_\p{L}][\w$]*)(\s*)(\([$_\p{L}][\w$]*\))">
         <bygroups>
           <token type="NameClass"/>
           <token type="Text"/>
@@ -329,7 +329,7 @@
         </bygroups>
         <pop depth="1"/>
       </rule>
-      <rule pattern="([a-zA-Z$_][\w$]*)(\s*)(\{)">
+      <rule pattern="([$_\p{L}][\w$]*)(\s*)(\{)">
         <bygroups>
           <token type="NameClass"/>
           <token type="Text"/>
@@ -337,7 +337,7 @@
         </bygroups>
         <push state="#pop" state="oc_ivars"/>
       </rule>
-      <rule pattern="([a-zA-Z$_][\w$]*)">
+      <rule pattern="([$_\p{L}][\w$]*)">
         <token type="NameClass"/>
         <pop depth="1"/>
       </rule>
@@ -432,14 +432,14 @@
       </rule>
     </state>
     <state name="oc_forward_classname">
-      <rule pattern="([a-zA-Z$_][\w$]*)(\s*,\s*)">
+      <rule pattern="([$_\p{L}][\w$]*)(\s*,\s*)">
         <bygroups>
           <token type="NameClass"/>
           <token type="Text"/>
         </bygroups>
         <push state="oc_forward_classname"/>
       </rule>
-      <rule pattern="([a-zA-Z$_][\w$]*)(\s*;?)">
+      <rule pattern="([$_\p{L}][\w$]*)(\s*;?)">
         <bygroups>
           <token type="NameClass"/>
           <token type="Text"/>
