@@ -34,7 +34,7 @@
           <using lexer="Bash" />
         </bygroups>
       </rule>
-      <rule pattern="(VOLUME|ENTRYPOINT|CMD|SHELL)((?:\s*\\?\s*))(\[.*?\])">
+      <rule pattern="(VOLUME|ENTRYPOINT|CMD|SHELL)((?:\s*\\?\s*))(\[(?:&#34;(?:\\[^\r\n]|[^&#34;\\\r\n])*&#34;|[^\]&#34;\r\n])*\])">
         <bygroups>
           <token type="Keyword" />
           <using lexer="Bash" />
