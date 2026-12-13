@@ -1,0 +1,377 @@
+<lexer>
+  <config>
+    <name>Justfile</name>
+    <alias>just</alias>
+    <alias>justfile</alias>
+    <filename>Justfile</filename>
+    <filename>justfile</filename>
+    <filename>.justfile</filename>
+    <filename>*.just</filename>
+    <ensure_nl>true</ensure_nl>
+  </config>
+  <rules>
+    <state name="root">
+      <rule pattern="\uFEFF">
+        <token type="Text"/>
+      </rule>
+      <rule pattern="#!.*">
+        <token type="CommentPreproc"/>
+      </rule>
+      <rule pattern="\[">
+        <token type="Punctuation"/>
+        <push state="attributes"/>
+      </rule>
+      <rule pattern="(export|eager)([ \t]+)([a-zA-Z_][\w-]*)([ \t]*)(:=)">
+        <bygroups>
+          <token type="KeywordDeclaration"/>
+          <token type="TextWhitespace"/>
+          <token type="NameVariable"/>
+          <token type="TextWhitespace"/>
+          <token type="Operator"/>
+        </bygroups>
+        <push state="line-expression"/>
+      </rule>
+      <rule pattern="(alias)([ \t]+)([a-zA-Z_][\w-]*)([ \t]*)(:=)">
+        <bygroups>
+          <token type="KeywordDeclaration"/>
+          <token type="TextWhitespace"/>
+          <token type="NameFunction"/>
+          <token type="TextWhitespace"/>
+          <token type="Operator"/>
+        </bygroups>
+        <push state="line-expression"/>
+      </rule>
+      <rule pattern="(mod)(\??)([ \t]+)([a-zA-Z_][\w-]*)(?=[ \t]*(?:(?:x[ \t]*)?['&quot;]|#|$))">
+        <bygroups>
+          <token type="KeywordNamespace"/>
+          <token type="Operator"/>
+          <token type="TextWhitespace"/>
+          <token type="NameNamespace"/>
+        </bygroups>
+        <push state="line-expression"/>
+      </rule>
+      <rule pattern="import(?=\?|[ \t]+(?:x[ \t]*)?['&quot;])">
+        <token type="KeywordNamespace"/>
+        <push state="line-expression"/>
+      </rule>
+      <rule pattern="(set)([ \t]+)([a-zA-Z_][\w-]*)(?=[ \t]*(?::=|#|$))">
+        <bygroups>
+          <token type="KeywordDeclaration"/>
+          <token type="TextWhitespace"/>
+          <token type="NameAttribute"/>
+        </bygroups>
+        <push state="line-expression"/>
+      </rule>
+      <rule pattern="unexport(?=[ \t]+[a-zA-Z_][\w-]*[ \t]*(?:#|$))">
+        <token type="KeywordDeclaration"/>
+        <push state="line-expression"/>
+      </rule>
+      <rule pattern="[a-zA-Z_][\w-]*(?=[ \t]*:=)">
+        <token type="NameVariable"/>
+        <push state="line-expression"/>
+      </rule>
+      <rule pattern="[a-zA-Z_][\w-]*(?=[ \t]*\()">
+        <token type="NameFunction"/>
+        <push state="line-expression"/>
+      </rule>
+      <rule pattern="(@?)([a-zA-Z_][\w-]*)">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="NameFunction"/>
+        </bygroups>
+        <push state="recipe-parameters"/>
+      </rule>
+      <rule pattern="\n">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule>
+        <include state="expression"/>
+      </rule>
+    </state>
+    <state name="line-expression">
+      <rule pattern="\n">
+        <token type="TextWhitespace"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="expression"/>
+      </rule>
+    </state>
+    <state name="attributes">
+      <rule pattern="\]">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[a-zA-Z_][\w-]*(?=[ \t]*(?:[(:,\]]|\n|$))">
+        <token type="NameDecorator"/>
+      </rule>
+      <rule pattern="\n">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule>
+        <include state="expression"/>
+      </rule>
+    </state>
+    <state name="recipe-parameters">
+      <rule pattern=":(?![:=])">
+        <token type="Operator"/>
+        <mutators>
+          <pop depth="1"/>
+          <push state="recipe-dependencies"/>
+        </mutators>
+      </rule>
+      <rule pattern="\n">
+        <token type="TextWhitespace"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="expression"/>
+      </rule>
+    </state>
+    <state name="recipe-dependencies">
+      <rule pattern="\n">
+        <token type="TextWhitespace"/>
+        <mutators>
+          <pop depth="1"/>
+          <push state="recipe-body"/>
+        </mutators>
+      </rule>
+      <rule pattern="\(">
+        <token type="Punctuation"/>
+        <push state="dependency-target"/>
+      </rule>
+      <rule>
+        <include state="dependency-namespace"/>
+      </rule>
+      <rule pattern="[a-zA-Z_][\w-]*">
+        <token type="NameFunction"/>
+      </rule>
+      <rule>
+        <include state="expression"/>
+      </rule>
+    </state>
+    <state name="dependency-target">
+      <rule pattern="[ \t\n]+">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule pattern="#.*">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule>
+        <include state="dependency-namespace"/>
+      </rule>
+      <rule pattern="[a-zA-Z_][\w-]*">
+        <token type="NameFunction"/>
+        <mutators>
+          <pop depth="1"/>
+          <push state="expression-group"/>
+        </mutators>
+      </rule>
+    </state>
+    <state name="dependency-namespace">
+      <rule pattern="[a-zA-Z_][\w-]*(?=[ \t]*::)">
+        <token type="NameNamespace"/>
+      </rule>
+      <rule pattern="::">
+        <token type="Operator"/>
+      </rule>
+    </state>
+    <state name="recipe-body">
+      <rule pattern="[ \t]*\n">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule pattern="([ \t]+)(#![^{\n]*)">
+        <bygroups>
+          <token type="TextWhitespace"/>
+          <token type="CommentPreproc"/>
+        </bygroups>
+        <push state="recipe-line"/>
+      </rule>
+      <rule pattern="([ \t]+)(@-|-@|@|-)?">
+        <bygroups>
+          <token type="TextWhitespace"/>
+          <token type="Operator"/>
+        </bygroups>
+        <push state="recipe-line"/>
+      </rule>
+      <rule pattern="">
+        <pop depth="1"/>
+      </rule>
+    </state>
+    <state name="recipe-line">
+      <rule pattern="\n">
+        <token type="TextWhitespace"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="interpolation-start"/>
+      </rule>
+      <rule pattern="[^{\n]+|\{">
+        <token type="Text"/>
+      </rule>
+    </state>
+    <state name="interpolation-start">
+      <rule pattern="\{\{\{\{">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="\{\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+    </state>
+    <state name="interpolation">
+      <rule pattern="\}\}">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\n">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule>
+        <include state="expression"/>
+      </rule>
+    </state>
+    <state name="expression-group">
+      <rule pattern="[])}]">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\n">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule>
+        <include state="expression"/>
+      </rule>
+    </state>
+    <state name="expression">
+      <rule pattern="[ \t]+">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule pattern="\\\n">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule pattern="#.*">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule>
+        <include state="strings"/>
+      </rule>
+      <rule pattern="(?:if|else)(?![\w-])">
+        <token type="Keyword"/>
+      </rule>
+      <rule pattern="(?:true|false)(?![\w-])">
+        <token type="KeywordConstant"/>
+      </rule>
+      <rule pattern="[a-zA-Z_][\w-]*(?=[ \t]*\()">
+        <token type="NameFunction"/>
+      </rule>
+      <rule pattern="[a-zA-Z_][\w-]*">
+        <token type="NameVariable"/>
+      </rule>
+      <rule pattern=":=|::|==|!=|=~|!~|&amp;&amp;|\|\||\+\+|[+:=*/!$?@-]">
+        <token type="Operator"/>
+      </rule>
+      <rule pattern="[([{]">
+        <token type="Punctuation"/>
+        <push state="expression-group"/>
+      </rule>
+      <rule pattern=",">
+        <token type="Punctuation"/>
+      </rule>
+    </state>
+    <state name="strings">
+      <rule pattern="x(?=[ \t]*['&quot;])">
+        <token type="LiteralStringAffix"/>
+      </rule>
+      <rule pattern="(f)([ \t]*)(&quot;&quot;&quot;)">
+        <bygroups>
+          <token type="LiteralStringAffix"/>
+          <token type="TextWhitespace"/>
+          <token type="LiteralStringDouble"/>
+        </bygroups>
+        <push state="format-triple-double"/>
+      </rule>
+      <rule pattern="(f)([ \t]*)(''')">
+        <bygroups>
+          <token type="LiteralStringAffix"/>
+          <token type="TextWhitespace"/>
+          <token type="LiteralStringSingle"/>
+        </bygroups>
+        <push state="format-triple-single"/>
+      </rule>
+      <rule pattern="(f)([ \t]*)(&quot;)">
+        <bygroups>
+          <token type="LiteralStringAffix"/>
+          <token type="TextWhitespace"/>
+          <token type="LiteralStringDouble"/>
+        </bygroups>
+        <push state="format-double"/>
+      </rule>
+      <rule pattern="(f)([ \t]*)(')">
+        <bygroups>
+          <token type="LiteralStringAffix"/>
+          <token type="TextWhitespace"/>
+          <token type="LiteralStringSingle"/>
+        </bygroups>
+        <push state="format-single"/>
+      </rule>
+      <rule pattern="(?s)&quot;&quot;&quot;(?:\\.|(?!&quot;&quot;&quot;)[^\\])*&quot;&quot;&quot;|&quot;(?:\\.|[^&quot;\\])*&quot;">
+        <token type="LiteralStringDouble"/>
+      </rule>
+      <rule pattern="(?s)'''(?:(?!''').)*'''|'[^']*'">
+        <token type="LiteralStringSingle"/>
+      </rule>
+      <rule pattern="(?s)&#96;&#96;&#96;(?:(?!&#96;&#96;&#96;).)*&#96;&#96;&#96;|&#96;[^&#96;]*&#96;">
+        <token type="LiteralStringBacktick"/>
+      </rule>
+    </state>
+    <state name="format-triple-double">
+      <rule pattern="&quot;&quot;&quot;">
+        <token type="LiteralStringDouble"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="interpolation-start"/>
+      </rule>
+      <rule pattern="(?s)\\.|[^&quot;\\{]+|[&quot;{]">
+        <token type="LiteralStringDouble"/>
+      </rule>
+    </state>
+    <state name="format-triple-single">
+      <rule pattern="'''">
+        <token type="LiteralStringSingle"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="interpolation-start"/>
+      </rule>
+      <rule pattern="[^'{]+|['{]">
+        <token type="LiteralStringSingle"/>
+      </rule>
+    </state>
+    <state name="format-double">
+      <rule pattern="&quot;">
+        <token type="LiteralStringDouble"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="interpolation-start"/>
+      </rule>
+      <rule pattern="(?s)\\.|[^&quot;\\{]+|\{">
+        <token type="LiteralStringDouble"/>
+      </rule>
+    </state>
+    <state name="format-single">
+      <rule pattern="'">
+        <token type="LiteralStringSingle"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="interpolation-start"/>
+      </rule>
+      <rule pattern="[^'{]+|\{">
+        <token type="LiteralStringSingle"/>
+      </rule>
+    </state>
+  </rules>
+</lexer>

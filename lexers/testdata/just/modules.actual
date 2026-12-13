@@ -1,0 +1,26 @@
+#!/usr/bin/env -S just --justfile
+
+import? 'local.just'
+mod build 'recipes/build.just'
+mod? tools
+alias c := build::compile
+set shell := ["sh", "-c"]
+set dotenv-load
+export PROFILE := "debug"
+
+message := f'profile {{PROFILE}}'
+path := x'~/src'
+description := """
+    Just supports
+    multiline strings.
+"""
+
+[group('build'), no-cd]
+[doc('Build a target')]
+@compile $target='main' *flags: build::prepare \
+    (build::compile target) && tools::clean
+    #!{{ if os() == "windows" { "pwsh" } else { "sh" } }}
+    echo '{{{{escaped}}'
+    echo {{ if target == "main" {
+        uppercase(target)
+    } else { target }}}
