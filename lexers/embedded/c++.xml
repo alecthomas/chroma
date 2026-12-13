@@ -33,7 +33,7 @@
           <token type="Text"/>
         </bygroups>
       </rule>
-      <rule pattern="[a-zA-Z_]\w*">
+      <rule pattern="[_\p{L}]\w*">
         <token type="NameClass"/>
         <pop depth="1"/>
       </rule>
@@ -215,14 +215,14 @@
       <rule words="true false NULL" suffix="\b">
         <token type="NameBuiltin"/>
       </rule>
-      <rule pattern="([a-zA-Z_]\w*)(\s*)(:)(?!:)">
+      <rule pattern="([_\p{L}]\w*)(\s*)(:)(?!:)">
         <bygroups>
           <token type="NameLabel"/>
           <token type="Text"/>
           <token type="Punctuation"/>
         </bygroups>
       </rule>
-      <rule pattern="[a-zA-Z_]\w*">
+      <rule pattern="[_\p{L}]\w*">
         <token type="Name"/>
       </rule>
     </state>
@@ -284,7 +284,7 @@
       <rule>
         <include state="whitespace"/>
       </rule>
-      <rule pattern="((?:[\w*\s])+?(?:\s|[*]))([a-zA-Z_]\w*)(\s*\([^;]*?\))([^;{]*)(\{)">
+      <rule pattern="((?:[\w*\s])+?(?:\s|[*]))([_\p{L}]\w*)(\s*\([^;]*?\))([^;{]*)(\{)">
         <bygroups>
           <usingself state="root"/>
           <token type="NameFunction"/>
@@ -294,7 +294,7 @@
         </bygroups>
         <push state="function"/>
       </rule>
-      <rule pattern="((?:[\w*\s])+?(?:\s|[*]))([a-zA-Z_]\w*)(\s*\([^;]*?\))([^;]*)(;)">
+      <rule pattern="((?:[\w*\s])+?(?:\s|[*]))([_\p{L}]\w*)(\s*\([^;]*?\))([^;]*)(;)">
         <bygroups>
           <usingself state="root"/>
           <token type="NameFunction"/>
