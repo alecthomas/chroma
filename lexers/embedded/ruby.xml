@@ -49,7 +49,7 @@
       </rule>
     </state>
     <state name="strings">
-      <rule pattern="\:@{0,2}[a-zA-Z_]\w*[!?]?">
+      <rule pattern="\:@{0,2}[_\p{L}]\w*[!?]?">
         <token type="LiteralStringSymbol"/>
       </rule>
       <rule pattern="\:@{0,2}(===|\[\]=|&lt;=&gt;|\*\*|==|&gt;=|\+@|&lt;&gt;|&gt;&gt;|&lt;&lt;|-@|\[\]|~|`|\^|\||&amp;|&lt;|%|/|&gt;|\+|-|\*)">
@@ -65,7 +65,7 @@
         <token type="LiteralStringSymbol"/>
         <push state="simple-sym"/>
       </rule>
-      <rule pattern="([a-zA-Z_]\w*)(:)(?!:)">
+      <rule pattern="([_\p{L}]\w*)(:)(?!:)">
         <bygroups>
           <token type="LiteralStringSymbol"/>
           <token type="Punctuation"/>
@@ -226,10 +226,10 @@
         <token type="LiteralStringInterpol"/>
         <push state="in-intp"/>
       </rule>
-      <rule pattern="#@@?[a-zA-Z_]\w*">
+      <rule pattern="#@@?[_\p{L}]\w*">
         <token type="LiteralStringInterpol"/>
       </rule>
-      <rule pattern="#\$[a-zA-Z_]\w*">
+      <rule pattern="#\$[_\p{L}]\w*">
         <token type="LiteralStringInterpol"/>
       </rule>
     </state>
@@ -296,7 +296,7 @@
       <rule words="defined? return ensure rescue unless undef until break begin elsif super alias while retry BEGIN raise yield redo next case when then else end for END do if in" suffix="\b">
         <token type="Keyword"/>
       </rule>
-      <rule pattern="(module)(\s+)([a-zA-Z_]\w*(?:::[a-zA-Z_]\w*)*)">
+      <rule pattern="(module)(\s+)([_\p{L}]\w*(?:::[_\p{L}]\w*)*)">
         <bygroups>
           <token type="Keyword"/>
           <token type="Text"/>
@@ -339,7 +339,7 @@
       <rule pattern="__(FILE|LINE)__\b">
         <token type="NameBuiltinPseudo"/>
       </rule>
-      <rule pattern="(?&lt;!\w)(&lt;&lt;-?)([&#34;`\&#39;]?)([a-zA-Z_]\w*)(\2)(.*?\n)">
+      <rule pattern="(?&lt;!\w)(&lt;&lt;-?)([&#34;`\&#39;]?)([_\p{L}]\w*)(\2)(.*?\n)">
         <token type="LiteralString"/>
       </rule>
       <rule pattern="(&lt;&lt;-?)(&#34;|\&#39;)()(\2)(.*?\n)">
@@ -402,10 +402,10 @@
           <token type="Operator"/>
         </bygroups>
       </rule>
-      <rule pattern="@@[a-zA-Z_]\w*">
+      <rule pattern="@@[_\p{L}]\w*">
         <token type="NameVariableClass"/>
       </rule>
-      <rule pattern="@[a-zA-Z_]\w*">
+      <rule pattern="@[_\p{L}]\w*">
         <token type="NameVariableInstance"/>
       </rule>
       <rule pattern="\$\w+">
@@ -438,13 +438,13 @@
           <token type="NameOperator"/>
         </bygroups>
       </rule>
-      <rule pattern="(\.|::)([a-zA-Z_]\w*[!?]?|[*%&amp;^`~+\-/\[&lt;&gt;=])">
+      <rule pattern="(\.|::)([_\p{L}]\w*[!?]?|[*%&amp;^`~+\-/\[&lt;&gt;=])">
         <bygroups>
           <token type="Operator"/>
           <token type="Name"/>
         </bygroups>
       </rule>
-      <rule pattern="[a-zA-Z_]\w*[!?]?">
+      <rule pattern="[_\p{L}]\w*[!?]?">
         <token type="Name"/>
       </rule>
       <rule pattern="(\[|\]|\*\*|&lt;&lt;?|&gt;&gt;?|&gt;=|&lt;=|&lt;=&gt;|=~|={3}|!~|&amp;&amp;?|\|\||\.{1,3})">
@@ -534,7 +534,7 @@
         <token type="Punctuation"/>
         <push state="defexpr"/>
       </rule>
-      <rule pattern="(?:([a-zA-Z_]\w*)(\.))?([a-zA-Z_]\w*[!?]?|\*\*?|[-+]@?|[/%&amp;|^`~]|\[\]=?|&lt;&lt;|&gt;&gt;|&lt;=?&gt;|&gt;=?|===?)">
+      <rule pattern="(?:([_\p{L}]\w*)(\.))?([_\p{L}]\w*[!?]?|\*\*?|[-+]@?|[/%&amp;|^`~]|\[\]=?|&lt;&lt;|&gt;&gt;|&lt;=?&gt;|&gt;=?|===?)">
         <bygroups>
           <token type="NameClass"/>
           <token type="Operator"/>
