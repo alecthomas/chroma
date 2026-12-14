@@ -50,7 +50,7 @@
       <rule pattern="\s+">
         <token type="TextWhitespace"/>
       </rule>
-      <rule pattern="(#|--).*\n?">
+      <rule pattern="(?:#|--(?=[\x00-\x20\x7f]|\z)).*\n?">
         <token type="CommentSingle"/>
       </rule>
       <rule pattern="/\*">
