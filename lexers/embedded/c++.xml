@@ -161,7 +161,7 @@
         </bygroups>
         <push state="string"/>
       </rule>
-      <rule pattern="(L?)(&#39;)(\\.|\\[0-7]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\\&#39;\n])(&#39;)">
+      <rule pattern="((?:u8|u|U|L)?)(&#39;)(\\u[a-fA-F0-9]{4}|\\U[a-fA-F0-9]{8}|\\.|\\[0-7]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\\&#39;\n])(&#39;)">
         <bygroups>
           <token type="LiteralStringAffix"/>
           <token type="LiteralStringChar"/>
