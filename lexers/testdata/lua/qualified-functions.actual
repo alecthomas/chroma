@@ -1,0 +1,5 @@
+function plain --[[before parameters]]() end
+function pkg --[[before dot]].nested --[=[contains ]]
+and closes later]=]:run() end
+function pkg -- line comment
+.other() end
