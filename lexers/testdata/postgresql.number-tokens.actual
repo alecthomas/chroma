@@ -1,0 +1,2 @@
+SELECT 42, 1.5, .5, 1., 1e-5, 1.E+2
+FROM schema_name.table_name;
