@@ -1,0 +1,12 @@
+//TODO: document this
+//https://example.com/
+// line file.go:12
+//no-space
+//
+//go:generate stringer -type Kind
+//lint:ignore ST1000 explanation
+//line generated.go:12
+//extern foreign
+//export F
+// +build linux
+//+build linux

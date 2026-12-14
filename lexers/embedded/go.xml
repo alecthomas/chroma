@@ -18,7 +18,7 @@
       <rule pattern="\s+">
         <token type="TextWhitespace"/>
       </rule>
-      <rule pattern="//[^\s\n\r][^\n\r]*">
+      <rule pattern="//(?:line |extern |export |[a-z0-9]+:[a-z0-9]|[ \t]*\+build(?:[ \t]|$))[^\n\r]*">
         <token type="CommentPreproc"/>
       </rule>
       <rule pattern="//[^\n\r]*">
