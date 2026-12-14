@@ -1,0 +1,11 @@
+class Δομή {
+    int مرحبا = 1
+
+    int مضاعف(int قيمة) {
+        return قيمة * 2
+    }
+}
+
+def 变量 = new Δομή()
+def ñandú = 变量.مضاعف(3)
+def résultat = [ñandú: ñandú, 键: 变量.مرحبا]

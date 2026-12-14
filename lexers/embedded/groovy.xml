@@ -18,7 +18,7 @@
       </rule>
     </state>
     <state name="base">
-      <rule pattern="^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+)+?)([a-zA-Z_]\w*)(\s*)(\()">
+      <rule pattern="^(\s*(?:[_\p{L}][\w.\[\]]*\s+)+?)([_\p{L}]\w*)(\s*)(\()">
         <bygroups>
           <usingself state="root"/>
           <token type="NameFunction"/>
@@ -35,7 +35,7 @@
       <rule pattern="/\*.*?\*/">
         <token type="CommentMultiline"/>
       </rule>
-      <rule pattern="@[a-zA-Z_][\w.]*">
+      <rule pattern="@[_\p{L}][\w.]*">
         <token type="NameDecorator"/>
       </rule>
       <rule words="as assert break case catch continue default do else finally for if in goto instanceof new return switch this throw try while in as" suffix="\b">
@@ -91,16 +91,16 @@
       <rule pattern="&#39;\\.&#39;|&#39;[^\\]&#39;|&#39;\\u[0-9a-fA-F]{4}&#39;">
         <token type="LiteralStringChar"/>
       </rule>
-      <rule pattern="(\.)([a-zA-Z_]\w*)">
+      <rule pattern="(\.)([_\p{L}]\w*)">
         <bygroups>
           <token type="Operator"/>
           <token type="NameAttribute"/>
         </bygroups>
       </rule>
-      <rule pattern="[a-zA-Z_]\w*:">
+      <rule pattern="[_\p{L}]\w*:">
         <token type="NameLabel"/>
       </rule>
-      <rule pattern="[a-zA-Z_$]\w*">
+      <rule pattern="[$_\p{L}]\w*">
         <token type="Name"/>
       </rule>
       <rule pattern="[~^*!%&amp;\[\](){}&lt;&gt;|+=:;,./?-]">
@@ -120,7 +120,7 @@
       </rule>
     </state>
     <state name="class">
-      <rule pattern="[a-zA-Z_]\w*">
+      <rule pattern="[_\p{L}]\w*">
         <token type="NameClass"/>
         <pop depth="1"/>
       </rule>
