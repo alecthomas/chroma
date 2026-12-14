@@ -1,0 +1,17 @@
+fn borrow<'r#type, 'a>(raw: &'r#type str, normal: &'a str) -> &'r#type str {
+    let _: char = 'r';
+    let _: &str = "literal 'r#type";
+    'r#match: loop {
+        if normal.is_empty() {
+            break 'r#match;
+        }
+        'outer: loop {
+            if raw.is_empty() {
+                continue 'r#match;
+            }
+            break 'outer;
+        }
+        break 'r#match;
+    }
+    raw
+}

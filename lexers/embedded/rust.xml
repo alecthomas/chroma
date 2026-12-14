@@ -23,7 +23,7 @@
       </rule>
     </state>
     <state name="lifetime">
-      <rule pattern="[_\p{L}]+\w*">
+      <rule pattern="(?:r#)?[_\p{L}]+\w*">
         <token type="NameAttribute"/>
       </rule>
       <rule>
@@ -246,7 +246,7 @@
         <token type="Text"/>
         <push state="typename"/>
       </rule>
-      <rule pattern="(break|continue)(\b\s*)(\&#39;[_\p{L}]\w*)?">
+      <rule pattern="(break|continue)(\b\s*)(\&#39;(?:r#)?[_\p{L}]\w*)?">
         <bygroups>
           <token type="Keyword"/>
           <token type="TextWhitespace"/>
