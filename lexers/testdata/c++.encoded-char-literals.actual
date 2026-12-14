@@ -1,0 +1,7 @@
+constexpr auto ascii = u8'A';
+constexpr auto accented = u'\u00e9';
+constexpr auto smiling = U'\U0001f642';
+constexpr auto wide = L'Z';
+constexpr auto ordinary = '\'';
+constexpr auto escaped = u8'\x41';
+constexpr auto separated = 1'000;
