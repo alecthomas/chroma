@@ -1,0 +1,6 @@
+FROM alpine:3
+RUN ["printf", "%s", "$HOME", "a]b"]
+COPY ["a b.txt", "/work/"]
+ADD ["folder/archive.tar", "/work/"]
+RUN [ "$MODE" = ready ] && echo yes
+CMD ["printf", "%s", "a]b"]
