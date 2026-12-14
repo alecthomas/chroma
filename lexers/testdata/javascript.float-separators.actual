@@ -1,0 +1,6 @@
+const fraction = 1_024.5_625;
+const exponent = 1e1_0;
+const mixed = 1_2.3_4e-1_0;
+const trailingDot = 42.e+1_0;
+const leadingDot = .2_5;
+const control = 1_000n;
