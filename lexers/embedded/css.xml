@@ -7,7 +7,7 @@
   </config>
   <rules>
     <state name="numeric-end">
-      <rule words="vmin grad vmax turn dppx dpcm kHz dpi rad rem deg vw vh ch px mm cm in pt pc Hz ex em ms q s" suffix="\b">
+      <rule pattern="(?i:[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max)|r?(?:em|ex|cap|ch|ic|lh)|dppx|dpcm|khz|dpi|hz|grad|turn|rad|deg|px|mm|cm|in|pt|pc|ms|q|s)(?![a-zA-Z0-9_\\-]|[^\x00-\x7f])">
         <token type="KeywordType"/>
       </rule>
       <rule pattern="%">
