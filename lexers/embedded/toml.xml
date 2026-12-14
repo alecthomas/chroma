@@ -16,6 +16,9 @@
       <rule pattern="#.*">
         <token type="Comment"/>
       </rule>
+      <rule pattern="[A-Za-z0-9_-]+(?=(?:[ \t]*\.[ \t]*(?:[A-Za-z0-9_-]+|&#34;(?:\\.|[^&#34;\\\r\n])*&#34;|&#39;[^&#39;\r\n]*&#39;))*[ \t]*=)">
+        <token type="NameOther"/>
+      </rule>
       <rule words="false true" suffix="\b">
         <token type="KeywordConstant"/>
       </rule>
