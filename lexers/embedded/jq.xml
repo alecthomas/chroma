@@ -52,7 +52,7 @@
       <rule pattern="//=|[|][=]|\+=|-=|\*=|/=|%=|==|!=|&lt;=|&gt;=|&lt;|&gt;|//|\?//|\|">
         <token type="Operator"/>
       </rule>
-      <rule pattern="[-+*/%?]">
+      <rule pattern="[-+*/%?=]">
         <token type="Operator"/>
       </rule>
       <rule pattern="\(">
