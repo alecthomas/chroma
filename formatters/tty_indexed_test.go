@@ -10,6 +10,8 @@ import (
 
 	assert "github.com/alecthomas/assert/v2"
 	"github.com/alecthomas/chroma/v3"
+	"github.com/alecthomas/chroma/v3/lexers"
+	"github.com/alecthomas/chroma/v3/styles"
 )
 
 func TestTTYTableEntriesAreDistinct(t *testing.T) {
@@ -104,5 +106,14 @@ func TestFormattersRecoverIteratorPanic(t *testing.T) {
 			}))
 			assert.Equal(t, sentinel, err)
 		})
+	}
+}
+
+func BenchmarkTTY256Formatter(b *testing.B) {
+	for b.Loop() {
+		it, err := lexers.Get("go").Tokenise("package main\nfunc main()\n{\nprintln(`hello world`)\n}\n")
+		assert.NoError(b, err)
+		err = TTY256.Format(io.Discard, styles.Fallback, it)
+		assert.NoError(b, err)
 	}
 }
