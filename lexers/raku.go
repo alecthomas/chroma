@@ -2,6 +2,7 @@ package lexers
 
 import (
 	"iter"
+	"maps"
 	"regexp"
 	"slices"
 	"strings"
@@ -1439,6 +1440,8 @@ func replaceRule(rule ruleReplacingConfig) MutatorFunc {
 
 		cRule := makeRule(ruleConfig)
 
+		ensureOwnedStateRules(state, stateName)
+
 		switch rule.rulePosition {
 		case topRule:
 			state.Rules[stateName][0] = cRule
@@ -1467,6 +1470,25 @@ func replaceRule(rule ruleReplacingConfig) MutatorFunc {
 		}
 
 		return nil
+	}
+}
+
+type rakuClonedRulesKey struct{}
+
+// Clone the shared rule map and target state slice once per tokenisation so
+// dynamic rules stay isolated from concurrent or subsequent calls.
+func ensureOwnedStateRules(state *LexerState, stateName string) {
+	cloned, _ := state.Get(rakuClonedRulesKey{}).(map[string]bool)
+	if cloned == nil {
+		rules := make(CompiledRules, len(state.Rules))
+		maps.Copy(rules, state.Rules)
+		state.Rules = rules
+		cloned = map[string]bool{}
+		state.Set(rakuClonedRulesKey{}, cloned)
+	}
+	if !cloned[stateName] {
+		state.Rules[stateName] = slices.Clone(state.Rules[stateName])
+		cloned[stateName] = true
 	}
 }
 
