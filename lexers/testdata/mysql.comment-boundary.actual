@@ -1,0 +1,7 @@
+SELECT 5--2;
+SELECT 1; -- space
+SELECT 2; --	tab
+SELECT 3; --control
+SELECT 4; #hash
+SELECT 5; --
+--
