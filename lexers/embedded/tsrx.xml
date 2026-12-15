@@ -248,7 +248,7 @@
       </rule>
       <rule pattern="\$\{">
         <token type="LiteralStringInterpol" />
-        <push state="interp-inside" />
+        <push state="interp-inside" state="slashstartsregex" />
       </rule>
       <rule pattern="\$">
         <token type="LiteralStringBacktick" />
