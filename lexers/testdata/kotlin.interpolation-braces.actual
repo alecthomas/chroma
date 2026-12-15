@@ -1,0 +1,9 @@
+val regular = "answer: ${"}"} tail"
+val character = "brace: ${'{'} tail"
+val triple = "${"""raw }"""} tail"
+val nested = "answer: ${"nested ${"}"} tail"} done"
+val escaped = "quote: ${"escaped \" and {"} tail"
+val comments = """${1 /* outer } /* inner { */ */ + // }
+2} tail"""
+val expression = "number: ${listOf(1).map { it + 1 }} tail"
+val next = 42

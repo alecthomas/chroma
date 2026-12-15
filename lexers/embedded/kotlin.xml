@@ -150,7 +150,68 @@
         <token type="LiteralStringInterpol"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="[^{}]+">
+      <rule pattern="&#34;{3}">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation-raw-string"/>
+      </rule>
+      <rule pattern="&#34;">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation-string"/>
+      </rule>
+      <rule pattern="&#39;(?:\\u[0-9a-fA-F]{4}|\\[^\n]|[^&#39;\\\n])&#39;|\x60[^\x60\n]+\x60">
+        <token type="LiteralStringInterpol"/>
+      </rule>
+      <rule pattern="//[^\n]*">
+        <token type="LiteralStringInterpol"/>
+      </rule>
+      <rule pattern="/\*">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation-comment"/>
+      </rule>
+      <rule pattern="[^{}&#34;&#39;/\x60]+|[&#39;/\x60]">
+        <token type="LiteralStringInterpol"/>
+      </rule>
+    </state>
+    <state name="interpolation-string">
+      <rule pattern="\\[^\n]">
+        <token type="LiteralStringInterpol"/>
+      </rule>
+      <rule pattern="&#34;">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="interpolation-string-content"/>
+      </rule>
+    </state>
+    <state name="interpolation-raw-string">
+      <rule pattern="&#34;{3,}">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="interpolation-string-content"/>
+      </rule>
+    </state>
+    <state name="interpolation-string-content">
+      <rule pattern="\$\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="[^$&#34;\\]+|[\s\S]">
+        <token type="LiteralStringInterpol"/>
+      </rule>
+    </state>
+    <state name="interpolation-comment">
+      <rule pattern="/\*">
+        <token type="LiteralStringInterpol"/>
+        <push/>
+      </rule>
+      <rule pattern="\*/">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^*/]+|[*/]">
         <token type="LiteralStringInterpol"/>
       </rule>
     </state>
