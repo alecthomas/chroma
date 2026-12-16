@@ -1,0 +1,2 @@
+{% if is_incremental() %}
+SELECT * FROM {{ ref('orders') }}

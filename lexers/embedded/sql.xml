@@ -45,7 +45,7 @@
       <rule pattern="[a-z_][\w$]*">
         <token type="Name"/>
       </rule>
-      <rule pattern="[;:()\[\],.]">
+      <rule pattern="[;:()\[\]{},.]">
         <token type="Punctuation"/>
       </rule>
     </state>
