@@ -115,7 +115,7 @@
       <rule pattern="@[a-z0-9]*[._]*[a-z0-9]*">
         <token type="NameVariable"/>
       </rule>
-      <rule pattern="[;:()\[\],.]">
+      <rule pattern="[;:()\[\]{},.]">
         <token type="Punctuation"/>
       </rule>
     </state>
