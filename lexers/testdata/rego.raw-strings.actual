@@ -1,0 +1,14 @@
+package example
+
+valid_name if regex.match(`^[a-z]+\d$`, input.name)
+
+valid_color if regex.match(`^#[0-9a-f]{6}$`, input.color)
+
+quote := `say "hi`
+
+empty := ``
+
+multiline := `first
+second`
+
+plain := "a`b" # not a `raw` string
