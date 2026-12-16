@@ -20,6 +20,7 @@ endif
 
 define HELP_TEXT
 Usage: make [target]
+Builds the project
 endef
 
 vpath %.c src
