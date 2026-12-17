@@ -1561,5 +1561,18 @@
   {"type":"Punctuation","value":"};"},
   {"type":"TextWhitespace","value":"\n"},
   {"type":"Punctuation","value":"};"},
+  {"type":"TextWhitespace","value":"\n\n"},
+  {"type":"NameLabel","value":"\u0026uart1"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Punctuation","value":"{"},
+  {"type":"TextWhitespace","value":"\n\t"},
+  {"type":"KeywordReserved","value":"status"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Operator","value":"="},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralString","value":"\"ok\""},
+  {"type":"Punctuation","value":";"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"Punctuation","value":"};"},
   {"type":"TextWhitespace","value":"\n"}
 ]

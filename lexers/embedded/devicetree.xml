@@ -140,6 +140,7 @@
       </rule>
 
       <rule pattern=";">
+        <token type="Punctuation" />
         <pop depth="1" />
       </rule>
     </state>
