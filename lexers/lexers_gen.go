@@ -2875,6 +2875,12 @@ var embeddedLexers = []struct {
 			"text/org",
 		},
 	}},
+	{"embedded/ottl.xml", chroma.Config{
+		Name: "OpenTelemetry Transformation Language",
+		Aliases: []string{
+			"ottl",
+		},
+	}},
 	{"embedded/pacmanconf.xml", chroma.Config{
 		Name: "PacmanConf",
 		Aliases: []string{
