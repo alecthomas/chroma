@@ -204,6 +204,9 @@
       </rule>
     </state>
     <state name="root">
+      <rule pattern="\A#! ?/.*?\n">
+        <token type="CommentHashbang" />
+      </rule>
       <rule>
         <include state="jsx" />
       </rule>
