@@ -1,0 +1,5 @@
+$y = $z ? 1 : 2
+$name = $null -eq $user ? 'guest' : $user.Name
+$x = ($a -gt 0) ? "positive" : "non-positive"
+[System.Math]::Round(1.5)
+:outer foreach ($i in $items) { break outer }
