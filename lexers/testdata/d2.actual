@@ -1,0 +1,80 @@
+# Checkout service architecture
+...@shared/theme
+
+title: |md
+  # Checkout service
+  Requests flow from the **browser** to `postgres`.
+| {near: top-center}
+
+"""
+Block comments can span
+several lines.
+"""
+
+vars: {
+  region: us-east-1
+  replicas: 3
+}
+
+classes: {
+  service: {
+    shape: hexagon
+    style: {
+      fill: "#e3f2fd"
+      stroke-width: 2
+      shadow: true
+    }
+  }
+}
+
+user: Customer {shape: person}
+user.tooltip: 'Signed in'
+user.class: [service; critical]
+cloud: AWS ${region} {
+  api: API gateway {class: service}
+  workers: Workers {
+    style.multiple: true
+    width: 240
+    tooltip: "Runs ${replicas}\tcopies"
+  }
+  db: Postgres {shape: cylinder}
+}
+
+user -> cloud.api: HTTPS
+cloud.api <- cloud.workers: poll
+cloud.workers <-> cloud.db: read/write {style.stroke-dash: 3}
+cloud.api -- user: session
+cloud.db -> backup: nightly {
+  target-arrowhead: {shape: diamond}
+  style.opacity: 0.6
+  style.animated: false
+}
+cloud.(api -> workers)[0].label: queue
+
+orders: {
+  shape: sql_table
+  id: int {constraint: primary_key}
+  user_id: int {constraint: foreign_key}
+  total: decimal(10, 2)
+}
+
+notes: |||md
+  Pipes such as `a | b` are fine inside a triple pipe block.
+|||
+
+summary: |
+  A bare pipe block is *markdown* too.
+|
+
+retry: |text
+  attempt 1; attempt 2
+|
+
+logo: @assets/logo
+legacy_cache: null
+*.style.font-size: 14
+(** -> **)[*].style.stroke: "#455a64"
+*: {
+  &shape: person
+  style.fill: "#fff3e0"
+}
