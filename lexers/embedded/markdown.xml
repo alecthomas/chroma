@@ -64,7 +64,7 @@
           <token type="LiteralString"/>
         </bygroups>
       </rule>
-      <rule pattern="^(```)(\w+)(\n)([\w\W]*?)(^```$)">
+      <rule pattern="^(```[ \t]*+)([\w#+.-]*+)([^`\n]*+\n)([\w\W]*?)(^```$)">
         <usingbygroup>
           <sublexer_name_group>2</sublexer_name_group>
           <code_group>4</code_group>
