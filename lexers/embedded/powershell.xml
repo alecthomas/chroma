@@ -135,7 +135,7 @@
       <rule pattern="\w+">
         <token type="Name"/>
       </rule>
-      <rule pattern="[.,;@{}\[\]$()=+*/\\&amp;%!~?^\x60|&lt;&gt;-]|::">
+      <rule pattern="::|[.,;:@{}\[\]$()=+*/\\&amp;%!~?^\x60|&lt;&gt;-]">
         <token type="Punctuation"/>
       </rule>
     </state>
