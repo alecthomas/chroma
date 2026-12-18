@@ -102,11 +102,14 @@
         <token type="CommentPreproc"/>
         <push state="end-part"/>
       </rule>
-      <rule pattern="\$\^[ADEFHILMOPSTWX]">
+      <rule pattern="\$\^[ACDEFHILMNOPRSTVWX]">
         <token type="NameVariableGlobal"/>
       </rule>
       <rule pattern="\$[\\\&#34;\[\]&#39;&amp;`+*.,;=%~?@$!&lt;&gt;(^|/-](?!\w)">
         <token type="NameVariableGlobal"/>
+      </rule>
+      <rule pattern="%=?(?=\s)">
+        <token type="Operator"/>
       </rule>
       <rule pattern="[$@%#]+">
         <token type="NameVariable"/>
