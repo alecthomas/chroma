@@ -52,10 +52,10 @@
       <rule pattern="[\-_^]?\\?(arranger|composer|copyright|dedication|doctitle|instrument|lsrtags|meter|opus|pdfarranger|pdfauthor|pdfcomposer|pdfcopyright|pdfcreationDate|pdfkeywords|pdfmodDate|pdfpoet|pdfsubject|pdfsubtitle|pdftitle|piece|poet|subsubtitle|subtitle|tagline|texidoc|title)(?=\d|[^\w\-]|[\-_][\W\d])"><token type="NameBuiltin"/></rule>
       <rule pattern="[\-_^]?\\.+?(?=\d|[^\w\-]|[\-_][\W\d])"><token type="NameVariable"/></rule>
       <rule pattern="(?x)
-               (?: [^\W\d] | - )+
+               (?> (?: [^\W\d] | - )+ )
                (?= (?: [^\W\d] | [\-.] )* \s* = )
               "><token type="NameVariable"/></rule>
-      <rule pattern="([^\W\d]|-)+?(?=\d|[^\w\-]|[\-_][\W\d])"><token type="Text"/></rule>
+      <rule pattern="([^\W\d]|-)+?(?=\d|[^\w\-]|[\-_][\W\d]|$)"><token type="Text"/></rule>
       <rule pattern="."><token type="Text"/></rule>
     </state>
     <state name="string">
