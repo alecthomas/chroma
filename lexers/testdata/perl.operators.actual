@@ -1,0 +1,8 @@
+my $rem = $total % $count;
+my $odd = $n % 2;
+$count %= $limit;
+my %seen = map { $_ => 1 } @items;
+my $version = $^V;
+my $compile_only = $^C;
+my $last_group = $^N;
+my $result = $^R;
