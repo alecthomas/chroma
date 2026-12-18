@@ -114,7 +114,7 @@
       </rule>
     </state>
     <state name="statements">
-      <rule words="reinterpret_cast static_assert thread_local dynamic_cast static_cast const_cast co_return protected namespace consteval constexpr typename co_await co_yield operator restrict explicit template override noexcept requires decltype alignof private alignas virtual mutable nullptr concept export friend typeid throws public delete final throw catch using this new try" suffix="\b">
+      <rule words="reinterpret_cast static_assert thread_local dynamic_cast static_cast const_cast co_return protected namespace consteval constinit constexpr typename co_await co_yield operator restrict explicit template override noexcept requires decltype alignof private alignas virtual mutable nullptr concept export friend typeid throws public delete final throw catch using this new try" suffix="\b">
         <token type="Keyword"/>
       </rule>
       <rule pattern="(enum)\b(\s+)(class)\b(\s*)">
@@ -221,6 +221,9 @@
           <token type="Text"/>
           <token type="Punctuation"/>
         </bygroups>
+      </rule>
+      <rule words="and_eq not_eq or_eq xor_eq bitand bitor compl and not xor or" suffix="\b">
+        <token type="OperatorWord"/>
       </rule>
       <rule pattern="[_\p{L}]\w*">
         <token type="Name"/>
