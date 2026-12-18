@@ -1,0 +1,8 @@
+constinit int x = 1;
+bool b = a and not c or d xor e;
+int y = f bitand g bitor h;
+a and_eq b;
+c or_eq d;
+e xor_eq f;
+bool n = a not_eq b;
+int z = compl w;
