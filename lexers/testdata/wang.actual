@@ -1,0 +1,21 @@
+// Wang: state retained across module replacement
+@version("1")
+class Player {
+    name: string;
+    hp: int;
+}
+
+hot var rounds: int = 0;
+
+fn main() {
+    /* Range end is exclusive. /* Nested comment */ */
+    let p = new Player { name: "猫", hp: 0x64 };
+    let raw = r#"{"a":1}"#;
+    let data = b"ok\n";
+    for i in 0..3 {
+        rounds += 1;
+    }
+    if (p.hp > 0 && true) {
+        Io.Println("{p.name}: {rounds} rounds");
+    }
+}
