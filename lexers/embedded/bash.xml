@@ -190,7 +190,7 @@
       <rule pattern="&lt;&lt;&lt;">
         <token type="Operator"/>
       </rule>
-      <rule pattern="&lt;&lt;-?\s*(\&#39;?)\\?(\w+)[\w\W]+?\2">
+      <rule pattern="&lt;&lt;-?\s*([&#39;&#34;]?)\\?(\w+)\1[\w\W]*?\n\t*\2(?=\r?$)">
         <token type="LiteralString"/>
       </rule>
       <rule words="&amp;&amp; ||">
