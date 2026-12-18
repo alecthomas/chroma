@@ -125,7 +125,7 @@
       <rule pattern="(&lt;[^&lt;&gt;&#34;{}|^`\\\x00-\x20]*&gt;)">
         <token type="NameVariable"/>
       </rule>
-      <rule pattern="((?:[a-z][\w-]*)?\:)([a-z][\w-]*)">
+      <rule pattern="((?:(?&lt;![a-z])[a-z][\w-]*)?\:)([a-z][\w-]*)">
         <bygroups>
           <token type="NameNamespace"/>
           <token type="NameTag"/>
