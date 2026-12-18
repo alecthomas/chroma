@@ -10,7 +10,7 @@
       <rule>
         <include state="whitespace"/>
       </rule>
-      <rule pattern="([-a-zA-Z$._][\w\-$.]*|&#34;[^&#34;]*?&#34;|\d+)\s*:">
+      <rule pattern="((?!(?&lt;=[-g-zG-Z$._]))(?!(?&lt;=[a-fA-F])[0-9a-fA-F])[-a-zA-Z$._][\w\-$.]*|&#34;[^&#34;]*?&#34;|\d+)\s*:">
         <token type="NameLabel"/>
       </rule>
       <rule>

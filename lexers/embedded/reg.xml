@@ -33,7 +33,7 @@
         </bygroups>
         <push state="value"/>
       </rule>
-      <rule pattern="(.*?)([ \t]*)(=)([ \t]*)">
+      <rule pattern="(?!(?&lt;=[^\s\-0-9a-fA-F,]))(?!(?&lt;=[0-9a-fA-F,])[0-9a-fA-F,])(.*?)([ \t]*)(=)([ \t]*)">
         <bygroups>
           <token type="NameAttribute"/>
           <token type="Text"/>

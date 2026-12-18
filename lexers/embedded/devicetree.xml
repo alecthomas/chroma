@@ -153,7 +153,7 @@
         <include state="macro" />
       </rule>
 
-      <rule pattern="([^/*@\s&amp;]+|/)(@?)((?:0x)?[0-9a-fA-F,]*)(\s*(?:/[*][^*/]*?[*]/\s*)*)(\{)">
+      <rule pattern="([^/*@\s&amp;]+|/)(@?)((?&lt;=[@/])(?:0x)?[0-9a-fA-F,]*|)(\s*(?:/[*][^*/]*?[*]/\s*)*)(\{)">
         <bygroups>
           <token type="NameFunction" />
           <token type="Operator" />
@@ -177,7 +177,7 @@
         <include state="macro" />
       </rule>
 
-      <rule pattern="([^/*@\s&amp;]+|/)(@?)((?:0x)?[0-9a-fA-F,]*)(\s*(?:/[*][^*/]*?[*]/\s*)*)(\{)">
+      <rule pattern="([^/*@\s&amp;]+|/)(@?)((?&lt;=[@/])(?:0x)?[0-9a-fA-F,]*|)(\s*(?:/[*][^*/]*?[*]/\s*)*)(\{)">
         <bygroups>
           <token type="NameFunction" />
           <token type="Operator" />
