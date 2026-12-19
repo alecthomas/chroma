@@ -168,7 +168,7 @@
       </rule>
     </state>
     <state name="string_common">
-      <rule pattern="\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|u\{[0-9A-Fa-f]*\}|[a-z&#39;\&#34;$\\])">
+      <rule pattern="\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|u\{[0-9A-Fa-f]*\}|[^\r\n])">
         <token type="LiteralStringEscape"/>
       </rule>
       <rule pattern="(\$)([a-zA-Z_]\w*)">

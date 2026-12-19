@@ -1,0 +1,4 @@
+final a = 'C:\Users\Documents';
+final b = "version 1\.2\ \-\ beta \u{1F600} \x41";
+final c = '''multi \. line''';
+final d = 'plain';
