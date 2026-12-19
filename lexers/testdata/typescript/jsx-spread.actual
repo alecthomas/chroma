@@ -1,0 +1,1 @@
+const el = <Item {...(n > 0 ? {label: "hot"} : {})} onClick={save} />;

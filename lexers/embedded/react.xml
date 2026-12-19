@@ -52,6 +52,10 @@
         </bygroups>
         <push state="attr"/>
       </rule>
+      <rule pattern="{(?=\s*(?:\.\.\.|/[*/]))">
+        <token type="Punctuation"/>
+        <push state="expression"/>
+      </rule>
       <rule pattern="[{}]+">
         <token type="Punctuation"/>
       </rule>
@@ -68,6 +72,10 @@
       </rule>
     </state>
     <state name="expression">
+      <rule pattern="\.{3}">
+        <token type="Punctuation"/>
+        <push state="slashstartsregex"/>
+      </rule>
       <rule pattern="{">
         <token type="Punctuation"/>
         <push state="expression" state="slashstartsregex"/>
