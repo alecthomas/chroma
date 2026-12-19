@@ -382,6 +382,9 @@
       </rule>
     </state>
     <state name="regex">
+      <rule pattern="\\\\">
+        <token type="LiteralStringRegex"/>
+      </rule>
       <rule pattern="(&#34;)([imsxa]*)?">
         <bygroups>
           <token type="LiteralStringRegex"/>
@@ -393,6 +396,9 @@
         <token type="LiteralStringRegex"/>
       </rule>
       <rule pattern="[^\\&#34;]+">
+        <token type="LiteralStringRegex"/>
+      </rule>
+      <rule pattern="\\">
         <token type="LiteralStringRegex"/>
       </rule>
     </state>
