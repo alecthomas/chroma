@@ -112,7 +112,7 @@
           <token type="Text"/>
         </bygroups>
       </rule>
-      <rule pattern="`[^`]+`">
+      <rule pattern="`(?:[^`\n]++|\n(?![ \t]*\r?\n))+`">
         <token type="LiteralStringBacktick"/>
       </rule>
       <rule pattern="[@#][\w/:]+">
