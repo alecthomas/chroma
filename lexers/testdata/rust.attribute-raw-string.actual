@@ -1,0 +1,13 @@
+#[doc = r#"Every opening bracket "[" starts an array.
+The following function reads one."#]
+pub fn read_array() {}
+
+#[cfg_attr(test, doc = r##"The sequence "]"# is not the delimiter."##)]
+fn helper() {}
+
+#[allow(
+    // example: r#"text"
+    /* outer /* inner */ r#"more" */
+    dead_code
+)]
+const NOTE: &str = r#"ok"#;

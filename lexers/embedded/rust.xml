@@ -43,7 +43,26 @@
         <pop depth="1"/>
       </rule>
     </state>
+    <state name="raw_string">
+      <rule pattern="(?s)([bc]?r)(#*)(&#34;.*?&#34;\2)">
+        <bygroups>
+          <token type="LiteralStringAffix"/>
+          <token type="LiteralString"/>
+          <token type="LiteralString"/>
+        </bygroups>
+      </rule>
+    </state>
     <state name="attribute_common">
+      <rule pattern="//[^\n]*">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule pattern="/\*">
+        <token type="CommentMultiline"/>
+        <push state="comment"/>
+      </rule>
+      <rule>
+        <include state="raw_string"/>
+      </rule>
       <rule pattern="&#34;">
         <token type="LiteralString"/>
         <push state="string"/>
@@ -157,7 +176,7 @@
         <token type="CommentPreproc"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="[^&#34;&#39;\]\[]+|&#39;">
+      <rule pattern="(?:(?!\b[bc]?r#*&#34;)[^&#34;&#39;/\]\[])+|[&#39;/bcr]">
         <token type="CommentPreproc"/>
       </rule>
     </state>
@@ -297,12 +316,8 @@
         </bygroups>
         <push state="bytestring"/>
       </rule>
-      <rule pattern="(?s)([bc]?r)(#*)(&#34;.*?&#34;\2)">
-        <bygroups>
-          <token type="LiteralStringAffix"/>
-          <token type="LiteralString"/>
-          <token type="LiteralString"/>
-        </bygroups>
+      <rule>
+        <include state="raw_string"/>
       </rule>
       <rule pattern="&#39;(static|_)\b">
         <token type="NameBuiltin"/>
