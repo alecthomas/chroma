@@ -14,6 +14,10 @@
   </config>
   <rules>
     <state name="expression">
+      <rule pattern="\.{3}">
+        <token type="Punctuation" />
+        <push state="slashstartsregex" />
+      </rule>
       <rule pattern="{">
         <token type="Punctuation" />
         <push state="expression" state="slashstartsregex" />
@@ -83,6 +87,10 @@
           <token type="Text" />
         </bygroups>
         <push state="attr" />
+      </rule>
+      <rule pattern="{(?=\s*(?:\.\.\.|/[*/]))">
+        <token type="Punctuation" />
+        <push state="expression" />
       </rule>
       <rule pattern="[{}]+">
         <token type="Punctuation" />
