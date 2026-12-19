@@ -1,0 +1,10 @@
+const char *a = u8"utf-8";
+const char16_t *b = u"utf-16";
+const char32_t *c = U"utf-32";
+const wchar_t *d = L"wide";
+char8_t e = u8'x';
+char16_t f = u'\u00e9';
+char32_t g = U'\U0001F600';
+wchar_t h = L'\u00e9';
+char i = '\n';
+int menu = 0, U = 1;
