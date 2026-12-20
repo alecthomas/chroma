@@ -1,0 +1,15 @@
+#version 330 core
+    # define INDENTED_MACRO 5
+#define MULTILINE_MACRO(a, b) vec2( \
+    a, \
+    b \
+)
+#ifdef GL_ES
+precision mediump float;
+#endif
+
+out vec4 color;
+
+void main() {
+    color = vec4(MULTILINE_MACRO(1.0, 0.0), 0.0, 1.0);
+}
