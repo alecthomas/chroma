@@ -17,7 +17,7 @@
           <using lexer="bash"/>
         </bygroups>
       </rule>
-      <rule pattern="^.+\n?">
+      <rule pattern="^.*\n?">
         <token type="GenericOutput"/>
       </rule>
     </state>
