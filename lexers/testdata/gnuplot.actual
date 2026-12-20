@@ -1,0 +1,10 @@
+# Plot a damped sine wave to a PNG file
+set terminal pngcairo size 800,600
+set output "wave.png"
+
+set title "Damped sine"
+set xrange [0:10]
+f(x) = exp(-x/4) * sin(2*x)
+
+plot f(x) with lines lw 2 title "f(x)", \
+     "data.dat" using 1:2 with points title "samples"
