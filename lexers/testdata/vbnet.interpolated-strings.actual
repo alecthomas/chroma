@@ -1,0 +1,10 @@
+Module Interpolation
+    Sub Main()
+        Dim name As String = "World"
+        Dim total As Decimal = 12.5D
+        Console.WriteLine($"Hello, {name}!")
+        Console.WriteLine($"Total: {total:C2} for {name.ToUpper()}")
+        Console.WriteLine($"Braces {{literal}} and quotes ""{name}""")
+        Console.WriteLine($"Nested {If(total > 10, "big", "small")} value")
+    End Sub
+End Module

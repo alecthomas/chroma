@@ -126,6 +126,10 @@
       <rule pattern="&amp;=|[*]=|/=|\\=|\^=|\+=|-=|&lt;&lt;=|&gt;&gt;=|&lt;&lt;|&gt;&gt;|:=|&lt;=|&gt;=|&lt;&gt;|[-&amp;*/\\^+=&lt;&gt;\[\]]">
         <token type="Operator"/>
       </rule>
+      <rule pattern="\$&#34;">
+        <token type="LiteralString"/>
+        <push state="interpolated-string"/>
+      </rule>
       <rule pattern="&#34;">
         <token type="LiteralString"/>
         <push state="string"/>
@@ -144,6 +148,40 @@
       </rule>
       <rule pattern="\d+([SILDFR]|US|UI|UL)?">
         <token type="LiteralNumberInteger"/>
+      </rule>
+    </state>
+    <state name="interpolated-string">
+      <rule pattern="&#34;&#34;">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="\{\{|\}\}">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="&#34;">
+        <token type="LiteralString"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="[^&#34;{}]+|\}">
+        <token type="LiteralString"/>
+      </rule>
+    </state>
+    <state name="interpolation">
+      <rule pattern="\}">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="(:)(?!=)([^}&#34;\n]*)">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="LiteralStringAffix"/>
+        </bygroups>
+      </rule>
+      <rule>
+        <include state="root"/>
       </rule>
     </state>
     <state name="string">
