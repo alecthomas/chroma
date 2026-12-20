@@ -9,7 +9,7 @@
   </config>
   <rules>
     <state name="root">
-      <rule pattern="^#.*">
+      <rule pattern="(?&lt;=^[ \t]*)#(?:\\\r?\n|[^\r\n])*">
         <token type="CommentPreproc"/>
       </rule>
       <rule pattern="//.*">

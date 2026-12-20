@@ -1,0 +1,13 @@
+    # define INDENTED_MACRO 5
+#define MULTILINE_MACRO(a, b) float2( \
+    a, \
+    b \
+)
+#if defined(USE_FOG)
+float fog = 1.0;
+#endif
+
+float4 main(float4 pos : SV_POSITION) : SV_Target
+{
+    return float4(MULTILINE_MACRO(1.0, 0.0), 0.0, 1.0);
+}
