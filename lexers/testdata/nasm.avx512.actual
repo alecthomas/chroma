@@ -1,0 +1,9 @@
+section .text
+global add_masked
+
+add_masked:
+    vmovdqu32 zmm1{k1}{z}, [rdi]
+    vpaddd zmm0{k1}, zmm1, [rsi]{1to16}
+    vaddps zmm2, zmm3, zmm4, {rn-sae}
+    vcmpps k2{k1}, zmm0, zmm1, 0x1
+    ret
