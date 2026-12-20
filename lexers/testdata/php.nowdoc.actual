@@ -1,0 +1,11 @@
+$items = [
+    <<<'TXT'
+    TXT_more
+    TXT,
+    42,
+];
+echo $items[1];
+$note = <<<'TXT'
+Last
+txt
+TXT;

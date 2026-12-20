@@ -126,7 +126,15 @@
         <token type="CommentPreproc"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="(&lt;&lt;&lt;)([\&#39;&#34;]?)((?:[_a-z]|[^\x00-\x7f])(?:\w|[^\x00-\x7f])*)(\2\n.*?\n\s*)(\3)(;?)(\n)">
+      <rule pattern="(&lt;&lt;&lt;&#39;)((?:[_a-z]|[^\x00-\x7f])(?:\w|[^\x00-\x7f])*)(&#39;\n.*?^[ \t]*)(?-i:(\2))(?!\w|[^\x00-\x7f])">
+        <bygroups>
+          <token type="LiteralString"/>
+          <token type="LiteralStringDelimiter"/>
+          <token type="LiteralString"/>
+          <token type="LiteralStringDelimiter"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(&lt;&lt;&lt;)(&#34;?)((?:[_a-z]|[^\x00-\x7f])(?:\w|[^\x00-\x7f])*)(\2\n.*?\n\s*)(\3)(;?)(\n)">
         <bygroups>
           <token type="LiteralString"/>
           <token type="LiteralString"/>
