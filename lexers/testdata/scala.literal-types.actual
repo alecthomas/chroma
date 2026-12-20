@@ -1,0 +1,10 @@
+object LiteralTypes:
+  val one: 1 = 1
+  val pi: 3.14 = 3.14
+  type Answer = Box[42]
+
+  def greet(mode: "short" | "long"): String = mode
+
+  enum Vehicle(val wheels: Int):
+    case Bicycle extends Vehicle(2)
+    case Car extends Vehicle(4)

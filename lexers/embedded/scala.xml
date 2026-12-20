@@ -147,6 +147,9 @@
       <rule pattern="\s+">
         <token type="Text"/>
       </rule>
+      <rule>
+        <include state="literal-type"/>
+      </rule>
       <rule pattern="&lt;[%:]|&gt;:|[#_]|forSome|type">
         <token type="Keyword"/>
       </rule>
@@ -251,9 +254,29 @@
         <pop depth="1"/>
       </rule>
     </state>
+    <state name="literal-type">
+      <rule pattern="-?(?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?[fFdD]?|-?[0-9]+[eE][+-]?[0-9]+[fFdD]?">
+        <token type="LiteralNumberFloat"/>
+      </rule>
+      <rule pattern="-?0x[0-9a-fA-F]+L?">
+        <token type="LiteralNumberHex"/>
+      </rule>
+      <rule pattern="-?[0-9]+L?">
+        <token type="LiteralNumberInteger"/>
+      </rule>
+      <rule pattern="&#34;(?:\\.|[^&#34;\\\n])*&#34;">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="&#39;\\.&#39;|&#39;[^\\]&#39;">
+        <token type="LiteralStringChar"/>
+      </rule>
+    </state>
     <state name="typeparam">
       <rule pattern="[\s,]+">
         <token type="Text"/>
+      </rule>
+      <rule>
+        <include state="literal-type"/>
       </rule>
       <rule pattern="&lt;[%:]|=&gt;|&gt;:|[#_⇒]|forSome|type">
         <token type="Keyword"/>
