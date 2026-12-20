@@ -29,6 +29,9 @@
       <rule words="$repo $arch %o %u" suffix="\b">
         <token type="NameVariable"/>
       </rule>
+      <rule pattern="\n">
+        <token type="TextWhitespace"/>
+      </rule>
       <rule pattern=".">
         <token type="Text"/>
       </rule>
