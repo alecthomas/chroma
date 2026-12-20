@@ -1,0 +1,13 @@
+<ul>
+  {{#each people as |person i|}}
+    <li>{{@index}}: {{person.name}} ({{../title}})</li>
+  {{~else~}}
+    <li>{{login}} has no {{information}}</li>
+  {{/each}}
+</ul>
+{{#if (eq status "active")}}
+  {{> (lookup . "partial") }}
+{{^}}
+  {{format-number -2 [total amount]}}
+{{/if}}
+{{@root.site.name}}
