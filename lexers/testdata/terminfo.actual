@@ -1,0 +1,15 @@
+# Generic entries
+#
+
+dumb|80-column dumb tty,
+	am,
+	cols#80,
+	bel=^G, cr=\r, cud1=\n, ind=\n,
+unknown|unknown terminal type,
+	gn, use=dumb,
+
+# ANSI console
+ansi-mini|any ansi terminal with pessimistic assumptions,
+	am, bw,
+	cols#80, lines#24,
+	clear=\E[H\E[J, cup=\E[%i%p1%d;%p2%dH, home=\E[H,
