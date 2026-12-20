@@ -1,0 +1,14 @@
+/dts-v1/;
+
+&i2c1 {
+	status = "okay";
+
+	serlcd@72 {
+		compatible = "sparkfun,serlcd";
+		reg = <0x72>;
+	};
+};
+
+&{/soc/i2c@e000d800} {
+	status = "okay";
+};
