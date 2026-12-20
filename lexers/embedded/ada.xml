@@ -296,8 +296,11 @@
           <usingself state="root"/>
         </bygroups>
       </rule>
-      <rule pattern="(&lt;&gt;|=&gt;|:=|[()|:;,.&#39;])">
+      <rule pattern="(&lt;&gt;|=&gt;|:=|[()\[\]|:;,.&#39;])">
         <token type="Punctuation"/>
+      </rule>
+      <rule pattern="@">
+        <token type="NameBuiltinPseudo"/>
       </rule>
       <rule pattern="[*&lt;&gt;+=/&amp;-]">
         <token type="Operator"/>

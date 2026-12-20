@@ -1,0 +1,11 @@
+procedure Ada_2022 is
+   type Vector is array (1 .. 3) of Integer;
+   V : Vector := [0, 0, 0];
+   Total : Integer := 0;
+begin
+   V := [for I in 1 .. 3 => I * 2];
+   for E of V loop
+      Total := @ + E;
+   end loop;
+   V := [];
+end Ada_2022;
