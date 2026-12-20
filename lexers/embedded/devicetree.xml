@@ -164,6 +164,15 @@
         <push state="node" />
       </rule>
 
+      <rule pattern="(&amp;(?:[a-zA-Z0-9_]+|\{[^}\s]*\}))(\s*)(\{)">
+        <bygroups>
+          <token type="NameLabel" />
+          <token type="TextWhitespace" />
+          <token type="Punctuation" />
+        </bygroups>
+        <push state="node" />
+      </rule>
+
       <rule>
         <push state="statement" />
       </rule>
