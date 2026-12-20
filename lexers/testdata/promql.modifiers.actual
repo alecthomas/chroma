@@ -1,0 +1,14 @@
+# Evaluate at a fixed time with the @ modifier
+http_requests_total @ 1609746000
+
+# @ with start() and end(), combined with offset
+rate(http_requests_total[5m] @ end() offset 1h)
+http_requests_total @ start()
+
+# Subqueries with and without a resolution
+max_over_time(rate(http_requests_total[5m])[30m:1m])
+min_over_time(deriv(node_load1[1h])[1d:])
+
+# Durations with milliseconds and several units
+rate(http_requests_total[1h30m])
+rate(http_requests_total[500ms])
