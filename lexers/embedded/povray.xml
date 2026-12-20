@@ -26,6 +26,9 @@
       <rule words="smooth_triangle superellipsoid julia_fractal bicubic_patch light_source height_field intersection difference cylinder triangle polygon quartic quadric camera sphere object merge plane lathe torus prism cubic union poly mesh disc cone text blob box sor" suffix="\b">
         <token type="NameBuiltin"/>
       </rule>
+      <rule pattern="!=|&lt;=|&gt;=|[!&amp;|?:]">
+        <token type="Operator"/>
+      </rule>
       <rule pattern="[\[\](){}&lt;&gt;;,]">
         <token type="Punctuation"/>
       </rule>
@@ -49,6 +52,9 @@
       </rule>
       <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
         <token type="LiteralString"/>
+      </rule>
+      <rule pattern="\.">
+        <token type="Punctuation"/>
       </rule>
       <rule pattern="\s+">
         <token type="Text"/>
