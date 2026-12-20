@@ -1,0 +1,3 @@
+const label = <p className="help">L'engrais{ok ? ' !' : ''}</p>;
+const link = <a href={url}>Don't <b>stop</b></a>;
+const kind = <string>typeof'html</string>';
