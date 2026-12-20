@@ -48,6 +48,9 @@
       <rule pattern="[ \t]+">
         <token type="Text"/>
       </rule>
+      <rule pattern="\n">
+        <token type="Text"/>
+      </rule>
     </state>
     <state name="comment">
       <rule pattern="(^.{6}[*/].*\n|^.{6}|\*&gt;.*\n)">

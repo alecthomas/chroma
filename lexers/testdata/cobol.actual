@@ -1,0 +1,10 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. HELLO.
+      * A fixed-format comment line
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-COUNT PIC 9(3) VALUE 0.
+       PROCEDURE DIVISION.
+           ADD 1 TO WS-COUNT.
+           DISPLAY 'HELLO, WORLD ' WS-COUNT.
+           STOP RUN.
