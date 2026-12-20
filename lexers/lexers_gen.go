@@ -666,6 +666,19 @@ var embeddedLexers = []struct {
 		CaseInsensitive: true,
 		NotMultiline:    true,
 	}},
+	{"embedded/ccl.xml", chroma.Config{
+		Name: "CCL",
+		Aliases: []string{
+			"ccl",
+			"ccl",
+		},
+		Filenames: []string{
+			"*.ccl",
+		},
+		MimeTypes: []string{
+			"text/x-ccl",
+		},
+	}},
 	{"embedded/cedar.xml", chroma.Config{
 		Name: "Cedar",
 		Aliases: []string{
@@ -1090,6 +1103,20 @@ var embeddedLexers = []struct {
 			"application/xml-dtd",
 		},
 		DotAll: true,
+	}},
+	{"embedded/dva.xml", chroma.Config{
+		Name: "Dva",
+		Aliases: []string{
+			"dva",
+			"dva",
+			"edva",
+		},
+		Filenames: []string{
+			"*.dva",
+		},
+		MimeTypes: []string{
+			"text/x-dva",
+		},
 	}},
 	{"embedded/dylan.xml", chroma.Config{
 		Name: "Dylan",
@@ -3692,6 +3719,19 @@ var embeddedLexers = []struct {
 			"text/x-sed",
 		},
 	}},
+	{"embedded/shva.xml", chroma.Config{
+		Name: "Shva",
+		Aliases: []string{
+			"shva",
+			"shva",
+		},
+		Filenames: []string{
+			"*.shva",
+		},
+		MimeTypes: []string{
+			"text/x-shva",
+		},
+	}},
 	{"embedded/sieve.xml", chroma.Config{
 		Name: "Sieve",
 		Aliases: []string{
@@ -4458,6 +4498,19 @@ var embeddedLexers = []struct {
 		},
 		Filenames: []string{
 			"*.tape",
+		},
+	}},
+	{"embedded/vid.xml", chroma.Config{
+		Name: "Vid",
+		Aliases: []string{
+			"vid",
+			"vid",
+		},
+		Filenames: []string{
+			"*.vid",
+		},
+		MimeTypes: []string{
+			"text/x-vid",
 		},
 	}},
 	{"embedded/viml.xml", chroma.Config{
