@@ -13,21 +13,26 @@ var embedded embed.FS
 
 // GlobalLexerRegistry is the global LexerRegistry of Lexers.
 //
-// It is populated from generated metadata mirroring the embedded XML
-// definitions, so that registering every lexer does not require parsing any
-// XML; each lexer's rules are still loaded from its XML on first use.
-var GlobalLexerRegistry = func() *chroma.LexerRegistry {
-	reg := chroma.NewLexerRegistry()
+// It is populated on first use from generated metadata mirroring the embedded
+// XML definitions, and each lexer's rules are loaded from its XML on first use.
+var GlobalLexerRegistry = chroma.NewLazyLexerRegistry(func(reg *chroma.LexerRegistry) {
 	for i := range embeddedLexers {
 		entry := &embeddedLexers[i]
 		lexer, err := chroma.NewXMLLexerFromConfig(&entry.config, embedded, entry.path)
 		if err != nil {
 			panic(err)
 		}
+		if analyser := embeddedAnalysers[entry.config.Name]; analyser != nil {
+			lexer.SetAnalyser(analyser)
+		}
 		reg.Register(lexer)
 	}
-	return reg
-}()
+})
+
+// embeddedAnalysers replace the analysers of embedded lexers, by name.
+var embeddedAnalysers = map[string]func(string) float32{
+	"MySQL": mysqlAnalyser,
+}
 
 // All returns a copy of the registered lexers, sorted case-insensitively by
 // name.

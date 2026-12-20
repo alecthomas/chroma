@@ -1,6 +1,7 @@
 package chroma
 
 import (
+	"sync"
 	"testing"
 
 	assert "github.com/alecthomas/assert/v2"
@@ -111,4 +112,42 @@ func TestLexerRegistryReplaceAliases(t *testing.T) {
 			t.Errorf("Get(%q) did not preserve the other lexer's alias", alias)
 		}
 	}
+}
+
+func TestLazyLexerRegistry(t *testing.T) {
+	populated := 0
+	embedded := mustNewLexer(t, &Config{Name: "Shared", Aliases: []string{"embedded"}}, Rules{"root": {}})
+	registry := NewLazyLexerRegistry(func(r *LexerRegistry) {
+		populated++
+		r.Register(embedded)
+		r.Register(mustNewLexer(t, &Config{Name: "Other", Filenames: []string{"*.o"}}, Rules{"root": {}}))
+	})
+	override := mustNewLexer(t, &Config{Name: "Shared", Aliases: []string{"override"}}, Rules{"root": {}})
+	assert.Equal(t, Lexer(override), registry.Register(override))
+	assert.Equal(t, 0, populated, "Register must not populate the registry")
+
+	assert.Equal(t, Lexer(override), registry.Get("shared"), "earlier registrations replace populated lexers")
+	assert.Zero(t, registry.Get("embedded"))
+	assert.Equal(t, "Other", registry.Match("a.o").Config().Name)
+	assert.Equal(t, []string{"Other", "Shared"}, registry.Names(false))
+	assert.Equal(t, 1, populated)
+
+	late := mustNewLexer(t, &Config{Name: "Late"}, Rules{"root": {}})
+	registry.Register(late)
+	assert.Equal(t, Lexer(late), registry.Get("late"))
+	assert.Equal(t, 1, populated)
+}
+
+func TestLazyLexerRegistryConcurrentFirstUse(t *testing.T) {
+	registry := NewLazyLexerRegistry(func(r *LexerRegistry) {
+		r.Register(mustNewLexer(t, &Config{Name: "a", Filenames: []string{"*.a"}}, Rules{"root": {}}))
+	})
+	var wg sync.WaitGroup
+	for range 8 {
+		wg.Go(func() {
+			assert.NotZero(t, registry.Get("a"))
+			assert.NotZero(t, registry.Match("x.a"))
+		})
+	}
+	wg.Wait()
 }

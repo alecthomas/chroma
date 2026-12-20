@@ -26,6 +26,10 @@ var (
 // Registration is not synchronised: register all lexers (typically at init
 // time) before using the registry concurrently.
 type LexerRegistry struct {
+	populateOnce sync.Once
+	populate     func(*LexerRegistry)
+	// pending holds lexers registered before populate ran, replayed after it.
+	pending []Lexer
 	lexers  []Lexer
 	byName  map[string]Lexer
 	byAlias map[string]Lexer
@@ -44,9 +48,35 @@ func NewLexerRegistry() *LexerRegistry {
 	}
 }
 
+// NewLazyLexerRegistry creates a LexerRegistry that calls populate to register
+// its initial lexers the first time it is queried, rather than up front.
+//
+// Lexers registered before then are registered after those from populate, as if
+// populate had run first. populate must only call Register.
+func NewLazyLexerRegistry(populate func(*LexerRegistry)) *LexerRegistry {
+	registry := NewLexerRegistry()
+	registry.populate = populate
+	return registry
+}
+
+func (l *LexerRegistry) ensurePopulated() {
+	l.populateOnce.Do(func() {
+		populate, pending := l.populate, l.pending
+		if populate == nil {
+			return
+		}
+		l.populate, l.pending = nil, nil
+		populate(l)
+		for _, lexer := range pending {
+			l.register(lexer)
+		}
+	})
+}
+
 // All returns a copy of the registered lexers, sorted case-insensitively by
 // name.
 func (l *LexerRegistry) All() []Lexer {
+	l.ensurePopulated()
 	return slices.SortedFunc(slices.Values(l.lexers), func(a, b Lexer) int {
 		return cmp.Compare(strings.ToLower(a.Config().Name), strings.ToLower(b.Config().Name))
 	})
@@ -54,6 +84,7 @@ func (l *LexerRegistry) All() []Lexer {
 
 // Names of all lexers, optionally including aliases.
 func (l *LexerRegistry) Names(withAliases bool) []string {
+	l.ensurePopulated()
 	out := []string{}
 	for _, lexer := range l.lexers {
 		config := lexer.Config()
@@ -69,6 +100,7 @@ func (l *LexerRegistry) Names(withAliases bool) []string {
 // Aliases of all the lexers, and skip those lexers who do not have any aliases,
 // or show their name instead
 func (l *LexerRegistry) Aliases(skipWithoutAliases bool) []string {
+	l.ensurePopulated()
 	out := []string{}
 	for _, lexer := range l.lexers {
 		config := lexer.Config()
@@ -86,6 +118,7 @@ func (l *LexerRegistry) Aliases(skipWithoutAliases bool) []string {
 
 // Get a Lexer by name, alias or file extension.
 func (l *LexerRegistry) Get(name string) Lexer {
+	l.ensurePopulated()
 	if lexer := l.byName[name]; lexer != nil {
 		return lexer
 	}
@@ -116,6 +149,7 @@ func (l *LexerRegistry) Get(name string) Lexer {
 
 // MatchMimeType attempts to find a lexer for the given MIME type.
 func (l *LexerRegistry) MatchMimeType(mimeType string) Lexer {
+	l.ensurePopulated()
 	matched := []Lexer{}
 	for _, l := range l.lexers {
 		for _, lmt := range l.Config().MimeTypes {
@@ -134,6 +168,7 @@ func (l *LexerRegistry) MatchMimeType(mimeType string) Lexer {
 // of filename, falling back to its AliasFilenames. Globs also match with one
 // of the ignored backup suffixes, such as ".bak", appended.
 func (l *LexerRegistry) Match(filename string) Lexer {
+	l.ensurePopulated()
 	l.globsOnce.Do(func() {
 		l.filenames = newGlobIndex(l.lexers, func(c *Config) []string { return c.Filenames })
 		l.aliasFilenames = newGlobIndex(l.lexers, func(c *Config) []string { return c.AliasFilenames })
@@ -277,6 +312,7 @@ func (g *globIndex) best(lexers []Lexer, filename string) Lexer {
 
 // Analyse text content and return the "best" lexer..
 func (l *LexerRegistry) Analyse(text string) Lexer {
+	l.ensurePopulated()
 	var picked Lexer
 	highest := float32(0.0)
 	for _, lexer := range l.lexers {
@@ -294,6 +330,15 @@ func (l *LexerRegistry) Analyse(text string) Lexer {
 //
 // Not safe to call concurrently with any other method on the registry.
 func (l *LexerRegistry) Register(lexer Lexer) Lexer {
+	if l.populate != nil {
+		lexer.SetRegistry(l)
+		l.pending = append(l.pending, lexer)
+		return lexer
+	}
+	return l.register(lexer)
+}
+
+func (l *LexerRegistry) register(lexer Lexer) Lexer {
 	lexer.SetRegistry(l)
 	config := lexer.Config()
 
