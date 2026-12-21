@@ -312,7 +312,7 @@
         <token type="NameOther" />
         <push state="slashstartsregex" />
       </rule>
-      <rule pattern="([\w?.$][\w?.$]*)(\s*:\s*)([\w?.$][\w?.$]*)">
+      <rule pattern="((?![0-9])[\w?.$][\w?.$]*)(\s*:\s*)((?![0-9]|(?:true|false|null|undefined|NaN|Infinity)\b)[\w?.$][\w?.$]*)">
         <bygroups>
           <token type="NameOther" />
           <token type="Text" />

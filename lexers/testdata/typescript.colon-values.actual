@@ -1,0 +1,4 @@
+const bit = ok ? 1 : 0;
+const config = { port: 8080, debug: true, parent: null };
+let total: number = 0;
+function f(a: string, b?: Foo.Bar) {}
