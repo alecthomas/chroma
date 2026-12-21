@@ -4,7 +4,7 @@ go 1.25
 
 require (
 	github.com/alecthomas/chroma/v3 v3.0.0-alpha.5
-	github.com/alecthomas/kong v1.16.1
+	github.com/alecthomas/kong v1.17.0
 	github.com/alecthomas/kong-hcl v1.0.1
 	github.com/gorilla/csrf v1.7.2
 	github.com/gorilla/handlers v1.5.2
