@@ -24,7 +24,13 @@
       <rule pattern="^(?: *(?:ifn?eq|ifn?def|else|endif|-?include|sinclude|endef|undefine|vpath)|\.\s*(?:include|undef|error|warning|if|else|elif|endif|for|endfor)|if)(?=\s)(?:.*\\\n)*.*\n">
         <token type="CommentPreproc"/>
       </rule>
-      <rule pattern="^(?:[\t ]+.*\n|\n)+">
+      <rule pattern="^([\t ]+[-+@][-+@\t ]*)(#.*\n)">
+        <bygroups>
+          <token type="Text"/>
+          <token type="Comment"/>
+        </bygroups>
+      </rule>
+      <rule pattern="^(?:(?![\t ]+[-+@][-+@\t ]*#)[\t ]+.*\n|\n)+">
         <using lexer="Bash"/>
       </rule>
       <rule pattern="\$[&lt;@$+%?|*]">
