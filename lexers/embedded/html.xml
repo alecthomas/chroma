@@ -68,6 +68,9 @@
       <rule pattern="&amp;\S*?;">
         <token type="NameEntity"/>
       </rule>
+      <rule pattern="&amp;">
+        <token type="Text"/>
+      </rule>
       <rule pattern="\&lt;\!\[CDATA\[.*?\]\]\&gt;">
         <token type="CommentPreproc"/>
       </rule>
