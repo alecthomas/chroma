@@ -1,0 +1,12 @@
+var quoted = $"\"{key}\": {value}";
+var json = $"{{\"id\":{id},\"name\":\"{name}\"}}";
+var path = $"C:\\{folder}\\";
+var empty = $"" + $"{x,5:N2}";
+var verbatim = $@"C:\{folder}\" + @$"say ""{word}""";
+var hole = $"{names["first"]} {(ok ? "yes" : "")} {x.Replace("\"", "")} end";
+var lines = $"{(ok
+    ? ""
+    : name)}";
+var nested = $"{Format("",
+    new { Name = "a" })} end";
+var plain = "\"" + @"C:\";
