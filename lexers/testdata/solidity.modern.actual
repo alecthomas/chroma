@@ -1,0 +1,31 @@
+pragma solidity ^0.8.28;
+
+error Unauthorized(address caller);
+
+contract Vault {
+    uint transient lock;
+    uint public total = 1_000_000;
+    bytes32 mask = 0xFF_FF;
+    string greeting = unicode"héllo";
+    bytes raw = hex"dead_beef";
+
+    receive() external payable {}
+
+    fallback(bytes calldata input) external returns (bytes memory) {
+        return input;
+    }
+
+    function deposit(bytes calldata payload) external {
+        if (msg.sender == address(0)) revert Unauthorized(msg.sender);
+        unchecked {
+            total += payload.length;
+        }
+        string memory label = string.concat(greeting, "!");
+        bytes32 parent = blobhash(0);
+        uint seed = block.prevrandao + block.blobbasefee;
+        bytes4 selector = msg.sig;
+        assembly "evm" (gas: 100) {
+            let value := calldataload(0)
+        }
+    }
+}
