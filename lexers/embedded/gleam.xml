@@ -16,13 +16,13 @@
       <rule pattern="//(.*?)(?:\n|$)">
         <token type="CommentSingle"/>
       </rule>
-      <rule words="as assert case opaque panic pub todo" suffix="\b">
+      <rule words="as assert case const echo opaque panic pub todo" suffix="\b">
         <token type="Keyword"/>
       </rule>
       <rule words="import use" suffix="\b">
         <token type="KeywordNamespace"/>
       </rule>
-      <rule words="auto const delegate derive echo else if implement macro test" suffix="\b">
+      <rule words="auto delegate derive else if implement macro test" suffix="\b">
         <token type="KeywordReserved"/>
       </rule>
       <rule pattern="(let)\b">
