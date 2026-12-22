@@ -343,6 +343,9 @@
         <token type="Punctuation"/>
         <push state="map_key"/>
       </rule>
+      <rule pattern="%(?=[a-z_^])">
+        <token type="Punctuation"/>
+      </rule>
       <rule pattern="\{">
         <token type="Punctuation"/>
         <push state="tuple"/>
