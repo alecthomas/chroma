@@ -1,0 +1,19 @@
+defmodule Counter do
+  defstruct count: 0
+
+  @type t :: %__MODULE__{count: integer()}
+
+  def new(count \\ 0), do: %__MODULE__{count: count}
+
+  def increment(%__MODULE__{count: count} = counter) do
+    %__MODULE__{counter | count: count + 1}
+  end
+
+  def struct?(%_{}), do: true
+  def struct?(_), do: false
+
+  def name(%module{}), do: module
+  def same?(%module{}, other), do: match?(%^module{}, other)
+  def error(%Counter.Error{message: message}), do: message
+  def empty, do: %{}
+end
