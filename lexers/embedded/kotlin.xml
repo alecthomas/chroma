@@ -260,6 +260,13 @@
       <rule pattern="\n">
         <token type="Text"/>
       </rule>
+      <rule pattern="(::)(\s*)(class)\b">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="Text"/>
+          <token type="Keyword"/>
+        </bygroups>
+      </rule>
       <rule words="!== !in !is ===">
         <token type="Operator"/>
       </rule>
