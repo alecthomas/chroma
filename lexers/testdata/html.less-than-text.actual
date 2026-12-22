@@ -1,0 +1,7 @@
+<p>2 < 3 and 4 > 1</p>
+<pre>
+for i := 0; i < m; i++ {
+	n += *shared
+}
+</pre>
+<p>a < b</p>
