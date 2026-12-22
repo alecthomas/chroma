@@ -1,0 +1,12 @@
+[
+  {"type":"Punctuation","value":"\u003c"},
+  {"type":"NameTag","value":"p"},
+  {"type":"Punctuation","value":"\u003e"},
+  {"type":"Text","value":"Fish \u0026 chips "},
+  {"type":"NameEntity","value":"\u0026amp;"},
+  {"type":"Text","value":" AT\u0026T"},
+  {"type":"Punctuation","value":"\u003c/"},
+  {"type":"NameTag","value":"p"},
+  {"type":"Punctuation","value":"\u003e"},
+  {"type":"Text","value":"\n"}
+]
