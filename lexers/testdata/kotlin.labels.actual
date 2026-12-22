@@ -1,0 +1,22 @@
+outer@ for (i in 1..3) {
+    inner@ while (true) {
+        if (i == 2) continue@outer
+        break@inner
+    }
+}
+
+fun find(items: List<Int>): Int? {
+    items.forEach lit@{ if (it == 1) return@lit }
+    items.forEach { return@forEach }
+    items.forEach `my label`@{ return@`my label` }
+    return null
+}
+
+class A {
+    @Inject lateinit var x: String
+    @get:Rule val rule = value as@Suppress("UNUSED") String
+    private@Inject val y = run { return@run 1 }
+    inner class B : Base() {
+        fun f() = this@A.x + super@B.toString()
+    }
+}
