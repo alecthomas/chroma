@@ -8,11 +8,19 @@
   </config>
   <rules>
     <state name="strings">
-      <rule pattern="hex&#39;[0-9a-fA-F]+&#39;">
+      <rule pattern="hex&#39;[0-9a-fA-F_]*&#39;">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="hex&#34;[0-9a-fA-F]+&#34;">
+      <rule pattern="hex&#34;[0-9a-fA-F_]*&#34;">
         <token type="LiteralString"/>
+      </rule>
+      <rule pattern="unicode&#34;">
+        <token type="LiteralString"/>
+        <combined state="string-parse-common" state="string-parse-double"/>
+      </rule>
+      <rule pattern="unicode&#39;">
+        <token type="LiteralString"/>
+        <combined state="string-parse-common" state="string-parse-single"/>
       </rule>
       <rule pattern="&#34;">
         <token type="LiteralString"/>
@@ -24,13 +32,13 @@
       </rule>
     </state>
     <state name="numbers">
-      <rule pattern="0[xX][0-9a-fA-F]+">
+      <rule pattern="0[xX][0-9a-fA-F_]+">
         <token type="LiteralNumberHex"/>
       </rule>
-      <rule pattern="(?&lt;![0-9.])([0-9]+\.[0-9]+|\.[0-9]+)([eE]-?[0-9]+)?(?![.0-9])|[0-9]+[eE]-?[0-9]+">
+      <rule pattern="(?&lt;![0-9._])([0-9][0-9_]*\.[0-9_]+|\.[0-9][0-9_]*)([eE]-?[0-9][0-9_]*)?(?![.0-9_])|[0-9][0-9_]*[eE]-?[0-9][0-9_]*">
         <token type="LiteralNumberFloat"/>
       </rule>
-      <rule pattern="[0-9]+">
+      <rule pattern="[0-9][0-9_]*">
         <token type="LiteralNumberInteger"/>
       </rule>
     </state>
@@ -68,10 +76,10 @@
       <rule words="decode encode encodePacked encodeWithSelector encodeWithSignature encodeWithSelector" prefix="(?!abi\.)" suffix="\b">
         <token type="NameBuiltin"/>
       </rule>
-      <rule words="chainid coinbase difficulty gaslimit number timestamp" prefix="(?!block\.)" suffix="\b">
+      <rule words="chainid coinbase difficulty gaslimit number timestamp prevrandao blobbasefee" prefix="(?!block\.)" suffix="\b">
         <token type="NameBuiltin"/>
       </rule>
-      <rule words="data gas sender value" prefix="(?!msg\.)" suffix="\b">
+      <rule words="data gas sender value sig" prefix="(?!msg\.)" suffix="\b">
         <token type="NameBuiltin"/>
       </rule>
       <rule words="gasprice origin" prefix="(?!tx\.)" suffix="\b">
@@ -86,6 +94,9 @@
         </bygroups>
       </rule>
       <rule words="creationCode interfaceId max min name runtimeCode" prefix="(?!type\([a-zA-Z_]\w*\)\.)" suffix="\b">
+        <token type="NameBuiltin"/>
+      </rule>
+      <rule words="concat" prefix="(?!string\.|bytes\.)" suffix="\b">
         <token type="NameBuiltin"/>
       </rule>
       <rule words="now this super gasleft" suffix="\b">
@@ -106,7 +117,7 @@
       <rule pattern="selector\b">
         <token type="NameBuiltin"/>
       </rule>
-      <rule words="addmod blockhash ecrecover keccak256 mulmod ripemd160 sha256 sha3" suffix="\b">
+      <rule words="addmod blockhash blobhash ecrecover keccak256 mulmod ripemd160 sha256 sha3" suffix="\b">
         <token type="NameBuiltin"/>
       </rule>
       <rule pattern="[a-zA-Z_]\w*">
@@ -157,8 +168,17 @@
       </rule>
     </state>
     <state name="keywords-other">
-      <rule words="continue returns storage memory delete return throw break catch while else from new try for if is as do in _" suffix="\b">
+      <rule words="continue returns storage memory calldata transient unchecked delete return throw break catch while else from new try for if is as do in _" suffix="\b">
         <token type="Keyword"/>
+      </rule>
+      <rule pattern="(assembly)(\s+)(&#34;[^&#34;\n]*&#34;)(\s*(?:\([^)]*\))?\s*{)">
+        <bygroups>
+          <token type="Keyword"/>
+          <token type="Text"/>
+          <token type="LiteralString"/>
+          <token type="Text"/>
+        </bygroups>
+        <push state="assembly"/>
       </rule>
       <rule pattern="(assembly)(\s+\()(.+)(\)\s+{)">
         <bygroups>
@@ -176,7 +196,7 @@
         </bygroups>
         <push state="assembly"/>
       </rule>
-      <rule pattern="(contract|interface|enum|event|struct)(\s+)([a-zA-Z_]\w*)">
+      <rule pattern="(contract|interface|enum|event|struct|error)(\s+)([a-zA-Z_]\w*)">
         <bygroups>
           <token type="KeywordDeclaration"/>
           <token type="Text"/>
@@ -190,7 +210,7 @@
           <token type="NameFunction"/>
         </bygroups>
       </rule>
-      <rule words="constructor interface contract modifier function library mapping struct event enum var" suffix="\b">
+      <rule words="constructor interface contract modifier function library mapping struct event enum var error receive fallback" suffix="\b">
         <token type="KeywordDeclaration"/>
       </rule>
       <rule words="abstract external internal private public" suffix="\b">
@@ -205,7 +225,7 @@
       <rule pattern="pragma (solidity|experimental)\b">
         <token type="Keyword"/>
       </rule>
-      <rule words="relocatable implements unchecked reference supports typedef promise default partial mutable switch typeof sealed inline copyof define static sizeof alias final match apply macro after auto null case let of" suffix="\b">
+      <rule words="relocatable implements reference supports typedef promise default partial mutable switch typeof sealed inline copyof define static sizeof alias final match apply macro after auto null case let of" suffix="\b">
         <token type="KeywordReserved"/>
       </rule>
       <rule words="true false" suffix="\b">
