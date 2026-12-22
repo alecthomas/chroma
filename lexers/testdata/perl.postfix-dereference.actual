@@ -1,0 +1,5 @@
+print join(",", $list->@*), $list->$#*, "\n";
+print sort keys $map->%*;
+print $map->@{qw(a b)}, $list->@[0, 1], $map->%{a}, $list->%[0];
+print shift->@*, $ref->$*, $code->&*, $glob->**;
+print $obj->name, $obj->$method, $list->[0], $map->{a};

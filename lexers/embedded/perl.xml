@@ -108,6 +108,12 @@
       <rule pattern="\$[\\\&#34;\[\]&#39;&amp;`+*.,;=%~?@$!&lt;&gt;(^|/-](?!\w)">
         <token type="NameVariableGlobal"/>
       </rule>
+      <rule pattern="(?:@|\$#)[+-]|%[+!-](?![\w$@%&amp;(.\\+-])">
+        <token type="NameVariableGlobal"/>
+      </rule>
+      <rule pattern="-&gt;(?:\$#\*|[$@%&amp;*]\*|[@%](?=[\[{]))">
+        <token type="Operator"/>
+      </rule>
       <rule pattern="%=?(?=\s)">
         <token type="Operator"/>
       </rule>
