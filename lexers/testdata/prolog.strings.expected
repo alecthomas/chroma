@@ -1,0 +1,17 @@
+[
+  {"type":"NameFunction","value":"path"},
+  {"type":"Punctuation","value":"("},
+  {"type":"LiteralStringDouble","value":"\"C:\\\\\""},
+  {"type":"Punctuation","value":")."},
+  {"type":"Text","value":"\n"},
+  {"type":"NameFunction","value":"quote"},
+  {"type":"Punctuation","value":"("},
+  {"type":"LiteralStringDouble","value":"\"say \\\"hi\\\"\""},
+  {"type":"Punctuation","value":")."},
+  {"type":"Text","value":"\n"},
+  {"type":"NameFunction","value":"line"},
+  {"type":"Punctuation","value":"("},
+  {"type":"LiteralStringDouble","value":"\"a\\nb\""},
+  {"type":"Punctuation","value":")."},
+  {"type":"Text","value":"\n"}
+]

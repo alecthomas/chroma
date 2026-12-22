@@ -1,0 +1,5 @@
+ENTRYPOINT ["sh", "-c", "[ -f /tmp/ready ] && echo \"ready\""]
+VOLUME ["/var/[data]"]
+CMD ["/bin/echo", "escaped slash \\"]
+CMD test -f /tmp/ready
+FROM scratch

@@ -47,3 +47,11 @@ tiger_em () {
 
 # bare comment marker
 #
+
+cat <<"EOF"
+it's $HOME
+EOF
+cat <<END
+APPEND
+END
+echo $((1 << 2)); x=2

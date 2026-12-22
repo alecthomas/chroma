@@ -1,0 +1,10 @@
+if ("2026-12" =~ /(?<year>\d+)-(?<month>\d+)/) {
+    my %date = %+;
+    my @starts = @-;
+    my @ends = @+;
+    my @groups = map { $_ * 2 } 1..$#+;
+    my $last = $#-;
+    print "$_\n" for keys %-;
+    print $+{year}, $-{month}[0], @+{qw(year month)}, @-[0, 1];
+}
+print "missing\n" if $!{ENOENT} or exists $h{x} and keys %!;

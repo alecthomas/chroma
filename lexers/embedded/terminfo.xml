@@ -79,6 +79,9 @@
         <token type="NameTag"/>
         <push state="names"/>
       </rule>
+      <rule pattern="\s+">
+        <token type="TextWhitespace"/>
+      </rule>
     </state>
   </rules>
 </lexer>

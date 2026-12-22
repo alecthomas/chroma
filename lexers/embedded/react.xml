@@ -44,7 +44,7 @@
       <rule pattern="\s+">
         <token type="Text"/>
       </rule>
-      <rule pattern="([\w-]+\s*)(=)(\s*)">
+      <rule pattern="([\w$:-]+\s*)(=)(\s*)">
         <bygroups>
           <token type="NameAttribute"/>
           <token type="Operator"/>
@@ -52,10 +52,14 @@
         </bygroups>
         <push state="attr"/>
       </rule>
+      <rule pattern="{(?=\s*(?:\.\.\.|/[*/]))">
+        <token type="Punctuation"/>
+        <push state="expression"/>
+      </rule>
       <rule pattern="[{}]+">
         <token type="Punctuation"/>
       </rule>
-      <rule pattern="[\w\.-]+">
+      <rule pattern="[\w\.$:-]+">
         <token type="NameAttribute"/>
       </rule>
       <rule pattern="(/?)(\s*)(&gt;)">
@@ -68,6 +72,10 @@
       </rule>
     </state>
     <state name="expression">
+      <rule pattern="\.{3}">
+        <token type="Punctuation"/>
+        <push state="slashstartsregex"/>
+      </rule>
       <rule pattern="{">
         <token type="Punctuation"/>
         <push state="expression" state="slashstartsregex"/>
@@ -200,7 +208,7 @@
       <rule words="Array Boolean Date Error Function Math netscape Number Object Packages RegExp String Promise Proxy sun decodeURI decodeURIComponent encodeURI encodeURIComponent Error eval isFinite isNaN isSafeInteger parseFloat parseInt document this window" suffix="\b">
         <token type="NameBuiltin"/>
       </rule>
-      <rule pattern="(?:[$_\p{L}\p{N}]|\\u[a-fA-F0-9]{4})(?:(?:[$\p{L}\p{N}\p{Mn}\p{Mc}]|\\u[a-fA-F0-9]{4}))*">
+      <rule pattern="(?:\\u[a-fA-F0-9]{4}|[$_]|[\p{L}\p{Nl}\p{Other_ID_Start}-[\p{Pattern_Syntax}]])(?:\\u[a-fA-F0-9]{4}|\$|[\w\p{Nl}\p{Mc}\p{Other_ID_Start}\p{Other_ID_Continue}\u30fb\uff65-[\p{Pattern_Syntax}]])*">
         <token type="NameOther"/>
       </rule>
       <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
@@ -233,7 +241,7 @@
       </rule>
       <rule pattern="\$\{">
         <token type="LiteralStringInterpol"/>
-        <push state="interp-inside"/>
+        <push state="interp-inside" state="slashstartsregex"/>
       </rule>
       <rule pattern="\$">
         <token type="LiteralStringBacktick"/>

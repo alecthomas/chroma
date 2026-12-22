@@ -1,0 +1,5 @@
+begin Test
+float a
+set a to 1.5
+set a to 7
+end

@@ -20,6 +20,7 @@ endif
 
 define HELP_TEXT
 Usage: make [target]
+Builds the project
 endef
 
 vpath %.c src
@@ -30,6 +31,8 @@ all: main$(EXE)
 		echo building; \
 	fi
 	$(CC) $(CFLAGS) -o $@ $^
+	@# don't echo this comment
+	@echo 'done'
 
 .include <bsd.prog.mk>
 .if defined(DEBUG)

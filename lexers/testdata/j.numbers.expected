@@ -1,0 +1,16 @@
+[
+  {"type":"NameVariable","value":"a"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"=:"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberFloat","value":"1.5"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberFloat","value":"_2.25"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameVariable","value":"b"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"=:"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberInteger","value":"7"},
+  {"type":"Text","value":"\n"}
+]

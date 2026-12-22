@@ -1,0 +1,16 @@
+#
+# /etc/pacman.conf
+#
+[options]
+HoldPkg     = pacman glibc
+Architecture = auto
+ParallelDownloads = 5
+Color
+CheckSpace
+SigLevel    = Required DatabaseOptional
+
+[core]
+Include = /etc/pacman.d/mirrorlist
+
+[custom]
+Server = https://example.com/$repo/os/$arch

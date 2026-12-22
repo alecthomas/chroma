@@ -1,0 +1,3 @@
+const ℘ = 2;
+const col·lecció = [℘];
+const view = <span>{col·lecció[0]}</span>;

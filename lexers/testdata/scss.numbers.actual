@@ -1,0 +1,6 @@
+a {
+  width: 1.5em;
+  margin: -0.25rem;
+  opacity: .5;
+  z-index: 7;
+}

@@ -1,0 +1,6 @@
+// line comment
+/* block /* nested */ comment */
+def X;
+/* multi
+   line */
+def Y;

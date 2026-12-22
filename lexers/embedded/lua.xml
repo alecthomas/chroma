@@ -15,7 +15,7 @@
       <rule pattern="[.:]">
         <token type="Punctuation"/>
       </rule>
-      <rule pattern="(?:[^\W\d]\w*)(?=(?:(?:--\[(=*)\[[\w\W]*?\](\2)\])|(?:--.*$)|(?:\s+))*[.:])">
+      <rule pattern="(?:[^\W\d]\w*)(?=(?:(?>--\[(=*)\[[\w\W]*?\]\1\])|(?:--(?!\[=*\[).*$)|(?:\s+))*[.:])">
         <token type="NameClass"/>
       </rule>
       <rule pattern="(?:[^\W\d]\w*)">

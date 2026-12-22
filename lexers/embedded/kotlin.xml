@@ -150,7 +150,68 @@
         <token type="LiteralStringInterpol"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="[^{}]+">
+      <rule pattern="&#34;{3}">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation-raw-string"/>
+      </rule>
+      <rule pattern="&#34;">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation-string"/>
+      </rule>
+      <rule pattern="&#39;(?:\\u[0-9a-fA-F]{4}|\\[^\n]|[^&#39;\\\n])&#39;|\x60[^\x60\n]+\x60">
+        <token type="LiteralStringInterpol"/>
+      </rule>
+      <rule pattern="//[^\n]*">
+        <token type="LiteralStringInterpol"/>
+      </rule>
+      <rule pattern="/\*">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation-comment"/>
+      </rule>
+      <rule pattern="[^{}&#34;&#39;/\x60]+|[&#39;/\x60]">
+        <token type="LiteralStringInterpol"/>
+      </rule>
+    </state>
+    <state name="interpolation-string">
+      <rule pattern="\\[^\n]">
+        <token type="LiteralStringInterpol"/>
+      </rule>
+      <rule pattern="&#34;">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="interpolation-string-content"/>
+      </rule>
+    </state>
+    <state name="interpolation-raw-string">
+      <rule pattern="&#34;{3,}">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="interpolation-string-content"/>
+      </rule>
+    </state>
+    <state name="interpolation-string-content">
+      <rule pattern="\$\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="[^$&#34;\\]+|[\s\S]">
+        <token type="LiteralStringInterpol"/>
+      </rule>
+    </state>
+    <state name="interpolation-comment">
+      <rule pattern="/\*">
+        <token type="LiteralStringInterpol"/>
+        <push/>
+      </rule>
+      <rule pattern="\*/">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^*/]+|[*/]">
         <token type="LiteralStringInterpol"/>
       </rule>
     </state>
@@ -198,6 +259,13 @@
       </rule>
       <rule pattern="\n">
         <token type="Text"/>
+      </rule>
+      <rule pattern="(::)(\s*)(class)\b">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="Text"/>
+          <token type="Keyword"/>
+        </bygroups>
       </rule>
       <rule words="!== !in !is ===">
         <token type="Operator"/>
@@ -284,6 +352,15 @@
           <token type="Text"/>
         </bygroups>
         <push state="function"/>
+      </rule>
+      <rule pattern="(break|continue|return|super|this)(@(?:[_\p{L}][_\p{L}\p{N}]*|\x60[^\x60\r\n]+\x60))">
+        <bygroups>
+          <token type="Keyword"/>
+          <token type="NameLabel"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(?:[_\p{L}][_\p{L}\p{N}]*|\x60[^\x60\r\n]+\x60)@(?![_\p{L}\x60\[])">
+        <token type="NameLabel"/>
       </rule>
       <rule words="abstract actual annotation as as? break by catch class companion const constructor continue crossinline data delegate do dynamic else enum expect external false field file final finally for fun get if import in infix init inline inner interface internal is it lateinit noinline null object open operator out override package param private property protected public receiver reified return sealed set setparam super suspend tailrec this throw true try typealias typeof val value var vararg when where while" suffix="\b">
         <token type="Keyword"/>

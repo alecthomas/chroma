@@ -1,0 +1,9 @@
+@registry.wrap
+def multiply(left, right):
+    return left@right
+
+class Example:
+    @registry.wrap
+    def label(self, left, right):
+        left @= right
+        return f"{left @right}"

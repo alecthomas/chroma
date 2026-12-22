@@ -1,0 +1,13 @@
+struct SettingsView: View {
+    @State private var showingHelp = false
+    @State private var name = ""
+
+    var body: some View {
+        TextField("Name", text: $name)
+            .sheet(isPresented: $showingHelp) { HelpView() }
+            .onReceive(model.$items) { items in print(items.map { $0.id }) }
+        TextField("Nom", text: $café)
+        Text("Total: \(model.$items.count)")
+        ForEach($items) { $item in Toggle(item.title, isOn: $item.done) }
+    }
+}

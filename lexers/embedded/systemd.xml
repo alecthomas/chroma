@@ -30,7 +30,7 @@
       <rule pattern="\[.*?\]$">
         <token type="Keyword"/>
       </rule>
-      <rule pattern="(.*?)(=)(.*)(\\\n)">
+      <rule pattern="(?&lt;!\S)(.*?)(=)(.*)(\\\n)">
         <bygroups>
           <token type="NameAttribute"/>
           <token type="Operator"/>
@@ -39,7 +39,7 @@
         </bygroups>
         <push state="continuation"/>
       </rule>
-      <rule pattern="(.*?)(=)(.*)">
+      <rule pattern="(?&lt;!\S)(.*?)(=)(.*)">
         <bygroups>
           <token type="NameAttribute"/>
           <token type="Operator"/>

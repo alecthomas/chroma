@@ -1,0 +1,16 @@
+[
+  {"type":"Keyword","value":"SELECT"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralNumberHex","value":"0xFF"},
+  {"type":"Punctuation","value":","},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralNumberBin","value":"0b1010"},
+  {"type":"Punctuation","value":","},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralNumberFloat","value":"1.5"},
+  {"type":"Punctuation","value":","},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralNumberInteger","value":"7"},
+  {"type":"Punctuation","value":";"},
+  {"type":"TextWhitespace","value":"\n"}
+]

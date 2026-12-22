@@ -1,0 +1,17 @@
+[
+  {"type":"NameVariable","value":"mask = "},
+  {"type":"LiteralNumberBin","value":"0b1010"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameVariable","value":"perms = "},
+  {"type":"LiteralNumberOct","value":"0o755"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameVariable","value":"small = "},
+  {"type":"LiteralNumberFloat","value":"1.5e-3"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameVariable","value":"big = "},
+  {"type":"LiteralNumberFloat","value":"2e10"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameVariable","value":"hex = "},
+  {"type":"LiteralNumberHex","value":"0xff"},
+  {"type":"Text","value":"\n"}
+]

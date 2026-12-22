@@ -1,0 +1,10 @@
+prefix = get_option('prefix') / get_option('libdir')
+flags += ['-O2']
+count = 0
+mask = 0b101 + 0XfF + 0o17
+if count == 0 or count < 10 and mask >= 2 * 3
+  count = (mask - 1) % 4
+endif
+if meson.version() > 0 and count != 1 and count <= 5
+  message('done')
+endif

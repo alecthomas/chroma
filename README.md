@@ -51,7 +51,7 @@ translators for Pygments lexers and styles.
 |   G    | G-code, Garden, GAS, GDScript, GDScript3, Gemfile.lock, Gemtext, Genshi, Genshi HTML, Genshi Text, Gettext, Gherkin, Git Config, Gleam, GLSL, Gnuplot, Go, Go HTML Template, Go Template, Gooo, GraphQL, Groff, Groovy
 |   H    | Handlebars, Hare, Haskell, Haxe, Hemlock, Hexdump, HLB, HLSL, HolyC, HTML, HTTP, Hurl, Hy, Hyprlang
 |   I    | Idris, Igor, InfluxDB Line Protocol, INI, Io, Isabelle, ISCdhcpd
-|   J    | J, Janet, Java, JavaScript, JQ, JSON, JSONata, Jsonnet, Julia, Jungle
+|   J    | J, Janet, Java, JavaScript, JQ, JSON, JSONata, Jsonnet, Julia, Jungle, Justfile
 |   K    | Kakoune, KDL, Kotlin
 |   L    | Lateralus, Lean4, Lighttpd configuration file, LilyPond, Lispex, LLVM, lox, Lua, Luau
 |   M    | Makefile, Mako, markdown, Markless, Mason, Materialize SQL dialect, Mathematica, Matlab, MCFunction, MDX, Meson, Metal, microcad, MiniZinc, MLIR, Modelica, Modula-2, Mojo, MonkeyC, MoonBit, MoonScript, MorrowindScript, Myghty, MySQL

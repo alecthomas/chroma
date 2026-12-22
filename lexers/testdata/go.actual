@@ -18,6 +18,8 @@ func hello(a int) {
     }
 } // One last thing
 
+type Set[comparableKey comparable] map[comparableKey]struct{}
+
 type Int interface {
 	~int | ~int8 | ~int16 | ~int32 | ~int64
 } // The very last comment w/o LF

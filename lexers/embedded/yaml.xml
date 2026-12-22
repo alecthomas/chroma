@@ -35,6 +35,10 @@
       <rule pattern="^%include\s+[^\n\r]+">
         <token type="CommentPreproc"/>
       </rule>
+      <rule pattern="[\[{]">
+        <token type="Punctuation"/>
+        <push state="flow"/>
+      </rule>
       <rule>
         <include state="key"/>
       </rule>
@@ -108,6 +112,66 @@
           <token type="Punctuation"/>
           <token type="TextWhitespace"/>
         </bygroups>
+      </rule>
+    </state>
+    <state name="flow">
+      <rule>
+        <include state="whitespace"/>
+      </rule>
+      <rule pattern="[\[{]">
+        <token type="Punctuation"/>
+        <push/>
+      </rule>
+      <rule pattern="[\]}]">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="#.*$">
+        <token type="Comment"/>
+      </rule>
+      <rule pattern="!![^\s,\[\]{}]+">
+        <token type="CommentPreproc"/>
+      </rule>
+      <rule pattern="[&amp;*][^\s,\[\]{}]+">
+        <token type="CommentPreproc"/>
+      </rule>
+      <rule pattern="(&#34;(?:\\.|[^&#34;])*&#34;|&#39;(?:\\.|[^&#39;])*&#39;)([ \t]*)(:)">
+        <bygroups>
+          <token type="NameTag"/>
+          <token type="TextWhitespace"/>
+          <token type="Punctuation"/>
+        </bygroups>
+      </rule>
+      <rule pattern="&#34;(?:\\.|[^&#34;])*&#34;">
+        <token type="LiteralStringDouble"/>
+      </rule>
+      <rule pattern="&#39;(?:\\.|[^&#39;])*&#39;">
+        <token type="LiteralStringSingle"/>
+      </rule>
+      <rule pattern="((?:[^\s,\[\]{}:#&#34;&#39;]|:(?=[^\s,\[\]{}]))(?:[^\s,\[\]{}:]|:(?=[^\s,\[\]{}]))*(?:[ \t]+(?:[^\s,\[\]{}:#]|:(?=[^\s,\[\]{}]))(?:[^\s,\[\]{}:]|:(?=[^\s,\[\]{}]))*)*)([ \t]*)(:)(?=[\s,\[\]{}])">
+        <bygroups>
+          <token type="NameTag"/>
+          <token type="TextWhitespace"/>
+          <token type="Punctuation"/>
+        </bygroups>
+      </rule>
+      <rule pattern="\d\d\d\d-\d\d-\d\d([T ]\d\d:\d\d:\d\d(\.\d+)?(Z|\s+[-+]\d+)?)?(?=[ \t]*[\s,\]}])">
+        <token type="LiteralDate"/>
+      </rule>
+      <rule pattern="[+\-]?(0x[\da-fA-F]+|0o[0-7]+|(\d+(?:\.\d*)?|\.\d+)([eE][\+\-]?\d+)?|\.(?:inf|Inf|INF|nan|NaN|NAN))(?=[ \t]*[\s,\]}])">
+        <token type="LiteralNumber"/>
+      </rule>
+      <rule pattern="(?:false|False|FALSE|true|True|TRUE|null|Off|off|yes|Yes|YES|OFF|On|ON|no|No|on|NO|n|N|Y|y)(?=[ \t]*[\s,\]}])">
+        <token type="KeywordConstant"/>
+      </rule>
+      <rule pattern="(?:[^\s,\[\]{}:#&#34;&#39;]|:(?=[^\s,\[\]{}]))(?:[^\s,\[\]{}:]|:(?=[^\s,\[\]{}]))*(?:[ \t]+(?:[^\s,\[\]{}:#]|:(?=[^\s,\[\]{}]))(?:[^\s,\[\]{}:]|:(?=[^\s,\[\]{}]))*)*">
+        <token type="Literal"/>
+      </rule>
+      <rule pattern="[?:,]">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern=".">
+        <token type="Text"/>
       </rule>
     </state>
     <state name="whitespace">

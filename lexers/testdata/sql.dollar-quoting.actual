@@ -1,0 +1,3 @@
+SELECT * FROM t WHERE id = $1 AND name = $2;
+SELECT $$plain dollar quoted$$;
+SELECT $tag$tagged body$tag$;

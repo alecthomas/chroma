@@ -1,0 +1,13 @@
+# Generic entries
+#
+
+dumb|80-column dumb tty:\
+	:am:co#80:\
+	:bl=^G:cr=^M:do=^J:sf=^J:
+unknown|unknown terminal type:\
+	:gn:tc=dumb:
+
+# ANSI console
+ansi-mini|any ansi terminal with pessimistic assumptions:\
+	:am:bs:co#80:li#24:\
+	:cl=\E[H\E[J:cm=\E[%i%d;%dH:ho=\E[H:

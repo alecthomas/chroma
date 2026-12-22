@@ -44,6 +44,12 @@
       </rule>
     </state>
     <state name="root">
+      <rule pattern="(?m)^([^\S\n]*)(end)(?=[^\S\n]+[\\$_\p{L}][\\$_\p{L}0-9]*[^\S\n]*(?:\n|$))">
+        <bygroups>
+          <token type="Text"/>
+          <token type="Keyword"/>
+        </bygroups>
+      </rule>
       <rule pattern="(class|trait|object|enum)(\s+)">
         <bygroups>
           <token type="Keyword"/>
@@ -63,6 +69,16 @@
       </rule>
       <rule pattern="@[\\$_\p{L}](?:[\\$_\p{L}]|[0-9])*(?:(?&lt;=_)[-~\^\*!%&amp;\\&lt;&gt;\|+=:/?@�-�����-����϶҂؆-؈؎-؏۩۽-۾߶৺୰௳-௸௺౿ೱ-ೲ൹༁-༃༓-༗༚-༟༴༶༸྾-࿅࿇-࿏႞-႟፠᎐-᎙᥀᧠-᧿᭡-᭪᭴-᭼⁄⁒⁺-⁼₊-₌℀-℁℃-℆℈-℉℔№-℘℞-℣℥℧℩℮℺-℻⅀-⅄⅊-⅍⅏←-⌨⌫-⑊⒜-ⓩ─-❧➔-⟄⟇-⟥⟰-⦂⦙-⧗⧜-⧻⧾-⭔⳥-⳪⺀-⿻〄〒-〓〠〶-〷〾-〿㆐-㆑㆖-㆟㇀-㇣㈀-㈞㈪-㉐㉠-㉿㊊-㊰㋀-㏿䷀-䷿꒐-꓆꠨-꠫﬩﷽﹢﹤-﹦＋＜-＞｜～￢￤￨-￮￼-�]+)?">
         <token type="NameDecorator"/>
+      </rule>
+      <rule pattern="\b(?:infix|inline|opaque|open|transparent)(?=[^\S\n]+(?:(?:infix|inline|opaque|open|transparent|abstract|final|sealed|override|private|protected|lazy|implicit)[^\S\n]+)*(?:def|val|var|type|given|class|trait|object|enum|case)\b)|\binline(?=[^\S\n]+(?:if|match)\b)|\bextension(?=[^\S\n]*[\(\[])|\bderives(?=[^\S\n]+\p{Lu})">
+        <token type="Keyword"/>
+      </rule>
+      <rule pattern="(\()(\s*)(using)\b">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="Text"/>
+          <token type="Keyword"/>
+        </bygroups>
       </rule>
       <rule pattern="(abstract|ca(?:se|tch)|d(?:ef|o)|e(?:lse|xport|xtends)|f(?:inal(?:ly)?|or(?:Some)?)|given|i(?:f|mplicit)|lazy|match|new|override|pr(?:ivate|otected)|re(?:quires|turn)|s(?:ealed|uper)|t(?:h(?:en|is|row)|ry)|va[lr]|w(?:hile|ith)|yield)\b|(&lt;[%:-]|=&gt;|&gt;:|[#=@_⇒←])(\b|(?=\s)|$)">
         <token type="Keyword"/>
@@ -130,7 +146,7 @@
       <rule pattern="[-~\^\*!%&amp;\\&lt;&gt;\|+=:/?@�-�����-����϶҂؆-؈؎-؏۩۽-۾߶৺୰௳-௸௺౿ೱ-ೲ൹༁-༃༓-༗༚-༟༴༶༸྾-࿅࿇-࿏႞-႟፠᎐-᎙᥀᧠-᧿᭡-᭪᭴-᭼⁄⁒⁺-⁼₊-₌℀-℁℃-℆℈-℉℔№-℘℞-℣℥℧℩℮℺-℻⅀-⅄⅊-⅍⅏←-⌨⌫-⑊⒜-ⓩ─-❧➔-⟄⟇-⟥⟰-⦂⦙-⧗⧜-⧻⧾-⭔⳥-⳪⺀-⿻〄〒-〓〠〶-〷〾-〿㆐-㆑㆖-㆟㇀-㇣㈀-㈞㈪-㉐㉠-㉿㊊-㊰㋀-㏿䷀-䷿꒐-꓆꠨-꠫﬩﷽﹢﹤-﹦＋＜-＞｜～￢￤￨-￮￼-�]+">
         <token type="Operator"/>
       </rule>
-      <rule pattern="([0-9][0-9]*\.[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?[fFdD]?">
+      <rule pattern="([0-9][0-9]*\.[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?[fFdD]?|[0-9]+[eE][+-]?[0-9]+[fFdD]?">
         <token type="LiteralNumberFloat"/>
       </rule>
       <rule pattern="0x[0-9a-fA-F]+">
@@ -146,6 +162,9 @@
     <state name="type">
       <rule pattern="\s+">
         <token type="Text"/>
+      </rule>
+      <rule>
+        <include state="literal-type"/>
       </rule>
       <rule pattern="&lt;[%:]|&gt;:|[#_]|forSome|type">
         <token type="Keyword"/>
@@ -251,9 +270,29 @@
         <pop depth="1"/>
       </rule>
     </state>
+    <state name="literal-type">
+      <rule pattern="-?(?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?[fFdD]?|-?[0-9]+[eE][+-]?[0-9]+[fFdD]?">
+        <token type="LiteralNumberFloat"/>
+      </rule>
+      <rule pattern="-?0x[0-9a-fA-F]+L?">
+        <token type="LiteralNumberHex"/>
+      </rule>
+      <rule pattern="-?[0-9]+L?">
+        <token type="LiteralNumberInteger"/>
+      </rule>
+      <rule pattern="&#34;(?:\\.|[^&#34;\\\n])*&#34;">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="&#39;\\.&#39;|&#39;[^\\]&#39;">
+        <token type="LiteralStringChar"/>
+      </rule>
+    </state>
     <state name="typeparam">
       <rule pattern="[\s,]+">
         <token type="Text"/>
+      </rule>
+      <rule>
+        <include state="literal-type"/>
       </rule>
       <rule pattern="&lt;[%:]|=&gt;|&gt;:|[#_⇒]|forSome|type">
         <token type="Keyword"/>

@@ -140,6 +140,7 @@
       </rule>
 
       <rule pattern=";">
+        <token type="Punctuation" />
         <pop depth="1" />
       </rule>
     </state>
@@ -152,12 +153,21 @@
         <include state="macro" />
       </rule>
 
-      <rule pattern="([^/*@\s&amp;]+|/)(@?)((?:0x)?[0-9a-fA-F,]*)(\s*(?:/[*][^*/]*?[*]/\s*)*)(\{)">
+      <rule pattern="([^/*@\s&amp;]+|/)(@?)((?&lt;=[@/])(?:0x)?[0-9a-fA-F,]*|)(\s*(?:/[*][^*/]*?[*]/\s*)*)(\{)">
         <bygroups>
           <token type="NameFunction" />
           <token type="Operator" />
           <token type="LiteralNumberInteger" />
           <token type="CommentMultiline" />
+          <token type="Punctuation" />
+        </bygroups>
+        <push state="node" />
+      </rule>
+
+      <rule pattern="(&amp;(?:[a-zA-Z0-9_]+|\{[^}\s]*\}))(\s*)(\{)">
+        <bygroups>
+          <token type="NameLabel" />
+          <token type="TextWhitespace" />
           <token type="Punctuation" />
         </bygroups>
         <push state="node" />
@@ -176,7 +186,7 @@
         <include state="macro" />
       </rule>
 
-      <rule pattern="([^/*@\s&amp;]+|/)(@?)((?:0x)?[0-9a-fA-F,]*)(\s*(?:/[*][^*/]*?[*]/\s*)*)(\{)">
+      <rule pattern="([^/*@\s&amp;]+|/)(@?)((?&lt;=[@/])(?:0x)?[0-9a-fA-F,]*|)(\s*(?:/[*][^*/]*?[*]/\s*)*)(\{)">
         <bygroups>
           <token type="NameFunction" />
           <token type="Operator" />

@@ -1,0 +1,8 @@
+[
+  {"type":"GenericPrompt","value":"$"},
+  {"type":"Text","value":" ls\n"},
+  {"type":"GenericOutput","value":"README.md\n\n"},
+  {"type":"GenericPrompt","value":"$"},
+  {"type":"Text","value":" cat notes.txt\n"},
+  {"type":"GenericOutput","value":"first paragraph\n\nsecond paragraph\n"}
+]

@@ -10,8 +10,11 @@
         <token type="Punctuation"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="[1-9][0-9]*[smhdwy]">
+      <rule pattern="(?:[0-9]+(?:ms|[smhdwy]))+">
         <token type="LiteralString"/>
+      </rule>
+      <rule pattern=":">
+        <token type="Punctuation"/>
       </rule>
     </state>
     <state name="function">
@@ -62,6 +65,17 @@
         <token type="Operator"/>
       </rule>
       <rule words="== != &gt;= &lt;= &lt; &gt;">
+        <token type="Operator"/>
+      </rule>
+      <rule pattern="(@)(\s*)(start|end)(\(\))">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="TextWhitespace"/>
+          <token type="KeywordReserved"/>
+          <token type="Operator"/>
+        </bygroups>
+      </rule>
+      <rule pattern="@">
         <token type="Operator"/>
       </rule>
       <rule words="and or unless">

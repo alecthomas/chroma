@@ -162,6 +162,18 @@ func TestNDJSON(t *testing.T) {
 	}
 }
 
+func TestJustfileMatch(t *testing.T) {
+	justfile := lexers.Get("just")
+	assert.Equal(t, "Justfile", justfile.Config().Name)
+	assert.True(t, justfile == lexers.Get("justfile"))
+	for _, filename := range []string{"Justfile", "justfile", ".justfile", "recipes/build.just"} {
+		assert.True(t, justfile == lexers.Match(filename), "%s", filename)
+	}
+
+	makefile := lexers.Get("make")
+	assert.True(t, makefile == lexers.Match("Makefile"))
+}
+
 func TestAliases(t *testing.T) {
 	t.Run("UseNameIfNoAliases", func(t *testing.T) {
 		expected := lexers.GlobalLexerRegistry.Aliases(false)

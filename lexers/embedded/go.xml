@@ -18,7 +18,7 @@
       <rule pattern="\s+">
         <token type="TextWhitespace"/>
       </rule>
-      <rule pattern="//[^\s\n\r][^\n\r]*">
+      <rule pattern="//(?:line |extern |export |[a-z0-9]+:[a-z0-9]|[ \t]*\+build(?:[ \t]|$))[^\n\r]*">
         <token type="CommentPreproc"/>
       </rule>
       <rule pattern="//[^\n\r]*">
@@ -42,7 +42,7 @@
       <rule words="uint uint8 uint16 uint32 uint64 int int8 int16 int32 int64 float float32 float64 complex64 complex128 byte rune string bool error uintptr print println panic recover close complex real imag len cap append copy delete new make clear min max" suffix="\b(?=\s*\()">
         <token type="NameBuiltin"/>
       </rule>
-      <rule words="uint uint8 uint16 uint32 uint64 int int8 int16 int32 int64 float float32 float64 complex64 complex128 byte rune string bool error uintptr any" suffix="\b">
+      <rule words="uint uint8 uint16 uint32 uint64 int int8 int16 int32 int64 float float32 float64 complex64 complex128 byte rune string bool error uintptr any comparable" suffix="\b">
         <token type="KeywordType"/>
       </rule>
       <rule pattern="0[bB][01_]+i">
@@ -105,7 +105,7 @@
       <rule pattern="&#34;(\\[^\n]|[^\\&#34;\n])*&#34;">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="(&lt;&lt;=|&gt;&gt;=|&lt;&lt;|&gt;&gt;|&lt;=|&gt;=|&amp;\^=|&amp;\^|\+=|-=|\*=|/=|%=|&amp;=|\|=|\^=|&amp;&amp;|\|\||&lt;-|\+\+|--|==|!=|:=|\.\.\.|[+\-*/%&amp;])">
+      <rule pattern="(&lt;&lt;=|&gt;&gt;=|&lt;&lt;|&gt;&gt;|&lt;=|&gt;=|&amp;\^=|&amp;\^|\+=|-=|\*=|/=|%=|&amp;=|\|=|\^=|&amp;&amp;|\|\||&lt;-|\+\+|--|==|!=|:=|=|\.\.\.|[+\-*/%&amp;])">
         <token type="Operator"/>
       </rule>
       <rule pattern="([_\p{L}]\w*)(\s*)(\()">

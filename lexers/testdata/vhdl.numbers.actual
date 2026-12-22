@@ -1,0 +1,4 @@
+constant A : real := 1.5;
+constant B : real := 1.0E-3;
+constant C : real := 1_000.5;
+constant D : integer := 7;

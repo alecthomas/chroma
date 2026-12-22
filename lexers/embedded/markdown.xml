@@ -42,17 +42,19 @@
           <usingself state="inline"/>
         </bygroups>
       </rule>
-      <rule pattern="^(\s*)([0-9]+\.)( .+\n)">
+      <rule pattern="^(\s*)([0-9]+\.)(?= .+\n)">
         <bygroups>
           <token type="Text"/>
           <token type="Keyword"/>
-          <usingself state="inline"/>
         </bygroups>
+        <push state="ordered-item"/>
       </rule>
-      <rule pattern="^(\s*&gt;\s)(.+\n)">
+      <!-- Avoid matching every inline rule at each character of plain quotes. -->
+      <rule pattern="^((?:[ \t]*&gt;)+)(?:([^&lt;\\`@#(*_~\n]*\n)|(.*\n?))">
         <bygroups>
           <token type="Keyword"/>
-          <token type="GenericEmph"/>
+          <token type="Text"/>
+          <usingself state="inline"/>
         </bygroups>
       </rule>
       <rule pattern="^(```\n)([\w\W]*?)(^```$)">
@@ -62,7 +64,7 @@
           <token type="LiteralString"/>
         </bygroups>
       </rule>
-      <rule pattern="^(```)(\w+)(\n)([\w\W]*?)(^```$)">
+      <rule pattern="^(```[ \t]*+)([\w#+.-]*+)([^`\n]*+\n)([\w\W]*?)(^```$)">
         <usingbygroup>
           <sublexer_name_group>2</sublexer_name_group>
           <code_group>4</code_group>
@@ -74,6 +76,32 @@
             <token type="LiteralString"/>
           </emitters>
         </usingbygroup>
+      </rule>
+      <rule>
+        <include state="inline"/>
+      </rule>
+    </state>
+    <!-- Let a code span cross soft line breaks without leaving the item. -->
+    <state name="ordered-item">
+      <rule pattern="\n">
+        <token type="Text"/>
+        <pop depth="1"/>
+      </rule>
+      <!-- Keep other multiline constructs and repeated backticks line-local. -->
+      <rule pattern="(?:``|&lt;!--|!?\[|[^\S\n]~~).*(?:\n|\z)">
+        <usingself state="inline"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="(?x)
+        `[^`\n]++` | `[^`\n]*+(?:\n(?![ \t]*(?:
+          \r?$ | &gt; | &lt; | [#]{1,6}(?=[ \t]|\r?$) | [`~]{3} | \[[^\]\n]+\]: |
+          (?:[-+*]|[0-9]+[.)])(?=[ \t]|\r?$) |
+          (?:[-*_][ \t]*){3,}\r?$ | [=-]+[ \t]*\r?$
+        ))[^`\n]*+)++`(?!`)">
+        <token type="LiteralStringBacktick"/>
+      </rule>
+      <rule pattern="`">
+        <token type="Text"/>
       </rule>
       <rule>
         <include state="inline"/>
@@ -110,7 +138,7 @@
           <token type="Text"/>
         </bygroups>
       </rule>
-      <rule pattern="`[^`]+`">
+      <rule pattern="`(?:[^`\n]++|\n(?![ \t]*\r?\n))+`">
         <token type="LiteralStringBacktick"/>
       </rule>
       <rule pattern="[@#][\w/:]+">

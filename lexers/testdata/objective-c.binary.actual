@@ -1,0 +1,2 @@
+int mask = 0b1010;
+int hex = 0xFF;

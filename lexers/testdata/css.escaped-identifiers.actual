@@ -1,0 +1,6 @@
+:root {
+  --vscode-editorBracketHighlight-unexpectedBracket\.foreground: rgba(255, 18, 18, .8);
+}
+.a\.b { color: red; }
+#id\.c { color: red; }
+@media (min-width: 10px) { .x\.y { color: red; } }

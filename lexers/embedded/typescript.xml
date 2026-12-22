@@ -14,6 +14,10 @@
   </config>
   <rules>
     <state name="expression">
+      <rule pattern="\.{3}">
+        <token type="Punctuation" />
+        <push state="slashstartsregex" />
+      </rule>
       <rule pattern="{">
         <token type="Punctuation" />
         <push state="expression" state="slashstartsregex" />
@@ -37,6 +41,14 @@
       <rule pattern="(?&lt;![\w$])&lt;(?=\s*(?:const\s+)?[\w$]+\s*(?:,|=(?!&gt;)|extends\s+[^\s=&gt;/]))">
         <token type="Operator" />
       </rule>
+      <!-- An assigned first attribute distinguishes JSX from a type assertion. -->
+      <rule pattern="(?&lt;![\w$])(&lt;)([\w\.]+)(?=\s+[\w$:-]+\s*=(?!&gt;))">
+        <bygroups>
+          <token type="Punctuation" />
+          <token type="NameTag" />
+        </bygroups>
+        <push state="jsx-tag" />
+      </rule>
       <rule pattern="(?&lt;![\w$])(&lt;)([\w\.]+)">
         <bygroups>
           <token type="Punctuation" />
@@ -51,6 +63,18 @@
           <token type="NameTag" />
           <token type="Punctuation" />
         </bygroups>
+      </rule>
+    </state>
+    <state name="jsx-tag">
+      <rule pattern="(&gt;)([^&lt;&gt;{}]+)">
+        <bygroups>
+          <token type="Punctuation" />
+          <token type="Text" />
+        </bygroups>
+        <pop depth="1" />
+      </rule>
+      <rule>
+        <include state="tag" />
       </rule>
     </state>
     <state name="tag">
@@ -76,7 +100,7 @@
       <rule pattern="\s+">
         <token type="Text" />
       </rule>
-      <rule pattern="([\w-]+\s*)(=)(\s*)">
+      <rule pattern="([\w$:-]+\s*)(=)(\s*)">
         <bygroups>
           <token type="NameAttribute" />
           <token type="Operator" />
@@ -84,10 +108,14 @@
         </bygroups>
         <push state="attr" />
       </rule>
+      <rule pattern="{(?=\s*(?:\.\.\.|/[*/]))">
+        <token type="Punctuation" />
+        <push state="expression" />
+      </rule>
       <rule pattern="[{}]+">
         <token type="Punctuation" />
       </rule>
-      <rule pattern="[\w\.]+">
+      <rule pattern="[\w\.$:-]+">
         <token type="NameAttribute" />
       </rule>
       <rule pattern="(/?)(\s*)(&gt;)">
@@ -148,7 +176,7 @@
       </rule>
       <rule pattern="\$\{">
         <token type="LiteralStringInterpol" />
-        <push state="interp-inside" />
+        <push state="interp-inside" state="slashstartsregex" />
       </rule>
       <rule pattern="\$">
         <token type="LiteralStringBacktick" />
@@ -204,6 +232,9 @@
       </rule>
     </state>
     <state name="root">
+      <rule pattern="\A#! ?/.*?\n">
+        <token type="CommentHashbang" />
+      </rule>
       <rule>
         <include state="jsx" />
       </rule>
@@ -281,7 +312,7 @@
         <token type="NameOther" />
         <push state="slashstartsregex" />
       </rule>
-      <rule pattern="([\w?.$][\w?.$]*)(\s*:\s*)([\w?.$][\w?.$]*)">
+      <rule pattern="((?![0-9])[\w?.$][\w?.$]*)(\s*:\s*)((?![0-9]|(?:true|false|null|undefined|NaN|Infinity)\b)[\w?.$][\w?.$]*)">
         <bygroups>
           <token type="NameOther" />
           <token type="Text" />
@@ -291,7 +322,7 @@
       <rule pattern="[$_\p{L}]\w*">
         <token type="NameOther" />
       </rule>
-      <rule pattern="\d+(\.\d*([eE][+\-]?\d+)?|[eE][+\-]?\d+)">
+      <rule pattern="[0-9](?:_?[0-9])*(?:\.(?:[0-9](?:_?[0-9])*)?(?:[eE][+-]?[0-9](?:_?[0-9])*)?|[eE][+-]?[0-9](?:_?[0-9])*)">
         <token type="LiteralNumberFloat" />
       </rule>
       <rule pattern="0[bB][01](?:_?[01])*n?">

@@ -1,0 +1,7 @@
+1234 = 42
+3.14159 = "two bare keys"
+true = false
+42-kind = +2.5
+2001-02-03 = 2001-02-03
+map = { false . "quoted.key" . 0xF = 0xF }
+values = [1.23, true, 2001-02-03]

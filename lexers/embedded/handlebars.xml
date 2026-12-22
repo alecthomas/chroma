@@ -14,14 +14,14 @@
       <rule pattern="\{\{!.*\}\}">
         <token type="Comment"/>
       </rule>
-      <rule pattern="(\{\{\{)(\s*)">
+      <rule pattern="(\{\{\{~?)(\s*)">
         <bygroups>
           <token type="CommentSpecial"/>
           <token type="Text"/>
         </bygroups>
         <push state="tag"/>
       </rule>
-      <rule pattern="(\{\{)(\s*)">
+      <rule pattern="(\{\{~?)(\s*)">
         <bygroups>
           <token type="CommentPreproc"/>
           <token type="Text"/>
@@ -33,19 +33,33 @@
       <rule pattern="\s+">
         <token type="Text"/>
       </rule>
-      <rule pattern="\}\}\}">
+      <rule pattern="~?\}\}\}">
         <token type="CommentSpecial"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="\}\}">
+      <rule pattern="~?\}\}">
         <token type="CommentPreproc"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="([#/]*)(each|if|unless|else|with|log|in(?:line)?)">
+      <rule pattern="@[\w-]+(?:\.[\w-]+)*">
+        <token type="NameVariable"/>
+      </rule>
+      <rule pattern="([#/^]*)(each|if|unless|else|with|log|in(?:line)?)(?![\w-])">
         <bygroups>
           <token type="Keyword"/>
           <token type="Keyword"/>
         </bygroups>
+      </rule>
+      <rule pattern="\^">
+        <token type="Keyword"/>
+      </rule>
+      <rule pattern="(as)(\s+)(\|)">
+        <bygroups>
+          <token type="Keyword"/>
+          <token type="Text"/>
+          <token type="Punctuation"/>
+        </bygroups>
+        <push state="block-params"/>
       </rule>
       <rule pattern="#\*inline">
         <token type="Keyword"/>
@@ -84,8 +98,23 @@
         </bygroups>
         <push state="dynamic-partial"/>
       </rule>
+      <rule pattern="[()]">
+        <token type="Punctuation"/>
+      </rule>
       <rule>
         <include state="generic"/>
+      </rule>
+    </state>
+    <state name="block-params">
+      <rule pattern="\s+">
+        <token type="Text"/>
+      </rule>
+      <rule pattern="[\w-]+">
+        <token type="NameVariable"/>
+      </rule>
+      <rule pattern="\|">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
       </rule>
     </state>
     <state name="dynamic-partial">
@@ -128,6 +157,9 @@
       <rule pattern="(this\/|\.\/|(\.\.\/)+)[\w-]+">
         <token type="NameVariable"/>
       </rule>
+      <rule pattern="\[[^\]]*\]">
+        <token type="NameVariable"/>
+      </rule>
     </state>
     <state name="generic">
       <rule>
@@ -139,7 +171,7 @@
       <rule pattern=":?&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
-      <rule pattern="[0-9](\.[0-9]*)?(eE[+-][0-9])?[flFLdD]?|0[xX][0-9a-fA-F]+[Ll]?">
+      <rule pattern="-?[0-9](\.[0-9]*)?(eE[+-][0-9])?[flFLdD]?|0[xX][0-9a-fA-F]+[Ll]?">
         <token type="LiteralNumber"/>
       </rule>
     </state>

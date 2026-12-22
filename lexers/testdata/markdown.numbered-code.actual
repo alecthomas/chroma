@@ -1,0 +1,24 @@
+1. `first`
+2. A call `f(a,
+2)` and **bold**
+3. `open
+4. `four`
+
+1. [label](path`)
+next `one
+two`
+2. <!-- literal ` -->
+next `three
+four`
+
+1. `unclosed
+---
+Keep `next`.
+
+1. ``x``
+a `b`
+2. `last`
+
+1. `open
+a ``b``
+2. end

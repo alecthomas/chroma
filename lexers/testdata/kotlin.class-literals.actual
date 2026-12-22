@@ -1,0 +1,17 @@
+class Point(val x: Int) {
+    override fun equals(other: Any?): Boolean {
+        if (other == null || this::class != other::class) return false
+        return x == (other as Point).x
+    }
+}
+
+val names = mapOf(Int::class to "Int", String::class to "String")
+val type = value?.let { it::class }
+val java = Point::class.java
+when (type) {
+    Point::class -> println("point")
+    else -> println(type)
+}
+val factory = object : Factory<Point> {}
+val create = ::Point
+data class Size(val w: Int)

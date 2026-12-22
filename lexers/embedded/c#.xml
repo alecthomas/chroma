@@ -43,7 +43,10 @@
       <rule pattern="@&#34;(&#34;&#34;|[^&#34;])*&#34;(u8)?">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="(\$@?|@\$)&#34;(&#34;&#34;|[^&#34;])*&#34;">
+      <rule pattern="(\$@|@\$)&#34;(&#34;&#34;|[^&#34;])*&#34;">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="\$&#34;(?&gt;\\.|\{\{|\{(?:[^{}&#34;]|&#34;(?:\\.|[^\\&#34;{}\n])*&#34;|\{(?:[^{}&#34;]|&#34;(?:\\.|[^\\&#34;{}\n])*&#34;)*\})*\}|[^\\&#34;])*&#34;">
         <token type="LiteralString"/>
       </rule>
       <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;\n])*(&#34;(u8)?|\n)">
@@ -97,12 +100,12 @@
         </bygroups>
         <push state="namespace"/>
       </rule>
-      <rule pattern="@?[_a-zA-Z]\w*">
+      <rule pattern="@?[_\p{L}]\w*">
         <token type="Name"/>
       </rule>
     </state>
     <state name="class">
-      <rule pattern="@?[_a-zA-Z]\w*">
+      <rule pattern="@?[_\p{L}]\w*">
         <token type="NameClass"/>
         <pop depth="1"/>
       </rule>
@@ -115,7 +118,7 @@
         <token type="Text"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="(@?[_a-zA-Z]\w*|\.)+">
+      <rule pattern="(@?[_\p{L}]\w*|\.)+">
         <token type="NameNamespace"/>
         <pop depth="1"/>
       </rule>

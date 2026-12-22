@@ -1,0 +1,23 @@
+#include <iostream>
+
+namespace مساحة {
+
+class Δομή {
+public:
+    int مرحبا = 1;
+    int جمع(int س) const { return س + مرحبا; }
+};
+
+template <typename النوع>
+النوع مضاعف(النوع قيمة) { return قيمة * 2; }
+
+}
+
+int main() {
+    مساحة::Δομή 变量;
+    int ñandú = مساحة::مضاعف(变量.جمع(1));
+    if (ñandú > 0) goto نهاية;
+نهاية:
+    std::cout << ñandú << std::endl;
+    return 0;
+}

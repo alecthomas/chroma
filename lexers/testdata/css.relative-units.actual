@@ -1,0 +1,14 @@
+.panel {
+  padding: 1cap 2rex 3rch 4rcap;
+  margin: 1ic 2ric 3lh 4rlh;
+  height: 100svh;
+  min-height: 100dvh;
+  max-height: 100LVH;
+  width: calc(20dvi + 10vi);
+  inset: 1vb 2svb 3lvi 4dvb;
+  border-radius: 1cqw 2cqh 3cqi 4cqb;
+  max-inline-size: clamp(2cqmin, 50cqi, 5cqmax);
+  font-size: 16px;
+  line-height: 125%;
+  --custom: 1dvh-suffix;
+}

@@ -1,0 +1,19 @@
+[
+  {"type":"CommentSingle","value":"// line comment"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentMultiline","value":"/* block comment */"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentMultiline","value":"/* unclosed block comment"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameClass","value":".a"},
+  {"type":"Text","value":"\n"},
+  {"type":"TextWhitespace","value":"  "},
+  {"type":"CommentSingle","value":"// nested line comment"},
+  {"type":"Text","value":"\n"},
+  {"type":"TextWhitespace","value":"  "},
+  {"type":"NameAttribute","value":"color"},
+  {"type":"Operator","value":":"},
+  {"type":"Text","value":" "},
+  {"type":"NameEntity","value":"red"},
+  {"type":"Text","value":"\n"}
+]

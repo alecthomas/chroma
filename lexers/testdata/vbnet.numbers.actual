@@ -1,0 +1,4 @@
+Dim count As Integer = 10
+Dim mask = &H1F
+Dim perms = &O755
+Dim ratio = 3.14

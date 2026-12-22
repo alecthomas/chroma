@@ -1,0 +1,13 @@
+[
+  {"type":"Punctuation","value":"("},
+  {"type":"NameBuiltin","value":"+ "},
+  {"type":"LiteralNumberFloat","value":"1e10"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberFloat","value":"1.5e-3"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberFloat","value":"-2.5E+3"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberInteger","value":"7"},
+  {"type":"Punctuation","value":")"},
+  {"type":"Text","value":"\n"}
+]

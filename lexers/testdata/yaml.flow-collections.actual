@@ -1,0 +1,11 @@
+branches: [ main ]
+tags: [v1, v2]
+labels: {app: nginx, tier: web}
+command: [/bin/app, -v, "--port=8080"]
+nested: {ports: [80, 443], url: http://example.com/a}
+multiline: [
+  a, # first
+  b
+]
+quoted: {"key": "value", 'other': [1]}
+after: plain

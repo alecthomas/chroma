@@ -1,0 +1,8 @@
+#declare Show = true;
+#declare Row = <1, 0, 0>;
+
+#if (vlength(Row) != 0 & Row.x <= 7 | !Show)
+  sphere { <0, 1, 0>, 1 pigment { color rgb <1, 0, 0> } }
+#end
+
+#declare Size = (Row.x >= 1 ? 2 : 1);

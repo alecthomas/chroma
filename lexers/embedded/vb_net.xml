@@ -117,8 +117,18 @@
       <rule words="AddressOf And AndAlso As GetType In Is IsNot Like Mod Or OrElse TypeOf Xor" prefix="(?&lt;!\.)" suffix="\b">
         <token type="OperatorWord"/>
       </rule>
+      <rule pattern="&amp;H[0-9a-f]+([SILDFR]|US|UI|UL)?">
+        <token type="LiteralNumberInteger"/>
+      </rule>
+      <rule pattern="&amp;O[0-7]+([SILDFR]|US|UI|UL)?">
+        <token type="LiteralNumberInteger"/>
+      </rule>
       <rule pattern="&amp;=|[*]=|/=|\\=|\^=|\+=|-=|&lt;&lt;=|&gt;&gt;=|&lt;&lt;|&gt;&gt;|:=|&lt;=|&gt;=|&lt;&gt;|[-&amp;*/\\^+=&lt;&gt;\[\]]">
         <token type="Operator"/>
+      </rule>
+      <rule pattern="\$&#34;">
+        <token type="LiteralString"/>
+        <push state="interpolated-string"/>
       </rule>
       <rule pattern="&#34;">
         <token type="LiteralString"/>
@@ -127,7 +137,7 @@
       <rule pattern="_\n">
         <token type="Text"/>
       </rule>
-      <rule pattern="[_\w][\w]*">
+      <rule pattern="(?!\d)[_\w][\w]*">
         <token type="Name"/>
       </rule>
       <rule pattern="#.*?#">
@@ -139,11 +149,39 @@
       <rule pattern="\d+([SILDFR]|US|UI|UL)?">
         <token type="LiteralNumberInteger"/>
       </rule>
-      <rule pattern="&amp;H[0-9a-f]+([SILDFR]|US|UI|UL)?">
-        <token type="LiteralNumberInteger"/>
+    </state>
+    <state name="interpolated-string">
+      <rule pattern="&#34;&#34;">
+        <token type="LiteralString"/>
       </rule>
-      <rule pattern="&amp;O[0-7]+([SILDFR]|US|UI|UL)?">
-        <token type="LiteralNumberInteger"/>
+      <rule pattern="\{\{|\}\}">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="&#34;">
+        <token type="LiteralString"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="[^&#34;{}]+|\}">
+        <token type="LiteralString"/>
+      </rule>
+    </state>
+    <state name="interpolation">
+      <rule pattern="\}">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="(:)(?!=)([^}&#34;\n]*)">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="LiteralStringAffix"/>
+        </bygroups>
+      </rule>
+      <rule>
+        <include state="root"/>
       </rule>
     </state>
     <state name="string">

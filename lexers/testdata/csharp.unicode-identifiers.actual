@@ -1,0 +1,16 @@
+namespace مساحة.الاسماء;
+
+class Δομή
+{
+    int مرحبا = 1;
+    public static int جمع(int س) { return س + 1; }
+}
+
+class برنامج
+{
+    static void Main()
+    {
+        var 变量 = Δομή.جمع(1);
+        var @ñandú = 变量;
+    }
+}

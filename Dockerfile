@@ -28,7 +28,7 @@ ENV GOARCH=amd64
 RUN bit chromad
 
 # Runtime stage
-FROM alpine:3.24 AS runtime
+FROM alpine:3.25 AS runtime
 
 # Install ca-certificates for HTTPS requests
 RUN apk --no-cache add ca-certificates curl

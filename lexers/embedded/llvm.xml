@@ -13,6 +13,30 @@
       <rule pattern="([-a-zA-Z$._][\w\-$.]*|&#34;[^&#34;]*?&#34;|\d+)\s*:">
         <token type="NameLabel"/>
       </rule>
+      <rule pattern="(?=[-a-zA-Z$._])">
+        <push state="not-label"/>
+      </rule>
+      <rule>
+        <include state="token"/>
+      </rule>
+    </state>
+    <state name="not-label">
+      <rule pattern="(?![\w\-$.])">
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\$&#34;[^&#34;]*?&#34;">
+        <token type="NameVariableGlobal"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="-?\d+(?:[.]\d+)?[eE]\+\d+(?:[.]\d+)?">
+        <token type="LiteralNumber"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="token"/>
+      </rule>
+    </state>
+    <state name="token">
       <rule>
         <include state="keyword"/>
       </rule>

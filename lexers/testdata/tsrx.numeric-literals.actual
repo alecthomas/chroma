@@ -1,0 +1,7 @@
+const decimal: number = 1_024;
+const decimalBig: bigint = 1_024n;
+const binary: number = 0B1010_0110;
+const octalBig: bigint = 0o7_7n;
+const hexBig: bigint = 0XDEAD_BEEFn;
+const exponent: number = 1_2.3_4e-1_0;
+const leadingDot: number = .2_5;

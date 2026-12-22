@@ -2099,6 +2099,20 @@ var embeddedLexers = []struct {
 			"text/x-jungle",
 		},
 	}},
+	{"embedded/justfile.xml", chroma.Config{
+		Name: "Justfile",
+		Aliases: []string{
+			"just",
+			"justfile",
+		},
+		Filenames: []string{
+			"Justfile",
+			"justfile",
+			".justfile",
+			"*.just",
+		},
+		EnsureNL: true,
+	}},
 	{"embedded/kakoune.xml", chroma.Config{
 		Name: "Kakoune",
 		Aliases: []string{
@@ -2257,9 +2271,6 @@ var embeddedLexers = []struct {
 			"Makefile.*",
 			"GNUmakefile",
 			"BSDmakefile",
-			"Justfile",
-			"justfile",
-			".justfile",
 		},
 		MimeTypes: []string{
 			"text/x-makefile",

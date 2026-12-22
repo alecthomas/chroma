@@ -1,0 +1,3 @@
+byte mask = 0b1010;
+byte full = 0B11110000u;
+int hex = 0xFF;

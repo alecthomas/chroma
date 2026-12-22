@@ -1,0 +1,16 @@
+# Source: https://github.com/casey/just/blob/c03e6340d3f31a789d3a7d7beb68a28130a35c26/examples/screenshot.just
+alias b := build
+
+host := `uname -a`
+
+# build main
+build:
+    cc *.c -o main
+
+# test everything
+test-all: build
+    ./test --all
+
+# run a specific test
+test TEST: build
+    ./test --test {{TEST}}

@@ -1,0 +1,9 @@
+module m;
+  logic [7:0] a = 8'hFF;
+  logic [3:0] b = 4'b10_1x;
+  logic [5:0] c = 6'o17;
+  int d = 32'sd42;
+  int e = 1_000;
+  int f = 7;
+  logic g = 'z;
+endmodule

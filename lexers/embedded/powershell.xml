@@ -86,7 +86,7 @@
           <token type="NameBuiltin"/>
         </bygroups>
       </rule>
-      <rule pattern="\$false|\$null|\$true(?=\b)">
+      <rule pattern="\$(?:false|null|true)\b">
         <token type="NameVariableMagic"/>
       </rule>
       <rule pattern="(\$|@@|@)((global|script|private|env):)?\w+">
@@ -135,7 +135,7 @@
       <rule pattern="\w+">
         <token type="Name"/>
       </rule>
-      <rule pattern="[.,;@{}\[\]$()=+*/\\&amp;%!~?^\x60|&lt;&gt;-]|::">
+      <rule pattern="::|[.,;:@{}\[\]$()=+*/\\&amp;%!~?^\x60|&lt;&gt;-]">
         <token type="Punctuation"/>
       </rule>
     </state>

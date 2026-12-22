@@ -1,0 +1,5 @@
+locals {
+  ratio = 1.5
+  big   = 2e3
+  count = 7
+}

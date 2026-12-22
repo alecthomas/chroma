@@ -1,0 +1,5 @@
+-- line comment
+/* block
+   comment */
+entity e is
+end entity;

@@ -1,0 +1,6 @@
+const fraction: number = 1_024.5_625;
+const exponent: number = 1e1_0;
+const mixed: number = 1_2.3_4e-1_0;
+const trailingDot: number = 42.e+1_0;
+const leadingDot: number = .2_5;
+const control: bigint = 1_000n;

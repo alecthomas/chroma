@@ -52,10 +52,14 @@
       <rule pattern="//=|[|][=]|\+=|-=|\*=|/=|%=|==|!=|&lt;=|&gt;=|&lt;|&gt;|//|\?//|\|">
         <token type="Operator"/>
       </rule>
-      <rule pattern="[-+*/%?]">
+      <rule pattern="[-+*/%?=]">
         <token type="Operator"/>
       </rule>
-      <rule pattern="[{}()\[\],;:]">
+      <rule pattern="\(">
+        <token type="Punctuation"/>
+        <push state="parenthesized"/>
+      </rule>
+      <rule pattern="[{})\[\],;:]">
         <token type="Punctuation"/>
       </rule>
       <rule pattern="[A-Za-z_][A-Za-z0-9_]*">
@@ -76,6 +80,15 @@
       </rule>
       <rule pattern="[^&#34;\\]+">
         <token type="LiteralStringDouble"/>
+      </rule>
+    </state>
+    <state name="parenthesized">
+      <rule pattern="\)">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="root"/>
       </rule>
     </state>
     <state name="interpolation">

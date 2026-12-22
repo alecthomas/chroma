@@ -190,6 +190,9 @@
       <rule pattern=";">
         <token type="Keyword"/>
       </rule>
+      <rule pattern="\n">
+        <token type="Text"/>
+      </rule>
     </state>
     <state name="dqstring">
       <rule pattern="&#34;">

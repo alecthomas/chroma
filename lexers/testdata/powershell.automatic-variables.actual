@@ -1,0 +1,5 @@
+$falsehood = $false
+$nullValue = $null
+$trueValue = $TRUE
+$False_1 = $FALSE
+$null2 = ($NULL)

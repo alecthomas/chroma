@@ -153,6 +153,9 @@
       <rule pattern="0[xX][0-9a-fA-F]+[LlUu]*">
         <token type="LiteralNumberHex" />
       </rule>
+      <rule pattern="0[bB][01]+[LlUu]*">
+        <token type="LiteralNumberBin" />
+      </rule>
       <rule pattern="0[0-7]+[LlUu]*">
         <token type="LiteralNumberOct" />
       </rule>

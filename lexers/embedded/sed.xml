@@ -54,10 +54,10 @@
           <token type="Punctuation" />
         </bygroups>
       </rule>
-      <rule pattern="(\\(.))((?:(?:\\[^\n]|[^\\])*?\\\n)*?(?:\\.|[^\\])*?)(\2)">
+      <rule pattern="(\\)(.)((?:(?:\\[^\n]|[^\\])*?\\\n)*?(?:\\.|[^\\])*?)(\2)">
         <bygroups>
           <token type="Punctuation" />
-          <token type="Text" />
+          <token type="Punctuation" />
           <token type="LiteralStringRegex" />
           <token type="Punctuation" />
         </bygroups>

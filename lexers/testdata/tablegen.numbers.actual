@@ -1,0 +1,5 @@
+def X {
+  int a = 0xFF;
+  int b = 0b1010;
+  int c = -7;
+}
