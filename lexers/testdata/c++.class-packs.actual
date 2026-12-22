@@ -1,0 +1,21 @@
+#include <type_traits>
+
+template <class... Args>
+void call(Args &&...args);
+
+template <class = int, class ...Ts>
+struct Tuple {};
+
+template <class, class = void>
+struct HasSize : std::false_type {};
+
+template <class>
+struct Base {};
+
+template <template <class...> class Box, class T, class U = T>
+class Pair : public Base<T> {};
+
+enum class Color : int { Red };
+struct { int x; } point;
+enum : int { First, Second };
+struct : Base<int> { int y; } derived;

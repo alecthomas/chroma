@@ -37,7 +37,13 @@
         <token type="NameClass"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="\s*(?=[&gt;{])">
+      <rule pattern="(\.{3})(\s*)">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="Text"/>
+        </bygroups>
+      </rule>
+      <rule pattern="\s*(?=[&gt;{=,:])">
         <token type="Text"/>
         <pop depth="1"/>
       </rule>
