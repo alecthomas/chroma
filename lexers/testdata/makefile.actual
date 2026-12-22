@@ -31,6 +31,8 @@ all: main$(EXE)
 		echo building; \
 	fi
 	$(CC) $(CFLAGS) -o $@ $^
+	@# don't echo this comment
+	@echo 'done'
 
 .include <bsd.prog.mk>
 .if defined(DEBUG)
