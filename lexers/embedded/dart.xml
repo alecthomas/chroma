@@ -94,6 +94,49 @@
         </bygroups>
         <push state="class"/>
       </rule>
+      <rule pattern="\b(extension)(\s+)(type)(\s+)(const)(\s+)(?=[a-zA-Z_$])">
+        <bygroups>
+          <token type="KeywordDeclaration"/>
+          <token type="Text"/>
+          <token type="KeywordDeclaration"/>
+          <token type="Text"/>
+          <token type="KeywordDeclaration"/>
+          <token type="Text"/>
+        </bygroups>
+        <push state="class"/>
+      </rule>
+      <rule pattern="\b(extension)(\s+)(type)(\s+)(?=[a-zA-Z_$])">
+        <bygroups>
+          <token type="KeywordDeclaration"/>
+          <token type="Text"/>
+          <token type="KeywordDeclaration"/>
+          <token type="Text"/>
+        </bygroups>
+        <push state="class"/>
+      </rule>
+      <rule pattern="\b(extension)(\s+)([a-zA-Z_$]\w*)(?=(?:\s*&lt;.*&gt;)?\s+on\b)">
+        <bygroups>
+          <token type="KeywordDeclaration"/>
+          <token type="Text"/>
+          <token type="NameClass"/>
+        </bygroups>
+      </rule>
+      <rule pattern="\b(mixin)(\s+)(class)(\s+)(?=[a-zA-Z_$])">
+        <bygroups>
+          <token type="KeywordDeclaration"/>
+          <token type="Text"/>
+          <token type="KeywordDeclaration"/>
+          <token type="Text"/>
+        </bygroups>
+        <push state="class"/>
+      </rule>
+      <rule pattern="\b(enum|mixin)(\s+)(?=[a-zA-Z_$])">
+        <bygroups>
+          <token type="KeywordDeclaration"/>
+          <token type="Text"/>
+        </bygroups>
+        <push state="class"/>
+      </rule>
       <rule words="assert break case catch continue default do else finally for if in is new on rethrow return super switch this throw try when while" prefix="\b" suffix="\b">
         <token type="Keyword"/>
       </rule>
