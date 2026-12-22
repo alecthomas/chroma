@@ -136,32 +136,32 @@
         <token type="Punctuation"/>
         <push state="content"/>
       </rule>
-      <rule pattern="(\:{1,2})([\w-]+)">
+      <rule pattern="(\:{1,2})((?:[\w-]|\\[^\n])+)">
         <bygroups>
           <token type="Punctuation"/>
           <token type="NameDecorator"/>
         </bygroups>
       </rule>
-      <rule pattern="(\.)([\w-]+)">
+      <rule pattern="(\.)((?:[\w-]|\\[^\n])+)">
         <bygroups>
           <token type="Punctuation"/>
           <token type="NameClass"/>
         </bygroups>
       </rule>
-      <rule pattern="(\#)([\w-]+)">
+      <rule pattern="(\#)((?:[\w-]|\\[^\n])+)">
         <bygroups>
           <token type="Punctuation"/>
           <token type="NameNamespace"/>
         </bygroups>
       </rule>
-      <rule pattern="(@)([\w-]+)">
+      <rule pattern="(@)((?:[\w-]|\\[^\n])+)">
         <bygroups>
           <token type="Punctuation"/>
           <token type="Keyword"/>
         </bygroups>
         <push state="atrule"/>
       </rule>
-      <rule pattern="[\w-]+">
+      <rule pattern="(?:[\w-]|\\[^\n])+">
         <token type="NameTag"/>
       </rule>
       <rule pattern="[~^*!%&amp;$\[\]()&lt;&gt;|+=@:;,./?-]">
@@ -209,7 +209,7 @@
         </bygroups>
         <push state="value-start"/>
       </rule>
-      <rule pattern="(--[a-zA-Z_][\w-]*)(\s*)(\:)">
+      <rule pattern="(--(?:[a-zA-Z_]|\\[^\n])(?:[\w-]|\\[^\n])*)(\s*)(\:)">
         <bygroups>
           <token type="NameVariable"/>
           <token type="Text"/>
@@ -217,7 +217,7 @@
         </bygroups>
         <push state="value-start"/>
       </rule>
-      <rule pattern="([a-zA-Z_][\w-]*)(\s*)(\:)">
+      <rule pattern="((?:[a-zA-Z_]|\\[^\n])(?:[\w-]|\\[^\n])*)(\s*)(\:)">
         <bygroups>
           <token type="Name"/>
           <token type="Text"/>
