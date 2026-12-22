@@ -261,6 +261,17 @@
         <pop depth="1"/>
       </rule>
     </state>
+    <state name="heredoc">
+      <rule>
+        <include state="string-intp-escaped"/>
+      </rule>
+      <rule pattern="[\\#]">
+        <token type="LiteralStringHeredoc"/>
+      </rule>
+      <rule pattern="[^\\#]+">
+        <token type="LiteralStringHeredoc"/>
+      </rule>
+    </state>
     <state name="cb-intp-string">
       <rule pattern="\\[\\{}]">
         <token type="LiteralStringOther"/>
@@ -338,6 +349,50 @@
       </rule>
       <rule pattern="__(FILE|LINE)__\b">
         <token type="NameBuiltinPseudo"/>
+      </rule>
+      <rule pattern="(?&lt;!\w)(&lt;&lt;[-~])(&#39;)([_\p{L}]\w*\b)(\2)([^\n]*\n)(.*?^[ \t]*)(\3)$">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="LiteralStringHeredoc"/>
+          <token type="LiteralStringDelimiter"/>
+          <token type="LiteralStringHeredoc"/>
+          <usingself state="root"/>
+          <token type="LiteralStringHeredoc"/>
+          <token type="LiteralStringDelimiter"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(?&lt;!\w)(&lt;&lt;[-~])([&#34;`]?)([_\p{L}]\w*\b)(\2)([^\n]*\n)(.*?^[ \t]*)(\3)$">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="LiteralStringHeredoc"/>
+          <token type="LiteralStringDelimiter"/>
+          <token type="LiteralStringHeredoc"/>
+          <usingself state="root"/>
+          <usingself state="heredoc"/>
+          <token type="LiteralStringDelimiter"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(?&lt;!\w)(&lt;&lt;)(&#39;)([_\p{L}]\w*\b)(\2)([^\n]*\n)(.*?^)(\3)$">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="LiteralStringHeredoc"/>
+          <token type="LiteralStringDelimiter"/>
+          <token type="LiteralStringHeredoc"/>
+          <usingself state="root"/>
+          <token type="LiteralStringHeredoc"/>
+          <token type="LiteralStringDelimiter"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(?&lt;!\w)(&lt;&lt;)([&#34;`]?)([_\p{L}]\w*\b)(\2)([^\n]*\n)(.*?^)(\3)$">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="LiteralStringHeredoc"/>
+          <token type="LiteralStringDelimiter"/>
+          <token type="LiteralStringHeredoc"/>
+          <usingself state="root"/>
+          <usingself state="heredoc"/>
+          <token type="LiteralStringDelimiter"/>
+        </bygroups>
       </rule>
       <rule pattern="(?&lt;!\w)(&lt;&lt;-?)([&#34;`\&#39;]?)([_\p{L}]\w*)(\2)(.*?\n)">
         <token type="LiteralString"/>
@@ -477,6 +532,9 @@
       </rule>
     </state>
     <state name="in-intp">
+      <rule pattern="&lt;&lt;(?=[-~]?[&#34;&#39;`]?[_\p{L}])">
+        <token type="Operator"/>
+      </rule>
       <rule pattern="\{">
         <token type="LiteralStringInterpol"/>
         <push/>
