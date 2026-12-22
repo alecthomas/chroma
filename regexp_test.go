@@ -177,6 +177,30 @@ func TestTokeniseOptions(t *testing.T) {
 	}
 }
 
+func TestUsingByGroupEnsureLF(t *testing.T) {
+	registry := NewLexerRegistry()
+	registry.Register(mustNewLexer(t, &Config{Name: "inner"}, Rules{"root": {{`[^\r\n]+`, Name, nil}, {`[\r\n]+`, Whitespace, nil}}}))
+	outer := registry.Register(mustNewLexer(t, &Config{Name: "outer"}, Rules{
+		"root": {{`(\w+)(:)([^;]+)(;)`, UsingByGroup(1, 3, Keyword, Punctuation, Text, Punctuation), nil}},
+	}))
+	tests := []struct {
+		name    string
+		options []TokeniseOption
+		eol     string
+	}{
+		{"Defaults", nil, "\n"},
+		{"PreserveLineEndings", []TokeniseOption{WithEnsureLF(false)}, "\r\n"},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			it, err := outer.Tokenise("inner:a\r\nb;", test.options...)
+			assert.NoError(t, err)
+			want := []Token{{Keyword, "inner"}, {Punctuation, ":"}, {Name, "a"}, {Whitespace, test.eol}, {Name, "b"}, {Punctuation, ";"}}
+			assert.Equal(t, want, slices.Collect(it))
+		})
+	}
+}
+
 func TestMatchTimeout(t *testing.T) {
 	original := MatchTimeout
 	t.Cleanup(func() { MatchTimeout = original })
