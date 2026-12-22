@@ -1,0 +1,35 @@
+def report(user)
+  sql = <<~SQL.strip
+    SELECT * FROM users
+    WHERE name = '#{user.name}' -- it's escaped\n
+  SQL
+  puts(<<-"TEXT", 1) # trailing comment
+    TEXT is not the end
+    Don't panic, #{user[:name]}
+    TEXT
+  raw = <<~'RAW'
+    no #{interpolation} or \n escapes
+  RAW
+  system <<~`CMD`
+    ls #{user.home}
+  CMD
+end
+
+plain = <<EOS
+  EOS
+isn't over
+EOS
+
+empty = <<~EOS
+EOS
+
+list = [1] << VALUE
+mask = 1 <<2
+class << self
+  attr_reader :log
+end
+
+inline = "#{format(<<~TEXT)}!"
+  body
+TEXT
+done = true
