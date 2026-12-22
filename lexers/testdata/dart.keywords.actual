@@ -29,3 +29,15 @@ void main() {
     _ => 'other',
   };
 }
+
+extension type Meters(int value) {}
+
+extension type const Seconds(int value) {}
+
+mixin class Swimmer {}
+
+extension ListX<T> on List<T> {}
+
+extension on int {
+  bool get isEven => this % 2 == 0;
+}
