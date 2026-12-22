@@ -1,0 +1,16 @@
+[
+  {"type":"Error","value":"a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a."},
+  {"type":"Text","value":"\n"},
+  {"type":"NameAttribute","value":"\"a\""},
+  {"type":"Operator","value":"="},
+  {"type":"NameVariable","value":"dword"},
+  {"type":"Punctuation","value":":"},
+  {"type":"LiteralNumber","value":"1f"},
+  {"type":"Text","value":" "},
+  {"type":"NameAttribute","value":"b.c"},
+  {"type":"Operator","value":"=-"},
+  {"type":"NameAttribute","value":"d.e"},
+  {"type":"Operator","value":"="},
+  {"type":"LiteralString","value":"x"},
+  {"type":"Text","value":"\n"}
+]
