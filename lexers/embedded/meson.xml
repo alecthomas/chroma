@@ -16,14 +16,17 @@
       <rule pattern="&#39;&#39;&#39;.*&#39;&#39;&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
-      <rule pattern="[1-9][0-9]*">
-        <token type="LiteralNumberInteger"/>
+      <rule pattern="0[bB][01]+">
+        <token type="LiteralNumberBin"/>
       </rule>
-      <rule pattern="0o[0-7]+">
+      <rule pattern="0[oO][0-7]+">
         <token type="LiteralNumberOct"/>
       </rule>
-      <rule pattern="0x[a-fA-F0-9]+">
+      <rule pattern="0[xX][a-fA-F0-9]+">
         <token type="LiteralNumberHex"/>
+      </rule>
+      <rule pattern="0|[1-9][0-9]*">
+        <token type="LiteralNumberInteger"/>
       </rule>
       <rule>
         <include state="string"/>
@@ -58,7 +61,7 @@
       <rule words="in and or not" suffix="\b">
         <token type="OperatorWord"/>
       </rule>
-      <rule pattern="(\*=|/=|%=|\+]=|-=|==|!=|\+|-|=)">
+      <rule pattern="([-+*/%=!&lt;&gt;]=|[-+*/%=&lt;&gt;])">
         <token type="Operator"/>
       </rule>
       <rule pattern="[\[\]{}:().,?]">
