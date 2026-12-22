@@ -1,0 +1,9 @@
+pub const answer = 42
+const constant = "echo"
+
+pub fn main() {
+  echo answer
+  answer |> echo
+  let echoing = constant
+  echo echoing as "done"
+}
