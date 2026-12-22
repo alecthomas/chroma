@@ -127,8 +127,9 @@
         <token type="KeywordReserved"/>
         <push state="goto"/>
       </rule>
-      <rule pattern="(local)\b">
+      <rule pattern="(local|global)\b">
         <token type="KeywordDeclaration"/>
+        <push state="decl"/>
       </rule>
       <rule words="true false nil" suffix="\b">
         <token type="KeywordConstant"/>
@@ -147,6 +148,52 @@
       <rule pattern="&#34;">
         <token type="LiteralStringDouble"/>
         <combined state="stringescape" state="dqs"/>
+      </rule>
+    </state>
+    <state name="decl">
+      <rule>
+        <include state="ws"/>
+      </rule>
+      <rule pattern="(function)\b">
+        <token type="KeywordReserved"/>
+        <push state="funcname"/>
+      </rule>
+      <rule pattern="(&lt;\s*)(const|close)(\s*&gt;)">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="KeywordDeclaration"/>
+          <token type="Operator"/>
+        </bygroups>
+      </rule>
+      <rule pattern="\*">
+        <token type="Operator"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[A-Za-z_]\w*">
+        <token type="Name"/>
+        <push state="decl-after"/>
+      </rule>
+      <rule>
+        <pop depth="1"/>
+      </rule>
+    </state>
+    <state name="decl-after">
+      <rule>
+        <include state="ws"/>
+      </rule>
+      <rule pattern="(&lt;\s*)(const|close)(\s*&gt;)">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="KeywordDeclaration"/>
+          <token type="Operator"/>
+        </bygroups>
+      </rule>
+      <rule pattern=",">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <pop depth="2"/>
       </rule>
     </state>
     <state name="stringescape">

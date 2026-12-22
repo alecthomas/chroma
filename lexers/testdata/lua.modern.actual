@@ -1,0 +1,14 @@
+global print, math
+global<const> *
+local MAX <const> = 10
+local <const> A, B = 1, 2
+local f <close> = io.open("x")
+global X <const>, _G
+global function greet(name)
+  return name
+end
+local const = MAX
+local ok = A < const and const > B
+local x
+local y <const> = 2
+print(ok, x, y)
