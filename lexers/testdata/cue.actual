@@ -16,7 +16,7 @@ x: #"""
 
  \#(test)
 
-"""
+"""#
 
 b: a & {
     i3:    3
@@ -54,3 +54,55 @@ myStruct2: {
 Combined: myStruct1 & myStruct2
 // field: string @go(Field)
 // attr:  int    @xml(,attr) @xml(a1,attr) @go(Attr)
+
+// Quotes and code in strings
+doc: """
+    Set `"level": "debug"` to see more:
+    ```sql
+    SELECT "id" FROM logs; # all
+    ```
+    See the [guide](\(urls.guide)), \
+    or run "make".
+    """
+raw: #"""
+    A "path" \(not.this) \#(name) \#n
+    """#
+example:  #".status != 200 && !includes(["info"], .severity)"#
+quote:    #"""#
+hashes:   ##"a "# b \##"## c"##
+lines: ##"""
+    a """# b
+    """##
+unclosed: "text
+next:     1
+
+// Bytes
+bytes: '\x00\377 it\'s \(name)'
+multi: '''
+    it's "raw"
+    '''
+rawbytes: #'a ' \#(b)'#
+rawmulti: #'''
+    it's '\#(name)' \x00 \#x00
+    '''#
+same: ["\t\u00e9", 'a', 'b', #"\#t \#(c)"#, #'\#x00'#, 1]
+lines: '''
+    \(name) \x00
+    '''
+
+// Expressions in strings
+total: "\((a + (b - c)) * 2) items, \(strings.Join(["a", "b"], ", "))"
+
+// Names
+#Point: {x: number, y: float64}
+_#hidden: bytes | *'abc'
+αβ:       0x1F
+if:       true
+for:      null
+list: [for k, v in items if v > 1 {"\(k)": v}]
+closed: #
+_#:     _$e
+refs: [try, a.error, b.string, "c".int, _#.if]
+if a {b: 1} else {b: 2}
+//
+rest: 1...

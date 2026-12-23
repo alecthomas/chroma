@@ -15,7 +15,7 @@
       <rule pattern="\\\n">
         <token type="Text"/>
       </rule>
-      <rule pattern="//[^\n\r]+">
+      <rule pattern="//[^\n]*">
         <token type="CommentSingle"/>
       </rule>
       <rule pattern="\n">
@@ -24,14 +24,42 @@
       <rule words="+ &amp;&amp; == &lt; = - || != &gt; : * &amp; =~ &lt;= ? [ ] , / | !~ &gt;= ! _|_ ...">
         <token type="Operator"/>
       </rule>
-      <rule pattern="#*&#34;+">
+      <rule pattern="(#{2,})(&#34;&#34;&#34;|&#39;&#39;&#39;)\n(?:(?:.*?\n)?[ \t]*\2\1|.*)|(#{2,})([&#34;&#39;])(?:(?:[^\\\n]|\\\3[^\n]|\\(?!\3))*?\4\3|[^\n]*)">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="#&#34;&#34;&#34;(?=\n)">
+        <token type="LiteralString"/>
+        <push state="raw-string-multi"/>
+      </rule>
+      <rule pattern="#&#34;">
+        <token type="LiteralString"/>
+        <push state="raw-string"/>
+      </rule>
+      <rule pattern="#&#39;&#39;&#39;(?=\n)">
+        <token type="LiteralString"/>
+        <push state="raw-bytes-multi"/>
+      </rule>
+      <rule pattern="#&#39;">
+        <token type="LiteralString"/>
+        <push state="raw-bytes"/>
+      </rule>
+      <rule pattern="&#34;&#34;&#34;(?=\n)">
+        <token type="LiteralString"/>
+        <push state="string-multi"/>
+      </rule>
+      <rule pattern="&#34;">
         <token type="LiteralString"/>
         <push state="string"/>
       </rule>
-      <rule pattern="'(\\\\|\\'|[^'\n])*['\n]">
+      <rule pattern="&#39;&#39;&#39;(?=\n)">
         <token type="LiteralString"/>
+        <push state="bytes-multi"/>
       </rule>
-      <rule pattern="0[boxX][0-9a-fA-F][_0-9a-fA-F]*|(\.\d+|\d[_\d]*(\.\d*)?)([eE][+-]?\d+)?[KMGTP]?i?">
+      <rule pattern="&#39;">
+        <token type="LiteralString"/>
+        <push state="bytes"/>
+      </rule>
+      <rule pattern="0[boxX][_0-9a-fA-F]+|(\.\d+|\d[_\d]*(\.(?!\.)\d*)?)([eE][+-]?\d+)?[KMGTP]?i?">
         <token type="LiteralNumber"/>
       </rule>
       <rule pattern="[~!%^&amp;*()+=|\[\]:;,.&lt;&gt;/?-]">
@@ -40,42 +68,190 @@
       <rule pattern="[{}]">
         <token type="Punctuation"/>
       </rule>
-      <rule words="import for if in let package" suffix="\b">
+      <rule pattern="_#[\w$]*|[@#][\p{L}_$][\w$]*|[\p{L}_$][\w$]*(?=[?!]?[ \t]*:)|(?&lt;=[\w$#&#34;&#39;)\]]\.)[\p{L}_$][\w$]*">
+        <token type="Name"/>
+      </rule>
+      <rule words="for if import in let package" suffix="(?![\w$])">
         <token type="Keyword"/>
       </rule>
-      <rule pattern="(bool|float|int|string|uint|ulong|ushort)\b\??">
+      <rule pattern="(?:else|fallback|otherwise|try)(?=\s*\{)|try(?=[ \t]+[\p{L}_$][\w$]*[ \t]*=)">
+        <token type="Keyword"/>
+      </rule>
+      <rule pattern="(?:bool|bytes|float(?:32|64)?|u?int(?:8|16|32|64|128)?|number|rune|string)(?![\w$])">
         <token type="KeywordType"/>
       </rule>
-      <rule words="true false null _" suffix="\b">
+      <rule words="true false null _" suffix="(?![\w$])">
         <token type="KeywordConstant"/>
       </rule>
-      <rule pattern="[@#]?[_a-zA-Z$]\w*">
+      <rule pattern="[\p{L}_$][\w$]*|#+">
         <token type="Name"/>
       </rule>
     </state>
     <state name="string">
-      <rule pattern="\\#*\(">
-        <token type="LiteralStringInterpol"/>
-        <push state="string-intp"/>
-      </rule>
-      <rule pattern="&#34;+#*">
+      <rule pattern="&#34;">
         <token type="LiteralString"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="\\[&#39;&#34;\\nrt]|\\x[0-9a-fA-F]{2}|\\[0-7]{1,3}|\\u[0-9a-fA-F]{4}|\\U[0-9a-fA-F]{8}">
+      <rule pattern="\n">
+        <token type="Text"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\\\(">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="\\(?:[abfnrtv\\/&#34;]|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8})">
         <token type="LiteralStringEscape"/>
       </rule>
-      <rule pattern="[^\\&#34;]+">
-        <token type="LiteralString"/>
-      </rule>
-      <rule pattern="\\">
+      <rule pattern="[^\\\n&#34;]+|[\\&#34;]">
         <token type="LiteralString"/>
       </rule>
     </state>
-    <state name="string-intp">
+    <state name="string-multi">
+      <rule pattern="\n[ \t]*&#34;&#34;&#34;">
+        <token type="LiteralString"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\\\(">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="\\(?:[abfnrtv\\/&#34;]|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[ \t]*(?=\n))">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="[^\\\n&#34;]+|\n|[\\&#34;]">
+        <token type="LiteralString"/>
+      </rule>
+    </state>
+    <state name="bytes">
+      <rule pattern="&#39;">
+        <token type="LiteralString"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\n">
+        <token type="Text"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\\\(">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="\\(?:[abfnrtv\\/&#39;]|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|x[0-9a-fA-F]{2}|[0-7]{3})">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="[^\\\n&#39;]+|[\\&#39;]">
+        <token type="LiteralString"/>
+      </rule>
+    </state>
+    <state name="bytes-multi">
+      <rule pattern="\n[ \t]*&#39;&#39;&#39;">
+        <token type="LiteralString"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\\\(">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="\\(?:[abfnrtv\\/&#39;]|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|x[0-9a-fA-F]{2}|[0-7]{3}|[ \t]*(?=\n))">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="[^\\\n&#39;]+|\n|[\\&#39;]">
+        <token type="LiteralString"/>
+      </rule>
+    </state>
+    <state name="raw-string">
+      <rule pattern="&#34;#">
+        <token type="LiteralString"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\n">
+        <token type="Text"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\\#\(">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="\\#(?:[abfnrtv\\/&#34;]|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8})">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="[^\\\n&#34;]+|[\\&#34;]">
+        <token type="LiteralString"/>
+      </rule>
+    </state>
+    <state name="raw-string-multi">
+      <rule pattern="\n[ \t]*&#34;&#34;&#34;#">
+        <token type="LiteralString"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\\#\(">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="\\#(?:[abfnrtv\\/&#34;]|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[ \t]*(?=\n))">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="[^\\\n&#34;]+|\n|[\\&#34;]">
+        <token type="LiteralString"/>
+      </rule>
+    </state>
+    <state name="raw-bytes">
+      <rule pattern="&#39;#">
+        <token type="LiteralString"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\n">
+        <token type="Text"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\\#\(">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="\\#(?:[abfnrtv\\/&#39;]|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|x[0-9a-fA-F]{2}|[0-7]{3})">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="[^\\\n&#39;]+|[\\&#39;]">
+        <token type="LiteralString"/>
+      </rule>
+    </state>
+    <state name="raw-bytes-multi">
+      <rule pattern="\n[ \t]*&#39;&#39;&#39;#">
+        <token type="LiteralString"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\\#\(">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="\\#(?:[abfnrtv\\/&#39;]|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|x[0-9a-fA-F]{2}|[0-7]{3}|[ \t]*(?=\n))">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="[^\\\n&#39;]+|\n|[\\&#39;]">
+        <token type="LiteralString"/>
+      </rule>
+    </state>
+    <state name="interpolation">
       <rule pattern="\)">
         <token type="LiteralStringInterpol"/>
         <pop depth="1"/>
+      </rule>
+      <rule pattern="\(">
+        <token type="Punctuation"/>
+        <push state="parentheses"/>
+      </rule>
+      <rule>
+        <include state="root"/>
+      </rule>
+    </state>
+    <state name="parentheses">
+      <rule pattern="\)">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\(">
+        <token type="Punctuation"/>
+        <push state="parentheses"/>
       </rule>
       <rule>
         <include state="root"/>
