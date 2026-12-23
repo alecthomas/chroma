@@ -328,6 +328,9 @@
       <rule>
         <include state="commentsandwhitespace" />
       </rule>
+      <rule pattern="(?&lt;=[\w$)\]])(?:\+\+|--|(?&lt;!\b(?:return|typeof|case|in|of|delete|void|throw|else|do|yield|await|instanceof))!)">
+        <token type="Operator" />
+      </rule>
       <rule pattern="\+\+|--|~|&amp;&amp;|\?|:|\|\||\\(?=\n)|(&lt;&lt;|&gt;&gt;&gt;?|==?|!=?|[-&lt;&gt;+*%&amp;|^/])=?">
         <token type="Operator" />
         <push state="slashstartsregex" />

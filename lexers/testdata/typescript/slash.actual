@@ -1,0 +1,6 @@
+const isUrl = (text) => /^[a-z][\w+.-]*:\/\//.test(text);
+const half = i++ / 2 + total / count;
+const less = list[0]-- / 2 + f(x)-- / count;
+const mean = field.sum! / field.count! + size / 2;
+const differs = a!=/x/ && !/y/.test(a);
+function noMatch(a) { return!/x/.test(a) }

@@ -130,6 +130,10 @@
       </rule>
       <rule words="... =&gt;">
         <token type="Punctuation"/>
+        <push state="slashstartsregex"/>
+      </rule>
+      <rule pattern="(?&lt;=[\w$)\]])(?:\+\+|--)">
+        <token type="Operator"/>
       </rule>
       <rule pattern="\+\+|--|~|&amp;&amp;|\?|:|\|\||\\(?=\n)|(&lt;&lt;|&gt;&gt;&gt;?|==?|!=?|[-&lt;&gt;+*%&amp;|^/])=?">
         <token type="Operator"/>
