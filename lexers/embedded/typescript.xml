@@ -30,7 +30,152 @@
         <include state="root" />
       </rule>
     </state>
+    <state name="jsx-nested">
+      <rule pattern="(&lt;)(&gt;)">
+        <bygroups>
+          <token type="Punctuation" />
+          <token type="Punctuation" />
+        </bygroups>
+        <push state="jsx-children" />
+      </rule>
+      <rule pattern="(&lt;)([\w$](?:[\w$.:-]*[\w$])?)(&lt;)((?:=&gt;|=(?!&gt;)|[^&lt;&gt;=]|&lt;(?:=&gt;|=(?!&gt;)|[^&lt;&gt;=]|&lt;(?:=&gt;|=(?!&gt;)|[^&lt;&gt;=])*&gt;)*&gt;)+)(&gt;)">
+        <bygroups>
+          <token type="Punctuation" />
+          <token type="NameTag" />
+          <token type="Punctuation" />
+          <usingself state="root" />
+          <token type="Punctuation" />
+        </bygroups>
+        <push state="jsx-element" />
+      </rule>
+      <rule pattern="(&lt;)([\w$](?:[\w$.:-]*[\w$])?)">
+        <bygroups>
+          <token type="Punctuation" />
+          <token type="NameTag" />
+        </bygroups>
+        <push state="jsx-element" />
+      </rule>
+    </state>
+    <state name="jsx-element">
+      <rule>
+        <include state="commentsandwhitespace" />
+      </rule>
+      <rule pattern="([\w$.:-]+\s*)(=)(\s*)">
+        <bygroups>
+          <token type="NameAttribute" />
+          <token type="Operator" />
+          <token type="Text" />
+        </bygroups>
+        <push state="attr" />
+      </rule>
+      <rule pattern="\{">
+        <token type="Punctuation" />
+        <push state="expression" />
+      </rule>
+      <rule pattern="[\w$.:-]+">
+        <token type="NameAttribute" />
+      </rule>
+      <rule pattern="(/)(\s*)(&gt;)">
+        <bygroups>
+          <token type="Punctuation" />
+          <token type="Text" />
+          <token type="Punctuation" />
+        </bygroups>
+        <pop depth="1" />
+      </rule>
+      <rule pattern="&gt;">
+        <token type="Punctuation" />
+        <push state="#pop" state="jsx-children" />
+      </rule>
+      <rule pattern="`">
+        <token type="LiteralStringBacktick" />
+        <push state="interp" />
+      </rule>
+      <rule>
+        <include state="jsx-nested" />
+      </rule>
+    </state>
+    <state name="jsx-children">
+      <!-- A statement at the start of a line means that the element was never closed. -->
+      <rule pattern="^(?=(?:const|let|var)\s[^=\n]+=|function\s+[\w$]+\s*\(|import\s[^\n]*[&#39;&#34;]|export\s+(?:default|const|function|class|async|type|interface)\b)">
+        <pop depth="1" />
+      </rule>
+      <rule pattern="&lt;!--.*?(?:--&gt;|\z)">
+        <token type="Comment" />
+      </rule>
+      <rule pattern="(&lt;)(/)">
+        <bygroups>
+          <token type="Punctuation" />
+          <token type="Punctuation" />
+        </bygroups>
+        <push state="#pop" state="jsx-close" />
+      </rule>
+      <rule>
+        <include state="jsx-nested" />
+      </rule>
+      <rule pattern="\{">
+        <token type="Punctuation" />
+        <push state="expression" state="slashstartsregex" />
+      </rule>
+      <rule pattern="&amp;#?\w+;">
+        <token type="NameEntity" />
+      </rule>
+      <rule pattern="[^&lt;{&amp;\n]+|[&lt;&amp;\n]">
+        <token type="Text" />
+      </rule>
+    </state>
+    <state name="jsx-close">
+      <rule>
+        <include state="commentsandwhitespace" />
+      </rule>
+      <rule pattern="[\w$.:-]+">
+        <token type="NameTag" />
+      </rule>
+      <rule pattern="&gt;">
+        <token type="Punctuation" />
+        <pop depth="1" />
+      </rule>
+    </state>
     <state name="jsx">
+      <rule pattern="(?&lt;![\w$)\]])&lt;(?=\s*(?:const\s+)?[\w$]+\s*(?:,|=(?!&gt;)|extends\s+[^\s=&gt;/]))">
+        <token type="Operator" />
+      </rule>
+      <!-- A tag is an element, not a type assertion or comparison, if it has an assigned attribute,
+           a nested tag on the next line or a closing tag nearby. -->
+      <rule pattern="(?:(?&lt;![\w$)\]])|(?&lt;=\breturn))(&lt;)(&gt;)">
+        <bygroups>
+          <token type="Punctuation" />
+          <token type="Punctuation" />
+        </bygroups>
+        <push state="jsx-children" />
+      </rule>
+      <rule pattern="(?:(?&lt;![\w$)\]])|(?&lt;=\breturn))(&lt;)([\w$](?:[\w$.:-]*[\w$])?)(&lt;)((?:=&gt;|=(?!&gt;)|[^&lt;&gt;=]|&lt;(?:=&gt;|=(?!&gt;)|[^&lt;&gt;=]|&lt;(?:=&gt;|=(?!&gt;)|[^&lt;&gt;=])*&gt;)*&gt;)+)(&gt;)(?=(?:\s+[\w$:-]+)+\s*=(?![=&gt;])|\s+\{\s*\.\.\.|\s*/&gt;|&gt;[^\S\n]*\n\s*&lt;(?:&gt;|(?&gt;[\w$.:-]+)(?:(?!&gt;[\w$(\[])|[^\n]*&lt;/))|[\s&gt;].{0,2000}?&lt;/\2\s*&gt;(?![&#39;&#34;`]))">
+        <bygroups>
+          <token type="Punctuation" />
+          <token type="NameTag" />
+          <token type="Punctuation" />
+          <usingself state="root" />
+          <token type="Punctuation" />
+        </bygroups>
+        <push state="jsx-element" />
+      </rule>
+      <rule pattern="(?:(?&lt;![\w$)\]])|(?&lt;=\breturn))(&lt;)([\w$](?:[\w$.:-]*[\w$])?)(?=(?:\s+[\w$:-]+)+\s*=(?![=&gt;])|\s+\{\s*\.\.\.|\s*/&gt;|&gt;[^\S\n]*\n\s*&lt;(?:&gt;|(?&gt;[\w$.:-]+)(?:(?!&gt;[\w$(\[])|[^\n]*&lt;/))|[\s&gt;].{0,2000}?&lt;/\2\s*&gt;(?![&#39;&#34;`]))">
+        <bygroups>
+          <token type="Punctuation" />
+          <token type="NameTag" />
+        </bygroups>
+        <push state="jsx-element" />
+      </rule>
+      <rule pattern="(?:(?&lt;![\w$)\]])|(?&lt;=\breturn))(&lt;)([\w$](?:[\w$.:-]*[\w$])?)(&lt;)((?:=&gt;|=(?!&gt;)|[^&lt;&gt;=]|&lt;(?:=&gt;|=(?!&gt;)|[^&lt;&gt;=]|&lt;(?:=&gt;|=(?!&gt;)|[^&lt;&gt;=])*&gt;)*&gt;)+)(&gt;)(?=&gt;)">
+        <bygroups>
+          <token type="Punctuation" />
+          <token type="NameTag" />
+          <token type="Punctuation" />
+          <usingself state="root" />
+          <token type="Punctuation" />
+        </bygroups>
+        <push state="tag" />
+      </rule>
       <rule pattern="(&lt;)(/?)(&gt;)">
         <bygroups>
           <token type="Punctuation" />
@@ -38,18 +183,7 @@
           <token type="Punctuation" />
         </bygroups>
       </rule>
-      <rule pattern="(?&lt;![\w$])&lt;(?=\s*(?:const\s+)?[\w$]+\s*(?:,|=(?!&gt;)|extends\s+[^\s=&gt;/]))">
-        <token type="Operator" />
-      </rule>
-      <!-- An assigned first attribute distinguishes JSX from a type assertion. -->
-      <rule pattern="(?&lt;![\w$])(&lt;)([\w\.]+)(?=\s+[\w$:-]+\s*=(?!&gt;))">
-        <bygroups>
-          <token type="Punctuation" />
-          <token type="NameTag" />
-        </bygroups>
-        <push state="jsx-tag" />
-      </rule>
-      <rule pattern="(?&lt;![\w$])(&lt;)([\w\.]+)">
+      <rule pattern="(?:(?&lt;![\w$)\]])|(?&lt;=\breturn))(&lt;)([\w\.]+)">
         <bygroups>
           <token type="Punctuation" />
           <token type="NameTag" />
@@ -63,18 +197,6 @@
           <token type="NameTag" />
           <token type="Punctuation" />
         </bygroups>
-      </rule>
-    </state>
-    <state name="jsx-tag">
-      <rule pattern="(&gt;)([^&lt;&gt;{}]+)">
-        <bygroups>
-          <token type="Punctuation" />
-          <token type="Text" />
-        </bygroups>
-        <pop depth="1" />
-      </rule>
-      <rule>
-        <include state="tag" />
       </rule>
     </state>
     <state name="tag">
@@ -188,7 +310,7 @@
     <state name="attr">
       <rule pattern="{">
         <token type="Punctuation" />
-        <push state="expression" />
+        <push state="expression" state="slashstartsregex" />
       </rule>
       <rule pattern="&#34;.*?&#34;">
         <token type="LiteralString" />
@@ -308,9 +430,8 @@
         </bygroups>
         <push state="slashstartsregex" />
       </rule>
-      <rule pattern="([a-zA-Z_?.$][\w?.$]*)\(\) \{">
+      <rule pattern="[a-zA-Z_?.$][\w?.$]*(?=\(\) \{)">
         <token type="NameOther" />
-        <push state="slashstartsregex" />
       </rule>
       <rule pattern="((?![0-9])[\w?.$][\w?.$]*)(\s*:\s*)((?![0-9]|(?:true|false|null|undefined|NaN|Infinity)\b)[\w?.$][\w?.$]*)">
         <bygroups>
