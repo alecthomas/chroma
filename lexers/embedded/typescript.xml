@@ -147,7 +147,7 @@
         <token type="Comment" />
         <push state="comment" />
       </rule>
-      <rule pattern="//.*?\n">
+      <rule pattern="//.*?(?:\n|$)">
         <token type="CommentSingle" />
       </rule>
       <rule pattern="/\*.*?\*/">

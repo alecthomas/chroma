@@ -1,0 +1,8 @@
+<script lang="jsx">
+export default () => <p class="a">hi</p>;
+</script>
+
+<style lang="stylus">
+.a
+  color red
+</style>

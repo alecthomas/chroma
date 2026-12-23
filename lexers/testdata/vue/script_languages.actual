@@ -1,0 +1,11 @@
+<script>
+export default { components: { Bar: Baz }, props: { a: String } }
+</script>
+<script setup generic="T extends Record<string, number>" lang="ts">
+const props = defineProps<{ items: T[] }>()
+let a = props.items as unknown as string // end</script >
+<script lang='tsx'>
+const b = (x: number) => <div class="b">{x}</div>
+</script>
+<script>
+let c = 1

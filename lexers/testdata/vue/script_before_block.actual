@@ -1,0 +1,6 @@
+// Counter.vue
+import { ref } from 'vue'
+
+<template>
+  <button @click="count++">{{ count // clicks }}</button>
+</template>

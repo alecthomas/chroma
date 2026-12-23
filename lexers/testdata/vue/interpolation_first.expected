@@ -1,0 +1,8 @@
+[
+  {"type":"Punctuation","value":"{{"},
+  {"type":"Text","value":" "},
+  {"type":"NameOther","value":"message"},
+  {"type":"Text","value":" "},
+  {"type":"Punctuation","value":"}}"},
+  {"type":"Text","value":" is the message, it's here\n"}
+]

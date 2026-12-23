@@ -1,0 +1,9 @@
+<template>
+  <style-provider :a="b"><p>it's {{ x }}</p></style-provider>
+  <script-loader src="x"></script-loader>
+  <script-loader lang="ts"></script-loader>
+  <p>Q&A<br>one; &amp; &#39; a < b { c }</p>
+  <input disabled / >
+  <a href=/x title='y'>z</a >
+</template>
+<!-- not closed
