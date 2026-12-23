@@ -1,0 +1,3 @@
+{{!-- The {body} tag goes
+      here, {{not}} there --}}
+{{! note }}<p>{{title}}</p>{{!-- a --}}<p>{{{content.[0]}}}</p>{{~! b ~}}

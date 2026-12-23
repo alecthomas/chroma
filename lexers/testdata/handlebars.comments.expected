@@ -1,0 +1,18 @@
+[
+  {"type":"Comment","value":"{{!-- The {body} tag goes\n      here, {{not}} there --}}"},
+  {"type":"Other","value":"\n"},
+  {"type":"Comment","value":"{{! note }}"},
+  {"type":"Other","value":"\u003cp\u003e"},
+  {"type":"CommentPreproc","value":"{{"},
+  {"type":"NameVariable","value":"title"},
+  {"type":"CommentPreproc","value":"}}"},
+  {"type":"Other","value":"\u003c/p\u003e"},
+  {"type":"Comment","value":"{{!-- a --}}"},
+  {"type":"Other","value":"\u003cp\u003e"},
+  {"type":"CommentSpecial","value":"{{{"},
+  {"type":"NameVariable","value":"content.[0]"},
+  {"type":"CommentSpecial","value":"}}}"},
+  {"type":"Other","value":"\u003c/p\u003e"},
+  {"type":"Comment","value":"{{~! b ~}}"},
+  {"type":"Other","value":"\n"}
+]
