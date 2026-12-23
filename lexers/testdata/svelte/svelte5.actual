@@ -1,0 +1,14 @@
+<script lang="ts"></script>
+<!-- {#if} it's a comment -->
+{#snippet row(item: Item)}
+  <td>{item.name}</td>
+{/snippet}
+{@render row(a)}
+{@const b = a * 2}
+<div {@attach tooltip(b)}></div>
+{#if a}b{:else if c}d{:else}e{/if}
+{#await promise then value}{value}{:catch error}{error}{/await}
+{#await load(" then ") then { data }}{data}{/await}
+<script lang="ts" module>
+  let c: Item;
+</script>

@@ -1,0 +1,9 @@
+<script>
+  let a = "{";
+</script>
+
+{#if a}<p>{a}</p>{/if}
+
+<style lang="scss">
+  .a { &:hover { color: $red; } }
+</style>
