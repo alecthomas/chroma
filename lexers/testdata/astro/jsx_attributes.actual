@@ -1,0 +1,3 @@
+{show && <Image src={src} alt={title} />}
+{items.map(item => <Card data={{ id: item.id }} label={item.name + "}"} />)}
+<p>{title}</p>

@@ -108,14 +108,8 @@
         <token type="Punctuation"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="(?&lt;!(?&lt;!\\)\\)(['&#34;`]).*?(?&lt;!(?&lt;!\\)\\)\1">
-        <using lexer="TypeScript"/>
-      </rule>
-      <rule pattern="{">
-        <token type="Punctuation"/>
-        <push state="expression"/>
-      </rule>
-      <rule pattern="[^{}]+">
+      <!-- Keep nested braces in the same TypeScript input so JSX attributes retain their tag context. -->
+      <rule pattern="(?&gt;(?&lt;brace&gt;\{)|(?&lt;-brace&gt;\})|&#34;(?:\\.|[^&#34;\\\n])*&#34;|&#39;(?:\\.|[^&#39;\\\n])*&#39;|`(?:\\.|[^`\\])*`|//[^\n]*|/\*.*?(?:\*/|\z)|[^{}&#34;&#39;`/]+|[&#34;&#39;`/])+">
         <using lexer="TypeScript"/>
       </rule>
     </state>
