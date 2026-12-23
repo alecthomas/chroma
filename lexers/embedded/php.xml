@@ -268,11 +268,11 @@
       <rule pattern="0x[a-f0-9_]+">
         <token type="LiteralNumberHex"/>
       </rule>
-      <rule pattern="\d[\d_]*">
-        <token type="LiteralNumberInteger"/>
-      </rule>
       <rule pattern="0b[01_]+">
         <token type="LiteralNumberBin"/>
+      </rule>
+      <rule pattern="\d[\d_]*">
+        <token type="LiteralNumberInteger"/>
       </rule>
       <rule pattern="&#39;([^&#39;\\]*(?:\\.[^&#39;\\]*)*)&#39;">
         <token type="LiteralStringSingle"/>
