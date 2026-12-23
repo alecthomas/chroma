@@ -1,0 +1,10 @@
+<script src="./a.ts" lang="ts" />
+<style src="./a.css" />
+<style lang="scss" src="./a.scss"/>
+<template>
+  <p>it's {{ a }}</p>
+</template>
+<style lang="scss" module>
+// comment
+.a { .b { color: red; } }
+</style>

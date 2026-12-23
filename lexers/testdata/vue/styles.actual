@@ -1,0 +1,24 @@
+<style lang=scss>
+.a { &:hover { color: $red; } }
+</style>
+<style scoped lang='less'>
+.a { &:hover { color: red; } }
+</style>
+<style lang="postcss">
+.a { &:hover { color: red; } }
+</style>
+<style lang="sass">
+.a
+  &:hover
+    color: $red
+</style>
+<style lang="styl">
+.a
+  color red
+</style>
+<style>
+.a { color: red; }
+</style >
+<style lang="sass">
+.b
+  color: red

@@ -1,0 +1,42 @@
+<!-- Lists the members of a team -->
+<script setup lang="ts" generic="T extends Record<string, unknown>">
+import { computed, ref } from 'vue';
+
+const props = defineProps<{ items: T[]; label?: string | null }>();
+const input = ref<HTMLInputElement | null>(null);
+const total = computed(() => props.items.length);
+</script>
+
+<template>
+  <!-- don't stop here -->
+  <MyList
+    ref="input"
+    v-bind="$attrs"
+    :class="[$style.list, { [$style.empty]: total === 0 }]"
+    :[key]="value"
+    aria-label="Members"
+    @update:model-value="(value) => emit('change', value)"
+    @keyup.enter.prevent='submit'
+  >
+    <template #item="{ item, index }">
+      <li v-for="(tag, i) in item.tags" :key="tag.id">{{ i + 1 }}, it's #{{ tag.name }} &amp; more</li>
+    </template>
+    <template v-slot:[slotName] />
+    <input disabled v-model.trim=query type=text>
+    <p v-if="total > 0">{{ total }} members | {{ `${label ?? ''}` }}</p>
+  </MyList>
+</template>
+
+<style lang="scss" module>
+.list {
+  color: #fff;
+
+  &:hover {
+    margin: 0 $spacing;
+  }
+}
+</style>
+
+<style scoped>
+.empty { color: v-bind('color'); }
+</style>

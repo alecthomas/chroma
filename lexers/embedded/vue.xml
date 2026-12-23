@@ -9,293 +9,181 @@
     <dot_all>true</dot_all>
   </config>
   <rules>
-    <state name="interp-inside">
-      <rule pattern="\{">
-        <token type="Punctuation"/>
-        <push state="expression" state="slashstartsregex"/>
-      </rule>
-      <rule pattern="\}">
-        <token type="LiteralStringInterpol"/>
-        <pop depth="1"/>
-      </rule>
-      <rule>
-        <include state="root"/>
-      </rule>
-    </state>
-    <state name="attr">
-      <rule pattern="{">
-        <token type="Punctuation"/>
-        <push state="expression"/>
-      </rule>
-      <rule pattern="&#34;.*?&#34;">
-        <token type="LiteralString"/>
-        <pop depth="1"/>
-      </rule>
-      <rule pattern="&#39;.*?&#39;">
-        <token type="LiteralString"/>
-        <pop depth="1"/>
-      </rule>
-      <rule>
-        <pop depth="1"/>
-      </rule>
-    </state>
-    <state name="interp">
-      <rule pattern="`">
-        <token type="LiteralStringBacktick"/>
-        <pop depth="1"/>
-      </rule>
-      <rule pattern="\\\\">
-        <token type="LiteralStringBacktick"/>
-      </rule>
-      <rule pattern="\\`">
-        <token type="LiteralStringBacktick"/>
-      </rule>
-      <rule pattern="\\[^`\\]">
-        <token type="LiteralStringBacktick"/>
-      </rule>
-      <rule pattern="\$\{">
-        <token type="LiteralStringInterpol"/>
-        <push state="interp-inside" state="slashstartsregex"/>
-      </rule>
-      <rule pattern="\$">
-        <token type="LiteralStringBacktick"/>
-      </rule>
-      <rule pattern="[^`\\$]+">
-        <token type="LiteralStringBacktick"/>
-      </rule>
-    </state>
-    <state name="tag">
-      <rule pattern="\s+">
-        <token type="Text"/>
-      </rule>
-      <rule pattern="(-)([\w]+)">
-        <token type="NameTag"/>
-      </rule>
-      <rule pattern="(@[\w.]+)(=&#34;.*?&#34;)?(\/?&gt;|\s)">
-        <bygroups>
-          <token type="NameTag"/>
-          <token type="LiteralString"/>
-          <token type="Punctuation"/>
-        </bygroups>
-      </rule>
-      <rule pattern="(:[\S]+)(=)(&#34;[\S]+&#34;)">
-        <bygroups>
-          <token type="NameTag"/>
-          <token type="Operator"/>
-          <token type="LiteralString"/>
-        </bygroups>
-      </rule>
-      <rule pattern="(:)">
-        <token type="Operator"/>
-      </rule>
-      <rule pattern="(v-b-[\S]+)">
-        <token type="NameTag"/>
-      </rule>
-      <rule pattern="(v-[\w-]+)(=)(&#34;[\S ]+&#34;)(\/?&gt;|\s)">
-        <bygroups>
-          <token type="NameTag"/>
-          <token type="Operator"/>
-          <token type="LiteralString"/>
-          <token type="Punctuation"/>
-        </bygroups>
-      </rule>
-      <rule pattern="(v-[\w-]+)(\/?&gt;|\s)">
-        <bygroups>
-          <token type="NameTag"/>
-          <token type="Punctuation"/>
-        </bygroups>
-      </rule>
-      <rule pattern="(v-[\w-]+)(=&#34;[^&#34;]*&#34;)(\/?&gt;|\s)">
-        <bygroups>
-          <token type="NameTag"/>
-          <token type="LiteralString"/>
-          <token type="Punctuation"/>
-        </bygroups>
-      </rule>
-      <rule pattern="(v-[\w-]+)(=&#34;[^&#34;]*)([:][\w]+)(=&#34;[\w]+&#34;)(\/?&gt;|\s)">
-        <bygroups>
-          <token type="NameTag"/>
-          <token type="LiteralString"/>
-          <token type="NameTag"/>
-          <token type="LiteralString"/>
-          <token type="Punctuation"/>
-        </bygroups>
-      </rule>
-      <rule pattern="(&lt;)([\w]+)">
-        <bygroups>
-          <token type="Punctuation"/>
-          <token type="NameTag"/>
-        </bygroups>
-      </rule>
-      <rule pattern="(&lt;)(/)([\w]+)(&gt;)">
-        <bygroups>
-          <token type="Punctuation"/>
-          <token type="Punctuation"/>
-          <token type="NameTag"/>
-          <token type="Punctuation"/>
-        </bygroups>
-      </rule>
-      <rule pattern="([\w]+\s*)(=)(\s*)">
-        <bygroups>
-          <token type="NameAttribute"/>
-          <token type="Operator"/>
-          <token type="Text"/>
-        </bygroups>
-        <push state="attr"/>
-      </rule>
-      <rule pattern="[{}]+">
-        <token type="Punctuation"/>
-      </rule>
-      <rule pattern="[\w\.]+">
-        <token type="NameAttribute"/>
-      </rule>
-      <rule pattern="(/?)(\s*)(&gt;)">
-        <bygroups>
-          <token type="Punctuation"/>
-          <token type="Text"/>
-          <token type="Punctuation"/>
-        </bygroups>
-        <pop depth="1"/>
-      </rule>
-    </state>
-    <state name="slashstartsregex">
-      <rule>
-        <include state="commentsandwhitespace"/>
-      </rule>
-      <rule pattern="/(\\.|[^[/\\\n]|\[(\\.|[^\]\\\n])*])+/([dgimsuvy]+\b|\B)">
-        <token type="LiteralStringRegex"/>
-        <pop depth="1"/>
-      </rule>
-      <rule pattern="(?=/)">
-        <token type="Text"/>
-        <push state="#pop" state="badregex"/>
-      </rule>
-      <rule>
-        <pop depth="1"/>
-      </rule>
-    </state>
     <state name="root">
-      <rule>
-        <include state="vue"/>
-      </rule>
-      <rule pattern="\A#! ?/.*?\n">
-        <token type="CommentHashbang"/>
-      </rule>
-      <rule pattern="^(?=\s|/|&lt;!--)">
-        <token type="Text"/>
-        <push state="slashstartsregex"/>
+      <!-- A snippet can be only script, or start with script before the first block. -->
+      <rule pattern="\A(?!\s*(?:&lt;|\{\{)).+?(?=^&lt;(?:template|script|style)(?=[\s/&gt;])|\z)">
+        <using lexer="TypeScript"/>
       </rule>
       <rule>
-        <include state="commentsandwhitespace"/>
-      </rule>
-      <rule pattern="(\.\d+|[0-9]+\.[0-9]*)([eE][-+]?[0-9]+)?">
-        <token type="LiteralNumberFloat"/>
-      </rule>
-      <rule pattern="0[bB][01](?:_?[01])*n?">
-        <token type="LiteralNumberBin"/>
-      </rule>
-      <rule pattern="0[oO][0-7](?:_?[0-7])*n?">
-        <token type="LiteralNumberOct"/>
-      </rule>
-      <rule pattern="0[xX][0-9a-fA-F](?:_?[0-9a-fA-F])*n?">
-        <token type="LiteralNumberHex"/>
-      </rule>
-      <rule pattern="[0-9][0-9_]*n?">
-        <token type="LiteralNumberInteger"/>
-      </rule>
-      <rule words="... =&gt;">
-        <token type="Punctuation"/>
-      </rule>
-      <rule pattern="\+\+|--|~|&amp;&amp;|\?|:|\|\||\\(?=\n)|(&lt;&lt;|&gt;&gt;&gt;?|==?|!=?|[-&lt;&gt;+*%&amp;|^/])=?">
-        <token type="Operator"/>
-        <push state="slashstartsregex"/>
-      </rule>
-      <rule pattern="[{(\[;,]">
-        <token type="Punctuation"/>
-        <push state="slashstartsregex"/>
-      </rule>
-      <rule pattern="[})\].]">
-        <token type="Punctuation"/>
-      </rule>
-      <rule words="for in while do break return continue switch case default if else throw try catch finally new delete typeof instanceof void yield this of" suffix="\b">
-        <token type="Keyword"/>
-        <push state="slashstartsregex"/>
-      </rule>
-      <rule words="var let with function" suffix="\b">
-        <token type="KeywordDeclaration"/>
-        <push state="slashstartsregex"/>
-      </rule>
-      <rule words="abstract boolean byte char class const debugger double enum export extends final float goto implements import int interface long native package private protected public short static super synchronized throws transient volatile" suffix="\b">
-        <token type="KeywordReserved"/>
-      </rule>
-      <rule words="true false null NaN Infinity undefined" suffix="\b">
-        <token type="KeywordConstant"/>
-      </rule>
-      <rule words="Array Boolean Date Error Function Math netscape Number Object Packages RegExp String Promise Proxy sun decodeURI decodeURIComponent encodeURI encodeURIComponent Error eval isFinite isNaN isSafeInteger parseFloat parseInt document this window" suffix="\b">
-        <token type="NameBuiltin"/>
-      </rule>
-      <rule pattern="(?:[$_\p{L}\p{N}]|\\u[a-fA-F0-9]{4})(?:(?:[$\p{L}\p{N}]|\\u[a-fA-F0-9]{4}))*">
-        <token type="NameOther"/>
-      </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
-        <token type="LiteralStringDouble"/>
-      </rule>
-      <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
-        <token type="LiteralStringSingle"/>
-      </rule>
-      <rule pattern="`">
-        <token type="LiteralStringBacktick"/>
-        <push state="interp"/>
+        <include state="markup"/>
       </rule>
     </state>
-    <state name="badregex">
-      <rule pattern="\n">
-        <token type="Text"/>
-        <pop depth="1"/>
+    <state name="markup">
+      <rule pattern="&lt;!--.*?(?:--&gt;|\z)">
+        <token type="Comment"/>
       </rule>
-    </state>
-    <state name="vue">
-      <rule pattern="(&lt;)([\w-]+)">
+      <rule pattern="(&lt;)(script)(?=[\s/&gt;])(?=(?:[^&gt;&#34;&#39;]|&#34;[^&#34;]*&#34;|&#39;[^&#39;]*&#39;)*?\slang\s*=\s*[&#34;&#39;]?tsx?\b)">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="NameTag"/>
+        </bygroups>
+        <push state="script-ts" state="block-tag"/>
+      </rule>
+      <rule pattern="(&lt;)(script)(?=[\s/&gt;])">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="NameTag"/>
+        </bygroups>
+        <push state="script" state="block-tag"/>
+      </rule>
+      <rule pattern="(&lt;)(style)(?=[\s/&gt;])(?=(?:[^&gt;&#34;&#39;]|&#34;[^&#34;]*&#34;|&#39;[^&#39;]*&#39;)*?\slang\s*=\s*[&#34;&#39;]?(?:scss|less|postcss)\b)">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="NameTag"/>
+        </bygroups>
+        <push state="style-scss" state="block-tag"/>
+      </rule>
+      <rule pattern="(&lt;)(style)(?=[\s/&gt;])(?=(?:[^&gt;&#34;&#39;]|&#34;[^&#34;]*&#34;|&#39;[^&#39;]*&#39;)*?\slang\s*=\s*[&#34;&#39;]?sass\b)">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="NameTag"/>
+        </bygroups>
+        <push state="style-sass" state="block-tag"/>
+      </rule>
+      <rule pattern="(&lt;)(style)(?=[\s/&gt;])(?=(?:[^&gt;&#34;&#39;]|&#34;[^&#34;]*&#34;|&#39;[^&#39;]*&#39;)*?\slang\s*=\s*[&#34;&#39;]?styl(?:us)?\b)">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="NameTag"/>
+        </bygroups>
+        <push state="style-stylus" state="block-tag"/>
+      </rule>
+      <rule pattern="(&lt;)(style)(?=[\s/&gt;])">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="NameTag"/>
+        </bygroups>
+        <push state="style" state="block-tag"/>
+      </rule>
+      <rule pattern="(&lt;)([a-zA-Z][^\s&gt;/]*)">
         <bygroups>
           <token type="Punctuation"/>
           <token type="NameTag"/>
         </bygroups>
         <push state="tag"/>
       </rule>
-      <rule pattern="(&lt;)(/)([\w-]+)(&gt;)">
+      <rule pattern="(&lt;/)([a-zA-Z][^\s&lt;&gt;]*)(\s*)(&gt;)">
         <bygroups>
           <token type="Punctuation"/>
-          <token type="Punctuation"/>
           <token type="NameTag"/>
+          <token type="Text"/>
           <token type="Punctuation"/>
         </bygroups>
       </rule>
-    </state>
-    <state name="expression">
-      <rule pattern="{">
-        <token type="Punctuation"/>
-        <push state="expression" state="slashstartsregex"/>
+      <rule pattern="(\{\{)((?:(?!\{\{|\}\}).)*)(\}\})">
+        <bygroups>
+          <token type="Punctuation"/>
+          <using lexer="TypeScript"/>
+          <token type="Punctuation"/>
+        </bygroups>
       </rule>
-      <rule pattern="}">
+      <rule pattern="&amp;#?\w+;">
+        <token type="NameEntity"/>
+      </rule>
+      <rule pattern="[^&lt;{&amp;]+|[&lt;{&amp;]">
+        <token type="Text"/>
+      </rule>
+    </state>
+    <state name="block-tag">
+      <rule pattern="/&gt;">
         <token type="Punctuation"/>
-        <pop depth="1"/>
+        <pop depth="2"/>
       </rule>
       <rule>
-        <include state="root"/>
+        <include state="tag"/>
       </rule>
     </state>
-    <state name="commentsandwhitespace">
+    <state name="tag">
       <rule pattern="\s+">
         <token type="Text"/>
       </rule>
-      <rule pattern="&lt;!--">
-        <token type="Comment"/>
+      <rule pattern="/?&gt;">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
       </rule>
-      <rule pattern="//.*?(?:\n|$)">
-        <token type="CommentSingle"/>
+      <rule pattern="(v-[^\s=&gt;/]*|[:@#.][^\s=&gt;/]*)">
+        <token type="NameTag"/>
       </rule>
-      <rule pattern="/\*.*?\*/">
-        <token type="CommentMultiline"/>
+      <rule pattern="[^\s=&gt;/]+">
+        <token type="NameAttribute"/>
+      </rule>
+      <rule pattern="(=)(\s*)(&#34;[^&#34;]*&#34;?|&#39;[^&#39;]*&#39;?|[^\s&gt;&#34;&#39;]+)">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="Text"/>
+          <token type="LiteralString"/>
+        </bygroups>
+      </rule>
+      <rule pattern="[=/]">
+        <token type="Punctuation"/>
+      </rule>
+    </state>
+    <state name="script">
+      <rule>
+        <include state="block-end"/>
+      </rule>
+      <rule pattern=".+?(?=&lt;/script\s*&gt;|\z)">
+        <using lexer="react"/>
+      </rule>
+    </state>
+    <state name="script-ts">
+      <rule>
+        <include state="block-end"/>
+      </rule>
+      <rule pattern=".+?(?=&lt;/script\s*&gt;|\z)">
+        <using lexer="TypeScript"/>
+      </rule>
+    </state>
+    <state name="style">
+      <rule>
+        <include state="block-end"/>
+      </rule>
+      <rule pattern=".+?(?=&lt;/style\s*&gt;|\z)">
+        <using lexer="CSS"/>
+      </rule>
+    </state>
+    <state name="style-scss">
+      <rule>
+        <include state="block-end"/>
+      </rule>
+      <rule pattern=".+?(?=&lt;/style\s*&gt;|\z)">
+        <using lexer="SCSS"/>
+      </rule>
+    </state>
+    <state name="style-sass">
+      <rule>
+        <include state="block-end"/>
+      </rule>
+      <rule pattern=".+?(?=&lt;/style\s*&gt;|\z)">
+        <using lexer="Sass"/>
+      </rule>
+    </state>
+    <state name="style-stylus">
+      <rule>
+        <include state="block-end"/>
+      </rule>
+      <rule pattern=".+?(?=&lt;/style\s*&gt;|\z)">
+        <using lexer="Stylus"/>
+      </rule>
+    </state>
+    <state name="block-end">
+      <rule pattern="(&lt;/)(script|style)(\s*)(&gt;)">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="NameTag"/>
+          <token type="Text"/>
+          <token type="Punctuation"/>
+        </bygroups>
+        <pop depth="1"/>
       </rule>
     </state>
   </rules>
