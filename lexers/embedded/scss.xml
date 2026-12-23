@@ -217,7 +217,7 @@
         <token type="Keyword"/>
         <push state="each"/>
       </rule>
-      <rule pattern="@(debug|warn|else if|if|while|return)">
+      <rule pattern="@(debug|error|warn|else if|if|while|return)">
         <token type="Keyword"/>
         <push state="value"/>
       </rule>
@@ -297,6 +297,18 @@
       <rule pattern="[ \t]+">
         <token type="Text"/>
       </rule>
+      <rule pattern="(\d*\.\d+)(%)">
+        <bygroups>
+          <token type="LiteralNumberFloat"/>
+          <token type="KeywordType"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(\d+)(%)">
+        <bygroups>
+          <token type="LiteralNumberInteger"/>
+          <token type="KeywordType"/>
+        </bygroups>
+      </rule>
       <rule pattern="\:">
         <token type="NameDecorator"/>
         <push state="pseudo-class"/>
@@ -324,6 +336,9 @@
           <token type="Operator"/>
           <token type="NameClass"/>
         </bygroups>
+      </rule>
+      <rule pattern="%">
+        <token type="KeywordType"/>
       </rule>
       <rule pattern="&#34;">
         <token type="LiteralStringDouble"/>

@@ -1,0 +1,16 @@
+@keyframes pulse
+  0%, 33.3%
+    opacity: 1
+  50%
+    opacity: 0.5
+  @for $i from 1 through 3
+    #{$i * 25}%
+      left: 1px
+
+=size($unit)
+  @error "Unknown unit: " + $unit
+
+%card
+  color: red
+.a
+  @extend %card
