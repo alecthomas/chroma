@@ -1,0 +1,17 @@
+class Blinker {
+public:
+  Blinker(int p) : pin(p) {}
+  void begin() { pinMode(pin, OUTPUT); }
+
+private:
+  int pin;
+};
+
+class Fader : public Blinker {
+};
+
+enum class Mode { Off, On };
+
+template <class T> T twice(T x) { return x * 2; }
+
+Blinker led(13);

@@ -105,9 +105,10 @@
       <rule pattern="char(16_t|32_t)\b">
         <token type="KeywordType" />
       </rule>
-      <rule pattern="(class)\b">
+      <rule pattern="(class)\b(\s*)">
         <bygroups>
           <token type="Keyword" />
+          <token type="Text" />
         </bygroups>
         <push state="classname" />
       </rule>
