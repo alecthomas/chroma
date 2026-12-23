@@ -293,7 +293,7 @@
       <rule>
         <include state="whitespace"/>
       </rule>
-      <rule pattern="((?:[\w*\s])+?(?:\s|[*]))([_\p{L}]\w*)(\s*\([^;]*?\))([^;{]*)(\{)">
+      <rule pattern="((?:[\w*\s])+?(?:\s|[*]))(?!(?:if|for|while|switch|return|sizeof|alignof|decltype|typeid|throw|catch|new|delete)\b)([_\p{L}]\w*)(\s*\((?&gt;&#39;(?:\\.|[^&#39;\\\n])+&#39;|&#34;(?:\\.|[^&#34;\\\n])*&#34;|[^;])*?\))((?&gt;&#39;(?:\\.|[^&#39;\\\n])+&#39;|&#34;(?:\\.|[^&#34;\\\n])*&#34;|[^;{])*)(\{)">
         <bygroups>
           <usingself state="root"/>
           <token type="NameFunction"/>
@@ -303,7 +303,7 @@
         </bygroups>
         <push state="function"/>
       </rule>
-      <rule pattern="((?:[\w*\s])+?(?:\s|[*]))([_\p{L}]\w*)(\s*\([^;]*?\))([^;]*)(;)">
+      <rule pattern="((?:[\w*\s])+?(?:\s|[*]))(?!(?:if|for|while|switch|return|sizeof|alignof|decltype|typeid|throw|catch|new|delete)\b)([_\p{L}]\w*)(\s*\((?&gt;&#39;(?:\\.|[^&#39;\\\n])+&#39;|&#34;(?:\\.|[^&#34;\\\n])*&#34;|[^;])*?\))((?&gt;&#39;(?:\\.|[^&#39;\\\n])+&#39;|&#34;(?:\\.|[^&#34;\\\n])*&#34;|[^;])*)(;)">
         <bygroups>
           <usingself state="root"/>
           <token type="NameFunction"/>
