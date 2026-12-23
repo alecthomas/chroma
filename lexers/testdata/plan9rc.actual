@@ -66,6 +66,8 @@ cat <>[3]rw.txt <>[0=3]
 lpd <>[3]/net/tcp/42/data |[2=1] cat >/dev/null
 echo viafd >[1=2] |[3=2] cat <[0=3]
 nested=`{echo `{date}; {echo hi}}
+echo `{fn f {. ./lib}}
+x`{y}. z
 indirect=$$name
 status=''
 if not exit $status
