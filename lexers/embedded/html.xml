@@ -48,6 +48,9 @@
       </rule>
     </state>
     <state name="attr">
+      <rule pattern="(?=&gt;)">
+        <pop depth="1"/>
+      </rule>
       <rule pattern="&#34;.*?&#34;">
         <token type="LiteralString"/>
         <pop depth="1"/>
