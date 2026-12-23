@@ -1,0 +1,36 @@
+class Example {
+    String describe(Object o) {
+        return switch (o) {
+            case String s when s.length() > 1 -> "long " + s;
+            case String s when !s.isEmpty() -> "short";
+            case Integer i when i > 0 -> "positive";
+            case Character c when (c == 'x') -> "x";
+            case Point(int x, int y) when x == y -> "diagonal";
+            case java.util.List<String> list when !list.isEmpty() -> "list";
+            case String[] arr when arr.length > 0 -> "array";
+            case String s
+                    when s.isBlank() -> "blank";
+            case null, default -> "other";
+            case String s -> "any " + s;
+        };
+    }
+
+    int classify(Object o) {
+        switch (o) {
+            case Integer i when i < 0:
+                return -1;
+            case String s when s.isEmpty():
+                return 0;
+            default:
+                return 1;
+        }
+    }
+
+    void negatives() {
+        int when = 5;
+        boolean flag = when > 0 ? true : false;
+        var mock = mock(Service.class);
+        when(mock.name()).thenReturn("x");
+        System.out.println(when + flag);
+    }
+}
