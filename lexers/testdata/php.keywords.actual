@@ -7,3 +7,51 @@ final class Point {
 }
 
 $double = fn($n) => $n * 2;
+
+trait Logs {
+    public function log(): void {}
+}
+
+trait Audits {
+    public function log(): void {}
+}
+
+class Service {
+    use Logs, Audits {
+        Logs::log insteadof Audits;
+    }
+
+    public private(set) string $id = 'svc';
+    protected(set) int $retries = 0;
+
+    public string $label {
+        get => __PROPERTY__;
+        set(string $value) {
+            $this->label = trim($value);
+        }
+    }
+
+    public function check(mixed $value): bool
+    {
+        if ($value instanceof self && isset($value->id)) {
+            $tmp = $value->id;
+            unset($tmp);
+            goto done;
+        }
+        return false;
+        done:
+        return true;
+    }
+
+    public function handler(): callable
+    {
+        return $this->log(...);
+    }
+
+    public function all(): iterable
+    {
+        yield from [1, 2];
+    }
+}
+
+__halt_compiler();
