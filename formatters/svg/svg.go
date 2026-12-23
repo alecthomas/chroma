@@ -12,6 +12,7 @@ import (
 	"path"
 	"slices"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/alecthomas/chroma/v3"
 )
@@ -152,12 +153,21 @@ func (f *Formatter) writeSVG(w io.Writer, style *chroma.Style, lines [][]chroma.
 	return err
 }
 
+// displayWidth returns the width of s in character cells: runes, not bytes,
+// with tabs expanded to four cells and line endings ignored.
+func displayWidth(s string) int {
+	width := utf8.RuneCountInString(s)
+	width += 3 * strings.Count(s, "\t")
+	width -= strings.Count(s, "\n") + strings.Count(s, "\r")
+	return width
+}
+
 func maxLineWidth(lines [][]chroma.Token) int {
 	maxWidth := 0
 	for _, tokens := range lines {
 		length := 0
 		for _, token := range tokens {
-			length += len(strings.ReplaceAll(token.String(), `	`, "    "))
+			length += displayWidth(token.String())
 		}
 		if length > maxWidth {
 			maxWidth = length
@@ -173,7 +183,7 @@ func (f *Formatter) writeTokenBackgrounds(w io.Writer, lines [][]chroma.Token, s
 	for index, tokens := range lines {
 		lineLength := 0
 		for _, token := range tokens {
-			length := len(strings.ReplaceAll(token.String(), `	`, "    "))
+			length := displayWidth(token.String())
 			tokenBackground := style.Get(token.Type).Background
 			if tokenBackground.IsSet() && tokenBackground != style.Get(chroma.Background).Background {
 				if _, err := fmt.Fprintf(w, "<rect id=\"%s\" x=\"%dch\" y=\"%fem\" width=\"%dch\" height=\"1.2em\" fill=\"%s\" />\n", escapeString(token.String()), lineLength, 1.2*float64(index)+0.25, length, style.Get(token.Type).Background.String()); err != nil {
