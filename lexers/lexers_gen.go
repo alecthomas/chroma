@@ -1615,6 +1615,19 @@ var embeddedLexers = []struct {
 		},
 		Delegate: "HTML",
 	}},
+	{"embedded/go_module.xml", chroma.Config{
+		Name: "Go Module",
+		Aliases: []string{
+			"go-mod",
+			"gomod",
+			"go-work",
+		},
+		Filenames: []string{
+			"go.mod",
+			"go.work",
+		},
+		Priority: 2,
+	}},
 	{"embedded/go_template.xml", chroma.Config{
 		Name: "Go Template",
 		Aliases: []string{
