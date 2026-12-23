@@ -1,0 +1,22 @@
+struct flags {
+  unsigned ready : 1,
+           open : 1;
+  unsigned : 0;
+};
+
+int count(const char *s, int mode) {
+  int n = 0;
+retry:
+  switch (mode) {
+    case FAST:
+      break;
+    default:
+      goto done;
+  }
+  n = mode ?
+    n :
+    mode;
+  if (n < 0) goto retry;
+  done :
+  return mode ? n : 0;
+}

@@ -221,7 +221,8 @@
       <rule words="true false NULL" suffix="\b">
         <token type="NameBuiltin"/>
       </rule>
-      <rule pattern="([_\p{L}]\w*)(\s*)(:)(?!:)">
+      <!-- Labels start a line, unless it continues a ternary or a list of bit fields. -->
+      <rule pattern="(?&lt;=^[ \t]*)(?&lt;![?,]\s*)([_\p{L}]\w*)(\s*)(:)(?!:)">
         <bygroups>
           <token type="NameLabel"/>
           <token type="Text"/>

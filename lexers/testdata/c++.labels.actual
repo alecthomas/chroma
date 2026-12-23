@@ -1,0 +1,24 @@
+struct Flags {
+  inline Flags(int a) noexcept : ready(a) {}
+  int ready : 1,
+      open : 1;
+  unsigned : 0;
+};
+
+int count(const std::string &s, int mode) {
+  int n = 0;
+retry:
+  for (const char c : s) n += c;
+  switch (mode) {
+    case FAST:
+      break;
+    default:
+      goto done;
+  }
+  n = mode ?
+    n :
+    mode;
+  if (n < 0) goto retry;
+  done :
+  return mode ? n : 0;
+}
