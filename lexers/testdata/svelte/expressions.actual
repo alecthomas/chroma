@@ -1,0 +1,9 @@
+<button on:click|once={() => {
+  // don't stop at {
+  go("}", 'it\'s }', a / b); /* } */
+  go(a.replace(/"/, b));
+}}>x</button>
+<p title="{a ? `b{c}` : 1}">{@html `<style>${css()}</style>`}</p>
+<p use:lib.action|x transition:fade|local style:color|important={c}>a|b c.d</p>
+<style>
+  p { color: red; }
