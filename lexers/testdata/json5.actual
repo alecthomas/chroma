@@ -1,0 +1,17 @@
+// Keys can be names, and strings can use either quote.
+{
+  extends: ['config:recommended', "it's", 'say "hi"'],
+  $schema: 'https://example.com/a.json', // not a comment: https://
+  été_1: true, null: null, \u0061b: false,
+  "double": 'It\'s', 'single': "a \"b\"",
+  spaced /* before
+  the colon */ : 'one \
+two',
+  numbers: [0, +5, -7, .5, 5., -1.5e10, 2E+7, 0xC0FFEE, -0x1f],
+  special: [Infinity, -Infinity, NaN, +NaN],
+  nested: { list: [{ a: 1, }, [], ], },
+}
+
+/* Not valid */
+[undefined, truex, 10px, 'open, 1
+]

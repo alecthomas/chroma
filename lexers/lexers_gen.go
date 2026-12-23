@@ -2041,7 +2041,6 @@ var embeddedLexers = []struct {
 			"*.jsonl",
 			"*.ndjson",
 			"*.jsonc",
-			"*.json5",
 			"*.avsc",
 			".luaurc",
 		},
@@ -2052,6 +2051,19 @@ var embeddedLexers = []struct {
 		},
 		DotAll:       true,
 		NotMultiline: true,
+	}},
+	{"embedded/json5.xml", chroma.Config{
+		Name: "JSON5",
+		Aliases: []string{
+			"json5",
+		},
+		Filenames: []string{
+			"*.json5",
+		},
+		MimeTypes: []string{
+			"application/json5",
+		},
+		DotAll: true,
 	}},
 	{"embedded/jsonata.xml", chroma.Config{
 		Name: "JSONata",

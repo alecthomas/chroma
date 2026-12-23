@@ -1,0 +1,49 @@
+<lexer>
+  <config>
+    <name>JSON5</name>
+    <alias>json5</alias>
+    <filename>*.json5</filename>
+    <mime_type>application/json5</mime_type>
+    <dot_all>true</dot_all>
+  </config>
+  <rules>
+    <state name="root">
+      <rule pattern="[\s\uFEFF]+">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule pattern="//[^\n\u2028\u2029]*">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule pattern="/\*.*?\*/">
+        <token type="CommentMultiline"/>
+      </rule>
+      <rule pattern="(?&gt;&#34;(?:\\.|[^&#34;\\\n])*&#34;|&#39;(?:\\.|[^&#39;\\\n])*&#39;|(?:[\p{L}\p{Nl}$_]|\\u[0-9a-fA-F]{4})(?:[\p{L}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}$\u200C\u200D]|\\u[0-9a-fA-F]{4})*)(?=(?&gt;(?:[\s\uFEFF]+|//[^\n]*|/\*.*?\*/)*):)">
+        <token type="NameTag"/>
+      </rule>
+      <rule pattern="&#34;(?:\\.|[^&#34;\\\n])*&#34;">
+        <token type="LiteralStringDouble"/>
+      </rule>
+      <rule pattern="&#39;(?:\\.|[^&#39;\\\n])*&#39;">
+        <token type="LiteralStringSingle"/>
+      </rule>
+      <rule pattern="(?:true|false|null|[+-]?(?:Infinity|NaN))\b">
+        <token type="KeywordConstant"/>
+      </rule>
+      <rule pattern="[+-]?0[xX][0-9a-fA-F]+">
+        <token type="LiteralNumberHex"/>
+      </rule>
+      <rule pattern="[+-]?(?:(?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?|\d+[eE][+-]?\d+)">
+        <token type="LiteralNumberFloat"/>
+      </rule>
+      <rule pattern="[+-]?\d+">
+        <token type="LiteralNumberInteger"/>
+      </rule>
+      <rule pattern="[{}\[\]:,]">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="(?&gt;&#34;(?:\\.|[^&#34;\\\n])*|&#39;(?:\\.|[^&#39;\\\n])*|(?:[\p{L}\p{Nl}$_]|\\u[0-9a-fA-F]{4})(?:[\p{L}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}$\u200C\u200D]|\\u[0-9a-fA-F]{4})*)">
+        <token type="Error"/>
+      </rule>
+    </state>
+  </rules>
+</lexer>
