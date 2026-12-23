@@ -1,0 +1,4 @@
+<button @click="save" :disabled="busy" v-on:keyup.enter="save" #header>Save</button>
+<div *ngIf="open" (click)="toggle()" [class.on]="open" [(ngModel)]="name" #ref></div>
+<div x-on:click.away="open = false" data-config.v2="a" .prevent {hidden}></div>
+<input on:input|preventDefault={update} />
