@@ -1,0 +1,48 @@
+;; Numbers
+(module
+  (global $a i32 (i32.const 0x10))
+  (global i64 (i64.const -1_000_000))
+  (global f32 (f32.const +1.5e-3))
+  (global f64 (f64.const 0x1.8p+4))
+  (global f64 (f64.const 6.))
+  (global f32 (f32.const 2e10))
+  (global f32 (f32.const -nan:0x200000))
+  (data (i32.const 1 2) "tab\t \00 \u{1F600} \"q\" \\"))
+
+;; Vectors, tables, tail calls and references
+(module
+  (type $f (func (param v128 externref) (result i32)))
+  (type $s (sub final (struct (field $x (mut i8)) (field (ref null $f)))))
+  (table $t 10 funcref)
+  (memory $m i64 1 2 (pagesize 1))
+  (func $"quoted name" (type $f)
+    v128.const i32x4 0 1 2 0xffff
+    i8x16.swizzle
+    (table.set $t (i32.const 0) (ref.null func))
+    (i64.atomic.store32 offset=0x10 align=4 (local.get 0) (i64.const 1))
+    (@metadata.code.branch_hint "\01")
+    if $label (result i32)
+      return_call_indirect $t (type $f)
+    end
+    call_ref $f
+    try_table (catch_all 0)
+      throw_ref
+    end
+    pause
+    drop)
+  (@custom "note" (after func) "text"))
+
+;; Components
+(component $C
+  (import "wasi:cli/run@0.2.0" (instance $i (export "run" (func (result (list u8))))))
+  (core func $w (canon waitable-set.new))
+  (func (export "g") (param "name" string) (param "x" float32) (result bool)
+    (canon lift (core func $w) string-encoding=utf8 (memory $m))))
+
+;; Scripts
+(assert_return (invoke "f" (f32.const 1)) (f32.const nan:canonical))
+(assert_malformed (module quote "(func") "unexpected end")
+(; block; (a) (; nested ;) ;)
+(i32.const 1__0)
+(data "open
+)
