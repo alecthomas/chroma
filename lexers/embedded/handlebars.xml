@@ -8,10 +8,13 @@
   </config>
   <rules>
     <state name="root">
-      <rule pattern="[^{]+">
+      <rule pattern="[^{\\]+|\\(?:\{\{)?">
         <token type="Other"/>
       </rule>
-      <rule pattern="\{\{!.*\}\}">
+      <rule pattern="\{\{~?!--[\s\S]*?--~?\}\}">
+        <token type="Comment"/>
+      </rule>
+      <rule pattern="\{\{~?![\s\S]*?\}\}">
         <token type="Comment"/>
       </rule>
       <rule pattern="(\{\{\{~?)(\s*)">
@@ -27,6 +30,9 @@
           <token type="Text"/>
         </bygroups>
         <push state="tag"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="Other"/>
       </rule>
     </state>
     <state name="tag">
@@ -83,14 +89,21 @@
           <token type="Keyword"/>
         </bygroups>
       </rule>
-      <rule pattern="(#?&gt;)(\s*)([\w-]+)">
+      <rule pattern="(#?&gt;)(\s*)(&#34;[^&#34;]*&#34;|&#39;[^&#39;]*&#39;)">
+        <bygroups>
+          <token type="Keyword"/>
+          <token type="Text"/>
+          <token type="LiteralString"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(#?&gt;)(\s*)([\w./-]+)">
         <bygroups>
           <token type="Keyword"/>
           <token type="Text"/>
           <token type="NameVariable"/>
         </bygroups>
       </rule>
-      <rule pattern="(&gt;)(\s*)(\()">
+      <rule pattern="(#?&gt;)(\s*)(\()">
         <bygroups>
           <token type="Keyword"/>
           <token type="Text"/>
@@ -157,7 +170,7 @@
       <rule pattern="(this\/|\.\/|(\.\.\/)+)[\w-]+">
         <token type="NameVariable"/>
       </rule>
-      <rule pattern="\[[^\]]*\]">
+      <rule pattern="\.?\[[^\]]*\]">
         <token type="NameVariable"/>
       </rule>
     </state>

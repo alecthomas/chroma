@@ -1,0 +1,8 @@
+{{> "post-card" lazyLoad=true}}
+{{> 'icons/x'}}
+{{> components/header}}
+{{#> "layout"}}
+  <style>a { color: red; }</style>
+  \{{escaped}} C:\dir
+{{/undefined}}
+{{#> (concat "icons/" type)}}{{/undefined}}
