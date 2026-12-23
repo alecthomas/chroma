@@ -69,6 +69,18 @@
       <rule pattern="[ \t]+">
         <token type="Text"/>
       </rule>
+      <rule pattern="(\d*\.\d+)(%)">
+        <bygroups>
+          <token type="LiteralNumberFloat"/>
+          <token type="KeywordType"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(\d+)(%)">
+        <bygroups>
+          <token type="LiteralNumberInteger"/>
+          <token type="KeywordType"/>
+        </bygroups>
+      </rule>
       <rule pattern="\:">
         <token type="NameDecorator"/>
         <push state="pseudo-class"/>
@@ -77,16 +89,25 @@
         <token type="NameClass"/>
         <push state="class"/>
       </rule>
+      <rule pattern="#\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="(%)([\w-]+)">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="NameClass"/>
+        </bygroups>
+      </rule>
+      <rule pattern="%">
+        <token type="KeywordType"/>
+      </rule>
       <rule pattern="\#">
         <token type="NameNamespace"/>
         <push state="id"/>
       </rule>
       <rule pattern="[\w-]+">
         <token type="NameTag"/>
-      </rule>
-      <rule pattern="#\{">
-        <token type="LiteralStringInterpol"/>
-        <push state="interpolation"/>
       </rule>
       <rule pattern="&amp;">
         <token type="Keyword"/>
@@ -267,7 +288,7 @@
         <token type="Keyword"/>
         <push state="for"/>
       </rule>
-      <rule pattern="@(debug|warn|if|while)">
+      <rule pattern="@(debug|error|warn|if|while)">
         <token type="Keyword"/>
         <push state="value"/>
       </rule>
