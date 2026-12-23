@@ -140,6 +140,34 @@
       </rule>
     </state>
     <state name="root">
+      <rule pattern="(^|\n)([ \t]*)(public)(?=[ \t]+@?(?:[a-zA-Z_¡-􏿿][a-zA-Z_0-9!¡-􏿿]*))">
+        <bygroups>
+          <token type="Text"/>
+          <token type="Text"/>
+          <token type="Keyword"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(;)([ \t]*)(public)(?=[ \t]+@?(?:[a-zA-Z_¡-􏿿][a-zA-Z_0-9!¡-􏿿]*))">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="Text"/>
+          <token type="Keyword"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(for)([ \t]+)(outer)(?=[ \t]+(?:(?:[a-zA-Z_¡-􏿿][a-zA-Z_0-9!¡-􏿿]*)[ \t]*(?:=|∈|\bin\b|::)|\())">
+        <bygroups>
+          <token type="Keyword"/>
+          <token type="Text"/>
+          <token type="Keyword"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(,)([ \t]*)(outer)(?=[ \t]+(?:(?:[a-zA-Z_¡-􏿿][a-zA-Z_0-9!¡-􏿿]*)[ \t]*(?:=|∈|\bin\b|::)|\())">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="Text"/>
+          <token type="Keyword"/>
+        </bygroups>
+      </rule>
       <rule pattern="\n">
         <token type="Text"/>
       </rule>
@@ -290,6 +318,24 @@
           <token type="Keyword"/>
           <token type="Text"/>
           <token type="KeywordType"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(@(?:[a-zA-Z_¡-􏿿][a-zA-Z_0-9!¡-􏿿]*))([ \t]+)(as)([ \t]+)(@(?:[a-zA-Z_¡-􏿿][a-zA-Z_0-9!¡-􏿿]*))">
+        <bygroups>
+          <token type="NameDecorator"/>
+          <token type="Text"/>
+          <token type="Keyword"/>
+          <token type="Text"/>
+          <token type="NameDecorator"/>
+        </bygroups>
+      </rule>
+      <rule pattern="((?:[a-zA-Z_¡-􏿿][a-zA-Z_0-9!¡-􏿿]*))([ \t]+)(as)([ \t]+)((?:[a-zA-Z_¡-􏿿][a-zA-Z_0-9!¡-􏿿]*))">
+        <bygroups>
+          <token type="Name"/>
+          <token type="Text"/>
+          <token type="Keyword"/>
+          <token type="Text"/>
+          <token type="Name"/>
         </bygroups>
       </rule>
       <rule pattern="@(?:[a-zA-Z_¡-􏿿][a-zA-Z_0-9!¡-􏿿]*)">
