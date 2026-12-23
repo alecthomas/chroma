@@ -48,6 +48,9 @@
       </rule>
     </state>
     <state name="attr">
+      <rule pattern="(?=&gt;)">
+        <pop depth="1"/>
+      </rule>
       <rule pattern="&#34;.*?&#34;">
         <token type="LiteralString"/>
         <pop depth="1"/>
@@ -138,7 +141,7 @@
       <rule pattern="\s+">
         <token type="Text"/>
       </rule>
-      <rule pattern="([\w:-]+\s*)(=)(\s*)">
+      <rule pattern="([^\s=/&gt;&lt;&#34;&#39;]+\s*)(=)(\s*)">
         <bygroups>
           <token type="NameAttribute"/>
           <token type="Operator"/>
@@ -146,7 +149,7 @@
         </bygroups>
         <push state="attr"/>
       </rule>
-      <rule pattern="[\w:-]+">
+      <rule pattern="[^\s=/&gt;&lt;&#34;&#39;]+">
         <token type="NameAttribute"/>
       </rule>
       <rule pattern="(/?)(\s*)(&gt;)">
