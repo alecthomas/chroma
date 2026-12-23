@@ -1,0 +1,46 @@
+const cast = <string>value;
+const nestedCast = <Array<number>>[];
+const twice = <any>
+  <unknown>value;
+const less = (a: number, b: number) => a < b && b > a;
+
+export function Page({ items, name, ...rest }: Props) {
+  return (
+    <div className="page" {...rest} hidden>
+      It's “{name}”, isn’t it? 100% for you @{name} #1 &amp; more; return this
+      <Select<Option> value={name} onChange={(v) => set(v)} />
+      <Select<Map<string, Option>, true>
+        multiple
+        autoFocus
+        value={name}
+      >
+        don't
+      </Select>
+      <List<Item>>none</List>
+      {/* it's a comment */}
+      {items.map((i) => <my-item key={i.id}>{i.name}'s</my-item>)}
+      <>
+        <Icon.Close /* it's inline */ title='x' render={<b>it's</b>} />
+        <!-- it's <old> --><p x-on:click.prevent="open = false" />
+        <svg:path d="M0" />
+      </>
+      <C a=<b>it's</b> t=`a${name}` />
+      a < b
+    </div // the end
+    >
+  );
+}
+
+const short = <b>it's</b>;
+const fragment = <>it's</>;
+const empty = <br/>;
+const spread = <Row {...rest}>it's</Row>;
+const table = <Table
+  data={{ rows() { return []; }, more() {} }}
+  match={/[}'"]/}
+>it's</Table>;
+const generic = <Grid<Row>>it's</Grid>;
+const emptyGeneric = <Grid<Row> />;
+function minified(){return<b>it's</b>}
+const compare = f(x)<y && a[0]<y;
+const after = 'done';

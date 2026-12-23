@@ -45,7 +45,7 @@
   {"type":"Punctuation","value":"\u003c"},
   {"type":"NameTag","value":"b"},
   {"type":"Punctuation","value":"\u003e"},
-  {"type":"NameOther","value":"stop"},
+  {"type":"Text","value":"stop"},
   {"type":"Punctuation","value":"\u003c/"},
   {"type":"NameTag","value":"b"},
   {"type":"Punctuation","value":"\u003e\u003c/"},

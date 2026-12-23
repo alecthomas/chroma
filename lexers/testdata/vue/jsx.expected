@@ -22,7 +22,7 @@
   {"type":"Operator","value":"="},
   {"type":"LiteralString","value":"\"a\""},
   {"type":"Punctuation","value":"\u003e"},
-  {"type":"NameOther","value":"hi"},
+  {"type":"Text","value":"hi"},
   {"type":"Punctuation","value":"\u003c/"},
   {"type":"NameTag","value":"p"},
   {"type":"Punctuation","value":"\u003e;"},

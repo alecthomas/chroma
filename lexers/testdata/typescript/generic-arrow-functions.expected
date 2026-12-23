@@ -196,7 +196,7 @@
   {"type":"Punctuation","value":"\u003c"},
   {"type":"NameTag","value":"T"},
   {"type":"Punctuation","value":"\u003e"},
-  {"type":"NameOther","value":"text"},
+  {"type":"Text","value":"text"},
   {"type":"Punctuation","value":"\u003c/"},
   {"type":"NameTag","value":"T"},
   {"type":"Punctuation","value":"\u003e;"},
