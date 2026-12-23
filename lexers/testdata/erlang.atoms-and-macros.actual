@@ -1,0 +1,28 @@
+#!/usr/bin/env escript
+-module(demo).
+- export([start/0]).
+-define(TIMEOUT, 5_000).
+-record(state, {name :: atom(), node = 'a@host'}).
+-define(SHOW(A), {??A, A}).
+-record #point{x = 0, y = 0}.
+-type t() :: #{name := atom(), age => 1..10}.
+
+start(#state{name = _Name, node = db@host} = State) when
+    is_record(State, state)
+->
+    io:format("~p ~-10.3.0ts~*3c~-*s~n\s\. ~", "\^", [?MODULE, ?LINE]),
+    Host = node@host rem 2, Empty = '', Quote = 'it\'s', Slash = '\\',
+    Size = 10
+-1,
+    [$\,, $\/, $\x{41}, $\^@, $a, $', $"],
+    M = #{a => 1}, M#{a := 2},
+    [{X, Y} || X <- [1] && Y <:- [2]],
+    N = State#state.name, #?MODULE{}, #Point{}, #?point{}, #ext:rec{}, R#ext:rec.name, #state{_ = or@b}, demo:'my fun'(),
+    <<Size:8/little>>,
+    maybe
+        ok ?= check(ärlig)
+    else
+        _ -> error
+    end.
+
+broken() -> 'it\'s.

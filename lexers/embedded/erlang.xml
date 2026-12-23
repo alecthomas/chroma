@@ -16,20 +16,26 @@
       <rule pattern="%.*(?:\n|$)">
         <token type="Comment"/>
       </rule>
-      <rule words="receive after begin catch query case cond when let fun end try of if" suffix="\b">
+      <rule words="receive after begin catch query case cond when let fun end try of if maybe else" suffix="(?![\w@])">
         <token type="Keyword"/>
       </rule>
-      <rule words="localtime_to_universaltime universaltime_to_localtime list_to_existing_atom check_process_code bitstring_to_list list_to_bitstring function_exported is_process_alive iolist_to_binary bump_reductions garbage_collect process_display suspend_process list_to_integer disconnect_node integer_to_list trace_delivered send_nosuspend list_to_binary system_profile binary_to_term binary_to_list resume_process append_element term_to_binary system_monitor list_to_tuple spawn_monitor delete_module trace_pattern tuple_to_list list_to_float float_to_list module_loaded port_connect is_bitstring port_to_list monitor_node process_info port_control split_binary cancel_timer purge_module group_leader list_to_atom atom_to_list port_command is_reference process_flag pid_to_list system_info start_timer iolist_size fun_to_list load_module is_function ref_to_list list_to_pid system_flag make_tuple is_builtin unregister is_boolean set_cookie md5_update spawn_link setelement trace_info read_timer statistics send_after port_close is_integer tuple_size spawn_opt open_port is_record is_binary md5_final port_call port_info is_number byte_size demonitor register is_float bit_size fun_info get_keys is_tuple is_atom element is_list is_port monitor display whereis is_pid memory unlink phash2 length spawn nodes trace round apply erase phash trunc float size link node exit hash send get md5 put abs hd tl" suffix="\b">
+      <rule words="localtime_to_universaltime universaltime_to_localtime list_to_existing_atom check_process_code bitstring_to_list list_to_bitstring function_exported is_process_alive iolist_to_binary bump_reductions garbage_collect process_display suspend_process list_to_integer disconnect_node integer_to_list trace_delivered send_nosuspend list_to_binary system_profile binary_to_term binary_to_list resume_process append_element term_to_binary system_monitor list_to_tuple spawn_monitor delete_module trace_pattern tuple_to_list list_to_float float_to_list module_loaded port_connect is_bitstring port_to_list monitor_node process_info port_control split_binary cancel_timer purge_module group_leader list_to_atom atom_to_list port_command is_reference process_flag pid_to_list system_info start_timer iolist_size fun_to_list load_module is_function ref_to_list list_to_pid system_flag make_tuple is_builtin unregister is_boolean set_cookie md5_update spawn_link setelement trace_info read_timer statistics send_after port_close is_integer tuple_size spawn_opt open_port is_record is_binary md5_final port_call port_info is_number byte_size demonitor register is_float bit_size fun_info get_keys is_tuple is_atom element is_list is_port monitor display whereis is_pid memory unlink phash2 length spawn nodes trace round apply erase phash trunc float size link node exit hash send get md5 put abs hd tl" suffix="(?![\w@])">
         <token type="NameBuiltin"/>
       </rule>
-      <rule words="andalso orelse bxor band bnot and bsr bsl div not rem bor xor or" suffix="\b">
+      <rule words="andalso orelse bxor band bnot and bsr bsl div not rem bor xor or" suffix="(?![\w@])">
         <token type="OperatorWord"/>
       </rule>
-      <rule pattern="^-">
+      <rule pattern="^-(?=\s*(?:[a-zß-öø-ÿ][\w@]*|&#39;(?:\\.|[^&#39;\\\n])*&#39;))">
         <token type="Punctuation"/>
         <push state="directive"/>
       </rule>
-      <rule pattern="(\+\+?|--?|\*|/|&lt;|&gt;|/=|=:=|=/=|=&lt;|&gt;=|==?|&lt;-|!|\?)">
+      <rule pattern="\?\?">
+        <token type="Operator"/>
+      </rule>
+      <rule pattern="\?(?:(?:[A-Z_À-ÖØ-Þ][\w@]*)|(?:[a-zß-öø-ÿ][\w@]*|&#39;(?:\\.|[^&#39;\\\n])*&#39;))">
+        <token type="NameConstant"/>
+      </rule>
+      <rule pattern="&lt;&lt;|&gt;&gt;|-&gt;|=&gt;|:=|\?=|&amp;&amp;|&lt;:?[-=]|=:=|=/=|/=|==|=&lt;|&gt;=|\+\+|--|[-+*/&lt;&gt;=!?]">
         <token type="Operator"/>
       </rule>
       <rule pattern="~[bBsS]?(?=&#34;{3,}[ \t]*\r?\n)">
@@ -57,19 +63,13 @@
         <token type="LiteralString"/>
         <push state="string"/>
       </rule>
-      <rule pattern="&lt;&lt;">
-        <token type="NameLabel"/>
-      </rule>
-      <rule pattern="&gt;&gt;">
-        <token type="NameLabel"/>
-      </rule>
-      <rule pattern="((?:[a-z]\w*|&#39;[^\n&#39;]*[^\\]&#39;))(:)">
+      <rule pattern="((?:[a-zß-öø-ÿ][\w@]*|&#39;(?:\\.|[^&#39;\\\n])*&#39;))(:)(?![:=])">
         <bygroups>
           <token type="NameNamespace"/>
           <token type="Punctuation"/>
         </bygroups>
       </rule>
-      <rule pattern="(?:^|(?&lt;=:))((?:[a-z]\w*|&#39;[^\n&#39;]*[^\\]&#39;))(\s*)(\()">
+      <rule pattern="(?:^|(?&lt;=:))((?:[a-zß-öø-ÿ][\w@]*|&#39;(?:\\.|[^&#39;\\\n])*&#39;))(\s*)(\()">
         <bygroups>
           <token type="NameFunction"/>
           <token type="Text"/>
@@ -85,22 +85,22 @@
       <rule pattern="[+-]?\d+(?:_\d+)*">
         <token type="LiteralNumberInteger"/>
       </rule>
-      <rule pattern="[]\[:_@\&#34;.{}()|;,]">
+      <rule pattern="[]\[:.{}()|;,]">
         <token type="Punctuation"/>
       </rule>
-      <rule pattern="(?:[A-Z_]\w*)">
+      <rule pattern="(?:[A-Z_À-ÖØ-Þ][\w@]*)">
         <token type="NameVariable"/>
       </rule>
-      <rule pattern="(?:[a-z]\w*|&#39;[^\n&#39;]*[^\\]&#39;)">
+      <rule pattern="(?:[a-zß-öø-ÿ][\w@]*|&#39;(?:\\.|[^&#39;\\\n])*&#39;)">
         <token type="Name"/>
       </rule>
-      <rule pattern="\?(?:(?:[A-Z_]\w*)|(?:[a-z]\w*|&#39;[^\n&#39;]*[^\\]&#39;))">
-        <token type="NameConstant"/>
+      <rule pattern="&#39;(?:[^&#39;\\\n]*\\.)+[^&#39;\\\n]*">
+        <token type="Error"/>
       </rule>
-      <rule pattern="\$(?:(?:\\(?:[bdefnrstv\&#39;&#34;\\]|[0-7][0-7]?[0-7]?|(?:x[0-9a-fA-F]{2}|x\{[0-9a-fA-F]+\})|\^[a-zA-Z]))|\\[ %]|[^\\])">
+      <rule pattern="\$(?:\\(?:[0-7]{1,3}|x(?:[\da-fA-F]{2}|\{[\da-fA-F]+\})|\^[^&#34;\n]|[^\n])|[^\\])">
         <token type="LiteralStringChar"/>
       </rule>
-      <rule pattern="#(?:[a-z]\w*|&#39;[^\n&#39;]*[^\\]&#39;)(:?\.(?:[a-z]\w*|&#39;[^\n&#39;]*[^\\]&#39;))?">
+      <rule pattern="#\??(?:(?:[a-zß-öø-ÿ][\w@]*|&#39;(?:\\.|[^&#39;\\\n])*&#39;)|[A-Z_À-ÖØ-Þ][\w@]*)(?::(?:[a-zß-öø-ÿ][\w@]*|&#39;(?:\\.|[^&#39;\\\n])*&#39;))?(?:\.(?:[a-zß-öø-ÿ][\w@]*|&#39;(?:\\.|[^&#39;\\\n])*&#39;))?">
         <token type="NameLabel"/>
       </rule>
       <rule pattern="\A#!.+\n">
@@ -108,18 +108,17 @@
       </rule>
       <rule pattern="#\{">
         <token type="Punctuation"/>
-        <push state="map_key"/>
       </rule>
     </state>
     <state name="string">
-      <rule pattern="(?:\\(?:[bdefnrstv\&#39;&#34;\\]|[0-7][0-7]?[0-7]?|(?:x[0-9a-fA-F]{2}|x\{[0-9a-fA-F]+\})|\^[a-zA-Z]))">
+      <rule pattern="\\(?:[0-7]{1,3}|x(?:[\da-fA-F]{2}|\{[\da-fA-F]+\})|\^[^&#34;\n]|(?:.|\n))">
         <token type="LiteralStringEscape"/>
       </rule>
       <rule pattern="&#34;">
         <token type="LiteralString"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="~[0-9.*]*[~#+BPWXb-ginpswx]">
+      <rule pattern="~(?:-?(?:\d+|\*\d*))?(?:\.(?:\d+|\*)?(?:\.[^&#34;\\\n])?)?[tlkK]*[~#+BPWXb-ginpswx]">
         <token type="LiteralStringInterpol"/>
       </rule>
       <rule pattern="[^&#34;\\~]+">
@@ -130,7 +129,10 @@
       </rule>
     </state>
     <state name="directive">
-      <rule pattern="(define)(\s*)(\()((?:(?:[A-Z_]\w*)|(?:[a-z]\w*|&#39;[^\n&#39;]*[^\\]&#39;)))">
+      <rule pattern="\s+">
+        <token type="Text"/>
+      </rule>
+      <rule pattern="(define)(\s*)(\()((?:(?:[A-Z_À-ÖØ-Þ][\w@]*)|(?:[a-zß-öø-ÿ][\w@]*|&#39;(?:\\.|[^&#39;\\\n])*&#39;)))">
         <bygroups>
           <token type="NameEntity"/>
           <token type="Text"/>
@@ -139,7 +141,7 @@
         </bygroups>
         <pop depth="1"/>
       </rule>
-      <rule pattern="(record)(\s*)(\()((?:(?:[A-Z_]\w*)|(?:[a-z]\w*|&#39;[^\n&#39;]*[^\\]&#39;)))">
+      <rule pattern="(record)(\s*)(\()((?:(?:[A-Z_À-ÖØ-Þ][\w@]*)|(?:[a-zß-öø-ÿ][\w@]*|&#39;(?:\\.|[^&#39;\\\n])*&#39;)))">
         <bygroups>
           <token type="NameEntity"/>
           <token type="Text"/>
@@ -148,38 +150,8 @@
         </bygroups>
         <pop depth="1"/>
       </rule>
-      <rule pattern="(?:[a-z]\w*|&#39;[^\n&#39;]*[^\\]&#39;)">
+      <rule pattern="(?:[a-zß-öø-ÿ][\w@]*|&#39;(?:\\.|[^&#39;\\\n])*&#39;)">
         <token type="NameEntity"/>
-        <pop depth="1"/>
-      </rule>
-    </state>
-    <state name="map_key">
-      <rule>
-        <include state="root"/>
-      </rule>
-      <rule pattern="=&gt;">
-        <token type="Punctuation"/>
-        <push state="map_val"/>
-      </rule>
-      <rule pattern=":=">
-        <token type="Punctuation"/>
-        <push state="map_val"/>
-      </rule>
-      <rule pattern="\}">
-        <token type="Punctuation"/>
-        <pop depth="1"/>
-      </rule>
-    </state>
-    <state name="map_val">
-      <rule>
-        <include state="root"/>
-      </rule>
-      <rule pattern=",">
-        <token type="Punctuation"/>
-        <pop depth="1"/>
-      </rule>
-      <rule pattern="(?=\})">
-        <token type="Punctuation"/>
         <pop depth="1"/>
       </rule>
     </state>
