@@ -1,0 +1,26 @@
+module Example
+public foo, bar
+public @baz
+import LinearAlgebra as LA
+import LinearAlgebra: eigen as eig, cholesky as chol
+using .Example: foo as renamed_foo, @baz as @qux
+module Other; public foo; end
+function f(xs, ys)
+    i = 0
+    for outer i in xs
+        println(i)
+    end
+    for k in xs, outer i in ys
+        println(k)
+    end
+    return i
+end
+end
+
+public = 1
+as = 2
+outer = 3
+for outer in xs
+    println(outer)
+end
+x = public + as + outer
