@@ -1,0 +1,3 @@
+const isUrl = (text) => /^[a-z][\w+.-]*:\/\//.test(text);
+const half = i++ / 2 + total / count;
+const less = list[0]-- / 2 + f(x)-- / count;
