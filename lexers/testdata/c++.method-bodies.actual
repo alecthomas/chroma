@@ -1,0 +1,16 @@
+bool Lexer::next(int ch) {
+  if (ch == '(') {
+    depth++;
+  } else if (ch == ')') {
+    depth--;
+  }
+  else while (skip(ch)) next();
+  return is(ch, ')') || peek(1) == ';';
+}
+
+class Parser {
+  bool open() {
+    return peek(0) == '{';
+  }
+  int value;
+};
