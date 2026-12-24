@@ -1,0 +1,23 @@
+Output demo.gif
+Require echo
+Set Shell "bash"
+Set Shell zsh
+Set Margin 20
+Set MarginFill "#674EFF"
+Set WindowBar Colorful
+Set LoopOffset 50%
+Set CursorBlink false
+Set Theme { "name": "Whimsy", "black": "#535178" }
+
+Source config.tape
+Hide
+Type `echo "it's"`
+Type@500ms "one" Sleep 1s
+Ctrl+Alt+Shift+A
+Show
+Wait+Screen@10s /World/
+Copy "https://github.com/charmbracelet"
+Paste
+PageDown 2
+Env HELLO "WORLD"
+Screenshot examples/demo.png
