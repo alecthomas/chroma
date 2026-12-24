@@ -1,0 +1,11 @@
+new_entity :: proc($T: typeid) -> ^T {
+	return new(T)
+}
+allocate :: proc(table: ^$T/Table, a: [$N]$E) {}
+primes := [?]int{2, 3, 5}
+h = (h ~ x) &~ mask
+h ~= x
+if !ok do return
+if a != b do return
+v := ok ? 1 : 2
+i := m.? or_else 456
