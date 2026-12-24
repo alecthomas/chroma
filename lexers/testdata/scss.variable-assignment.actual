@@ -1,0 +1,9 @@
+@use "config";
+
+config.$primary-color: green;
+config.$gap : 1px;
+
+.a {
+  config.$size: math.$pi;
+  color: config.$primary-color;
+}
