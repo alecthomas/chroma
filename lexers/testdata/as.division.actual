@@ -1,0 +1,2 @@
+half = (a + b) / 2; ratio = half / total;
+ok = /[a-z]+/i.test(name);

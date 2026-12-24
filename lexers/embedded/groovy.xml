@@ -85,7 +85,7 @@
       <rule pattern="\$/((?!/\$).)*/\$">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="/(\\\\|\\&#34;|[^/])*/">
+      <rule pattern="(?:(?&lt;![\w$)\]}]\s*)|(?&lt;=\b(?:return|in|case|assert)\s*))/(?:\\.|[^/\\])+/">
         <token type="LiteralString"/>
       </rule>
       <rule pattern="&#39;\\.&#39;|&#39;[^\\]&#39;|&#39;\\u[0-9a-fA-F]{4}&#39;">
