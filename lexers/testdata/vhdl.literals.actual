@@ -1,0 +1,10 @@
+function "abs" (a : signed) return signed is
+begin
+  return a;
+end "abs";
+end function "+";
+constant c : character := '$';
+constant d : string := ('a', '"', ''', ' ');
+constant e : std_logic := std_logic'('1');
+constant f : string := "C:\tmp\a.txt" & "say ""hi""";
+wait until clk'event and clk = '1';

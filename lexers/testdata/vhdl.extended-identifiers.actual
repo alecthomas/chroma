@@ -1,0 +1,4 @@
+signal \bus\ : integer;
+signal \a b\\c\ : std_logic;
+\bus\ <= 1;
+end \my entity\;
