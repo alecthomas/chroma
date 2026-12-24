@@ -1,0 +1,3 @@
+.annotation system La;
+    value = { "a", "say \"b\"", "c" }
+.end annotation

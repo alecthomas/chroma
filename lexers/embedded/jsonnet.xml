@@ -14,8 +14,8 @@
     </state>
     <state name="root">
       <rule><include state="_comments"/></rule>
-      <rule pattern="@&#x27;.*&#x27;"><token type="LiteralString"/></rule>
-      <rule pattern="@&quot;.*&quot;"><token type="LiteralString"/></rule>
+      <rule pattern="@&#x27;(?:&#x27;&#x27;|[^&#x27;])*&#x27;"><token type="LiteralString"/></rule>
+      <rule pattern="@&quot;(?:&quot;&quot;|[^&quot;])*&quot;"><token type="LiteralString"/></rule>
       <rule pattern="&#x27;"><token type="LiteralString"/><push state="singlestring"/></rule>
       <rule pattern="&quot;"><token type="LiteralString"/><push state="doublestring"/></rule>
       <rule pattern="\|\|\|(.|\n)*\|\|\|"><token type="LiteralString"/></rule>

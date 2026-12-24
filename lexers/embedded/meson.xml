@@ -13,7 +13,7 @@
       <rule pattern="#.*?$">
         <token type="Comment"/>
       </rule>
-      <rule pattern="&#39;&#39;&#39;.*&#39;&#39;&#39;">
+      <rule pattern="&#39;&#39;&#39;[\s\S]*?&#39;&#39;&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule pattern="0[bB][01]+">
