@@ -1,0 +1,5 @@
+async {
+    let! x = fetch ()
+    do! save x
+    return! next x
+}

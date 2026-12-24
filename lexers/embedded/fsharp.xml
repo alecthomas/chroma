@@ -170,7 +170,7 @@
           <token type="NameFunction"/>
         </bygroups>
       </rule>
-      <rule words="abstract as assert base begin class default delegate do! do done downcast downto elif else end exception extern false finally for function fun global if inherit inline interface internal in lazy let! let match member module mutable namespace new null of open override private public rec return! return select static struct then to true try type upcast use! use val void when while with yield! yield atomic break checked component const constraint constructor continue eager event external fixed functor include method mixin object parallel process protected pure sealed tailcall trait virtual volatile" prefix="\b" suffix="\b">
+      <rule words="abstract as assert base begin class default delegate do! do done downcast downto elif else end exception extern false finally for function fun global if inherit inline interface internal in lazy let! let match member module mutable namespace new null of open override private public rec return! return select static struct then to true try type upcast use! use val void when while with yield! yield atomic break checked component const constraint constructor continue eager event external fixed functor include method mixin object parallel process protected pure sealed tailcall trait virtual volatile" prefix="\b" suffix="(?!\w)">
         <token type="Keyword"/>
       </rule>
       <rule pattern="``([^`\n\r\t]|`[^`\n\r\t])+``">

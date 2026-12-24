@@ -1,0 +1,19 @@
+[
+  {"type":"Keyword","value":"cdef"},
+  {"type":"Text","value":" "},
+  {"type":"KeywordType","value":"int"},
+  {"type":"Text","value":" "},
+  {"type":"NameFunction","value":"f"},
+  {"type":"Punctuation","value":"("},
+  {"type":"Name","value":"x"},
+  {"type":"Punctuation","value":")"},
+  {"type":"Text","value":" "},
+  {"type":"Keyword","value":"except?"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"-"},
+  {"type":"LiteralNumberFloat","value":"1"},
+  {"type":"Punctuation","value":":"},
+  {"type":"Text","value":"\n    "},
+  {"type":"Keyword","value":"pass"},
+  {"type":"Text","value":"\n"}
+]
