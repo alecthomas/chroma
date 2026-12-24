@@ -247,6 +247,9 @@
         <token type="LiteralString"/>
         <pop depth="1"/>
       </rule>
+      <rule pattern="\\\\|\\&#39;">
+        <token type="LiteralStringEscape"/>
+      </rule>
       <rule>
         <include state="strings"/>
       </rule>
@@ -349,6 +352,9 @@
       <rule pattern="&#34;&#34;&#34;">
         <token type="LiteralString"/>
         <pop depth="1"/>
+      </rule>
+      <rule pattern="\\\\|\\&#34;">
+        <token type="LiteralStringEscape"/>
       </rule>
       <rule>
         <include state="strings"/>
