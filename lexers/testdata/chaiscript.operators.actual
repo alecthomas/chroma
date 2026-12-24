@@ -1,0 +1,9 @@
+def clamp(x, low, high) : low <= high {
+  if (x < low) { return low; }
+  if (x > high || !is_valid(x)) { return high; }
+  return x % 256 & 0xFF;
+}
+
+auto &total = result;
+total += 5 / 2;
+total != 4 && total == [1..10].size();
