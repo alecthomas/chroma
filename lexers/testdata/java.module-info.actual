@@ -1,0 +1,9 @@
+open module com.example.app {
+  requires transitive java.sql;
+  requires static java.logging;
+  exports com.example.api to
+    com.example.web, com.example.cli;
+  opens com.example.model;
+  uses com.example.Plugin;
+  provides com.example.Plugin with com.example.DefaultPlugin;
+}
