@@ -17,6 +17,9 @@
       <rule pattern="/\*.*?\*/">
         <token type="CommentMultiline"/>
       </rule>
+      <rule pattern="#[^\n]*">
+        <token type="LiteralStringDoc"/>
+      </rule>
       <rule words="break catch continue done else finally foreach forever fork if lock match return throw transaction try while" suffix="\b">
         <token type="Keyword"/>
       </rule>

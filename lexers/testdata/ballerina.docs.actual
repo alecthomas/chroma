@@ -1,0 +1,13 @@
+# Adds two integers.
+#
+# + x - the first value, isn't checked
+# + y - the second value
+# + return - the sum
+public function add(int x, int y) returns int {
+    return x + y;
+}
+
+type Person record {|
+    # The full name
+    string name;
+|};
