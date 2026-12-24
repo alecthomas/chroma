@@ -1,0 +1,10 @@
+:: This is a comment
+  :: indented comment
+::: triple colon
+:label
+echo hello
+if 1==1 (
+  :: comment in a block)
+  :inner
+  goto :eof
+)
