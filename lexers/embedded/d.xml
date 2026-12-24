@@ -74,13 +74,19 @@
         </bygroups>
         <push state="import"/>
       </rule>
-      <rule pattern="[qr]?&#34;(\\\\|\\&#34;|[^&#34;])*&#34;[cwd]?">
+      <rule pattern="[rx]&#34;[^&#34;]*&#34;[cwd]?">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="(?s)q&#34;(?:([^\W\d]\w*)\n(?:.*?\n)??\1|\(.*?\)|\[.*?\]|\{.*?\}|&lt;.*?&gt;|([^\s\w]).*?\2)&#34;[cwd]?">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;[cwd]?">
         <token type="LiteralString"/>
       </rule>
       <rule pattern="(`)([^`]*)(`)[cwd]?">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="&#39;\\.&#39;|&#39;[^\\]&#39;|&#39;\\u[0-9a-fA-F]{4}&#39;">
+      <rule pattern="&#39;\\.&#39;|&#39;[^\\]&#39;|&#39;\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[0-7]{1,3}|&amp;\w+;)&#39;">
         <token type="LiteralStringChar"/>
       </rule>
       <rule pattern="(\.)((?:[^\W\d]|\$)[\w$]*)">
