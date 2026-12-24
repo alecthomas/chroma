@@ -69,7 +69,7 @@
         <token type="LiteralStringRegex"/>
         <push state="balanced-regex"/>
       </rule>
-      <rule pattern="(?:m|(?:(?&lt;![\w)\]}/]\s*)|(?&lt;=(?&lt;![\w$@%&amp;&gt;-])(?:split|grep|map|if|unless|while|until|and|or|not|return|when|x)\s*)))/(\\\\|\\[^\\]|[^\\/\n])*/[gcimosx]*">
+      <rule pattern="(?:m|(?:(?&lt;![\w)\]}/]\s*)|(?&lt;=\}[ \t]*\r?\n\s*)|(?&lt;=(?&lt;![\w$@%&amp;&gt;-])(?:split|grep|map|if|unless|while|until|and|or|xor|not|return|when|print|say|x)\s*)))/(\\\\|\\[^\\]|[^\\/\n])*/[gcimosx]*">
         <token type="LiteralStringRegex"/>
       </rule>
       <rule pattern="m(?=[/!\\{&lt;\[(@%$])">

@@ -1,0 +1,10 @@
+while (<$in>) {
+  if ($skip) {
+    next;
+  }
+  /^#/ and next;
+  print /(\w+)/;
+  say /x/ xor /y/;
+  my $rate = $n{ok} / $n{all}; my $half = $rate / 2;
+  $obj->print / 2; $print / 3;
+}
