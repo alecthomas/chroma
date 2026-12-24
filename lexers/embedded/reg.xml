@@ -7,7 +7,7 @@
   </config>
   <rules>
     <state name="root">
-      <rule pattern="Windows Registry Editor.*">
+      <rule pattern="Windows Registry Editor.*|REGEDIT4\b">
         <token type="Text"/>
       </rule>
       <rule pattern="\s+">
@@ -48,7 +48,7 @@
         <token type="Operator"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="(dword|hex(?:\([0-9a-fA-F]\))?)(:)([0-9a-fA-F,]+)">
+      <rule pattern="(dword|hex(?:\([0-9a-fA-F]\))?)(:)((?:[0-9a-fA-F,]|\\[ \t]*\r?\n[ \t]*)+)">
         <bygroups>
           <token type="NameVariable"/>
           <token type="Punctuation"/>

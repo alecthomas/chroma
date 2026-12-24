@@ -1,0 +1,10 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Environment]
+"Path"=hex(2):25,00,55,00,53,00,45,00,52,00,50,00,52,00,4f,00,46,00,49,00,4c,\
+  00,45,00,25,00,00,00
+"Blob"=hex:\
+  01,02,03,\
+  04
+"Enabled"=dword:00000001
+"Name"="value"
