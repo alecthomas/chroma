@@ -1,0 +1,8 @@
+OPEN "scores.txt" FOR INPUT AS #1
+OPEN "copy.txt" FOR OUTPUT AS #file
+DO UNTIL EOF(1)
+  LINE INPUT #1, row$
+  PRINT #file, row$
+LOOP
+total# = total# + 1.5#
+CLOSE #1, #file
