@@ -1,0 +1,11 @@
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+SELECT ?name (GROUP_CONCAT(?mbox; SEPARATOR=", ") AS ?boxes)
+WHERE {
+  VALUES (?person ?name) { (<#alice> "Alice") (<#bob> UNDEF) }
+  ?person foaf:mbox|foaf:homepage ?mbox ;
+          foaf:knows?/foaf:name ?friend .
+}
+
+WITH <http://example.org/g>
+INSERT { ?s ?p """a "quoted"
+note""" } WHERE { ?s ?p '''old''' }

@@ -41,7 +41,7 @@
       <rule pattern="\s+">
         <token type="Text"/>
       </rule>
-      <rule pattern="((?i)select|construct|describe|ask|where|filter|group\s+by|minus|distinct|reduced|from\s+named|from|order\s+by|desc|asc|limit|offset|bindings|load|clear|drop|create|add|move|copy|insert\s+data|delete\s+data|delete\s+where|delete|insert|using\s+named|using|graph|default|named|all|optional|service|silent|bind|union|not\s+in|in|as|having|to|prefix|base)\b">
+      <rule pattern="((?i)select|construct|describe|ask|where|filter|group\s+by|minus|distinct|reduced|from\s+named|from|order\s+by|desc|asc|limit|offset|bindings|load|clear|drop|create|add|move|copy|insert\s+data|delete\s+data|delete\s+where|delete|insert|using\s+named|using|graph|default|named|all|optional|service|silent|bind|values|undef|union|not\s+in|in|as|having|into|to|with|separator|prefix|base)\b">
         <token type="Keyword"/>
       </rule>
       <rule pattern="(a)\b">
@@ -78,7 +78,7 @@
       <rule pattern="[+\-]?\d+">
         <token type="LiteralNumberInteger"/>
       </rule>
-      <rule words="|| &amp;&amp; = * - + / != &lt;= &gt;= ! &lt; &gt;">
+      <rule words="|| &amp;&amp; = * - + / != &lt;= &gt;= ! &lt; &gt; | ?">
         <token type="Operator"/>
       </rule>
       <rule pattern="[(){}.;,:^\[\]]">
@@ -109,7 +109,7 @@
         <token type="LiteralString"/>
         <push state="end-of-string"/>
       </rule>
-      <rule pattern="[^\\]+">
+      <rule pattern="[^&#34;\\]+|&#34;">
         <token type="LiteralString"/>
       </rule>
       <rule pattern="\\">
@@ -135,7 +135,7 @@
         <token type="LiteralString"/>
         <push state="end-of-string"/>
       </rule>
-      <rule pattern="[^\\]+">
+      <rule pattern="[^&#39;\\]+|&#39;">
         <token type="LiteralString"/>
       </rule>
       <rule pattern="\\">
