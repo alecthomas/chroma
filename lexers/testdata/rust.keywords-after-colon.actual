@@ -1,0 +1,8 @@
+fn update(items: &mut Vec<u8>, shape: &dyn Shape, next: impl Iterator) -> impl Shape {
+    let callback: fn(i32) -> i32 = double;
+    let point = Point { x: if flip { 1 } else { 2 }, ok: true, name: self.name };
+    let node: crate::Node = make();
+    'outer: for item in items {
+        break 'outer;
+    }
+}
