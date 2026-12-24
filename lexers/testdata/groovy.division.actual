@@ -1,0 +1,3 @@
+def half = (a + b) / 2; def ratio = half / total
+assert name ==~ /[a-z]+\/x/
+return /abc/

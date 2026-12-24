@@ -59,12 +59,6 @@
       <rule pattern="`[^`]*`">
         <token type="LiteralStringBacktick"/>
       </rule>
-      <rule pattern="\$/((?!/\$).)*/\$">
-        <token type="LiteralString"/>
-      </rule>
-      <rule pattern="/(\\\\|\\&#34;|[^/])*/">
-        <token type="LiteralString"/>
-      </rule>
       <rule pattern="^(\w+)">
         <token type="Name"/>
       </rule>

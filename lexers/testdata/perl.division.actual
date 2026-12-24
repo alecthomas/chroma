@@ -1,0 +1,5 @@
+my $half = ($a + $b) / 2; my $ratio = $half / $total;
+my $n = $x // 5; my $m = $h{y} // 6;
+print "ok" if /^a/ and $name =~ /b\/c/i;
+my @p = split /,/, $line; my @c = split //, $word;
+$s =~ m/d/;

@@ -21,7 +21,7 @@
       <rule pattern="/\*.*?\*/">
         <token type="CommentMultiline"/>
       </rule>
-      <rule pattern="/(\\\\|\\/|[^/\n])*/[gim]*">
+      <rule pattern="(?:(?&lt;![\w$)\]]\s*)|(?&lt;=\breturn\s*))/(?:\\.|[^/\\\n])+/[gim]*">
         <token type="LiteralStringRegex"/>
       </rule>
       <rule pattern="[~^*!%&amp;&lt;&gt;|+=:;,/?\\-]+">
