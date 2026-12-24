@@ -1,0 +1,5 @@
+pattern = r"""
+    \"""  # an escaped quote does not close the string
+    | \\"""
+single = r'''\''' isn't the end'''
+done = True

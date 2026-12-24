@@ -215,11 +215,13 @@
     </state>
     <state name="tdqs">
       <rule pattern="&quot;&quot;&quot;"><token type="LiteralStringDouble"/><pop depth="1"/></rule>
+      <rule pattern="\\\\|\\&quot;"><token type="LiteralStringEscape"/></rule>
       <rule><include state="strings-double"/></rule>
       <rule pattern="\n"><token type="LiteralStringDouble"/></rule>
     </state>
     <state name="tsqs">
       <rule pattern="&#x27;&#x27;&#x27;"><token type="LiteralStringSingle"/><pop depth="1"/></rule>
+      <rule pattern="\\\\|\\&#x27;"><token type="LiteralStringEscape"/></rule>
       <rule><include state="strings-single"/></rule>
       <rule pattern="\n"><token type="LiteralStringSingle"/></rule>
     </state>
