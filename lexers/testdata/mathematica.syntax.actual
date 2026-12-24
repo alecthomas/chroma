@@ -1,0 +1,10 @@
+scale[x_, factor_: 2] := factor x
+scale::usage = "scale[x] multiplies \"x\" by a factor.";
+f'[x] + f''[0]
+% + 1
+%%; %12
+{1, 2, 3} . {4, 5, 6}
+{a, b} ~Join~ {c}
+\[Alpha] + 2 \[Pi]r
+$Path; $x1
+1.5`20 + 6.02*^23 - .5
