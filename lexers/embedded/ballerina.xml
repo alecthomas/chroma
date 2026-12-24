@@ -50,6 +50,10 @@
       <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
         <token type="LiteralString"/>
       </rule>
+      <rule pattern="`">
+        <token type="LiteralStringBacktick"/>
+        <push state="template"/>
+      </rule>
       <rule pattern="&#39;\\.&#39;|&#39;[^\\]&#39;|&#39;\\u[0-9a-fA-F]{4}&#39;">
         <token type="LiteralStringChar"/>
       </rule>
@@ -85,6 +89,45 @@
       </rule>
       <rule pattern="\n">
         <token type="Text"/>
+      </rule>
+    </state>
+    <state name="template">
+      <rule pattern="`">
+        <token type="LiteralStringBacktick"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\$\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="[^`$]+|\$">
+        <token type="LiteralStringBacktick"/>
+      </rule>
+    </state>
+    <state name="interpolation">
+      <rule pattern="\}">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="Operator"/>
+        <push state="braces"/>
+      </rule>
+      <rule>
+        <include state="root"/>
+      </rule>
+    </state>
+    <state name="braces">
+      <rule pattern="\}">
+        <token type="Operator"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="Operator"/>
+        <push/>
+      </rule>
+      <rule>
+        <include state="root"/>
       </rule>
     </state>
     <state name="import">
