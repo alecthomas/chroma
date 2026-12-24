@@ -142,6 +142,9 @@
       </rule>
     </state>
     <state name="log-messages">
+      <rule pattern="(?=;)">
+        <pop depth="1"/>
+      </rule>
       <rule pattern="NOTE(:|-).*">
         <token type="Generic"/>
         <pop depth="1"/>
@@ -156,6 +159,9 @@
       </rule>
       <rule>
         <include state="general"/>
+      </rule>
+      <rule pattern=".|\n">
+        <token type="Text"/>
       </rule>
     </state>
     <state name="comments">

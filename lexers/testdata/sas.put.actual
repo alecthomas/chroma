@@ -1,0 +1,11 @@
+%macro check(vars);
+  %put Checking these vars: &vars ;
+  %put ==== done, 100% of them ====;
+  %put NOTE: all good;
+  %put first line
+       second line;
+  %let n = 1;
+%mend;
+data _null_;
+  put "a;b" x= @10 y;
+  put x; run;
