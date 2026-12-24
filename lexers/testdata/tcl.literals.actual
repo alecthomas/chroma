@@ -1,0 +1,11 @@
+if {[regexp {^\d+\s(\w+)$} $line -> word]} {
+    puts "$word costs \$5"
+}
+set name "world"
+puts ${name}
+set path /tmp/my\ file
+set accent \u00e9
+set color #ff0000
+set pair a=b,c
+set cell $grid(1,2)
+set mail someone@example.com
