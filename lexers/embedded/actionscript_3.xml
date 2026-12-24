@@ -14,7 +14,7 @@
       <rule pattern="\s+">
         <token type="Text"/>
       </rule>
-      <rule pattern="(\s*)(\.\.\.)?([$a-zA-Z_]\w*)(\s*)(:)(\s*)([$a-zA-Z_]\w*(?:\.&lt;\w+&gt;)?|\*)(\s*)">
+      <rule pattern="(\s*)(\.\.\.)?([$a-zA-Z_]\w*)(?:(\s*)(:)(\s*)([$a-zA-Z_]\w*(?:\.&lt;\w+&gt;)?|\*))?(\s*)">
         <bygroups>
           <token type="Text"/>
           <token type="Punctuation"/>
@@ -116,7 +116,7 @@
       <rule pattern="/\*.*?\*/">
         <token type="CommentMultiline"/>
       </rule>
-      <rule pattern="/(\\\\|\\/|[^\n])*/[gisx]*">
+      <rule pattern="(?:(?&lt;![\w$)\]][ \t]*)|(?&lt;=\breturn[ \t]*))/(?:\\.|[^/\\\n])+/[gimsx]*">
         <token type="LiteralStringRegex"/>
       </rule>
       <rule pattern="(\.)([$a-zA-Z_]\w*)">
@@ -155,7 +155,10 @@
       <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
-      <rule pattern="[~^*!%&amp;&lt;&gt;|+=:;,/?\\{}\[\]().-]+">
+      <rule pattern="@[$a-zA-Z_]\w*">
+        <token type="NameAttribute"/>
+      </rule>
+      <rule pattern="[~^*!%&amp;&lt;&gt;|+=:;,?\\{}\[\]().-]+|[/@]">
         <token type="Operator"/>
       </rule>
     </state>
