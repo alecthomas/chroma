@@ -139,7 +139,7 @@
       <rule pattern="\n">
         <token type="Text"/>
       </rule>
-      <rule pattern="\s+">
+      <rule pattern="[^\S\n]+">
         <token type="Text"/>
       </rule>
       <rule pattern="\\\n">
