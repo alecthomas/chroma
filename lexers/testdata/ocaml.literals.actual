@@ -1,0 +1,5 @@
+let chars = [ 'a'; '\''; '\x41'; '\065'; '\o101' ]
+let escapes = "\u{1F600} \o101 \x41 \065 \n\ "
+let floats = [ 1.5; 2.; 1_000.25; 1e6; 1.5e-3; 0x1.8p3 ]
+let ints = (42, 0xffl, 0o17L, 0b1010n, 1_000)
+let sum = 1.5 +. a.(1) -. r.x
