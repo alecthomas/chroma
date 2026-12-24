@@ -1,0 +1,4 @@
+size = [10, .5, 2.];
+module_height = size.x + size.z ^ 2;
+$fn = $preview ? 20 : 100;
+module box() { cube(size); }
