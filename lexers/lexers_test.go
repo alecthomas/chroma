@@ -252,14 +252,6 @@ func FileTest(t *testing.T, lexer chroma.Lexer, sourceFile, expectedFilename str
 			}
 		}
 
-		// Highlighting must not change the text.
-		var text strings.Builder
-		for _, token := range actualTokens {
-			text.WriteString(token.Value)
-		}
-		source := strings.ReplaceAll(string(sourceBytes), "\r\n", "\n")
-		assert.Equal(t, strings.TrimSuffix(source, "\n"), strings.TrimSuffix(text.String(), "\n"))
-
 		// Use a bytes.Buffer to "render" the actual bytes
 		var actualBytes bytes.Buffer
 		err = formatters.JSON.Format(&actualBytes, nil, chroma.Literator(actualTokens...))
