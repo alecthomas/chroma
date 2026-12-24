@@ -42,6 +42,9 @@
       <rule pattern="::">
         <token type="Operator"/>
       </rule>
+      <rule pattern="\$(?:[^\W\d]\w*)?\$">
+        <token type="LiteralStringDelimiter"/>
+      </rule>
       <rule pattern="\$\d+">
         <token type="NameVariable"/>
       </rule>
