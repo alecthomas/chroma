@@ -106,7 +106,7 @@
         </bygroups>
         <push state="interpol"/>
       </rule>
-      <rule words="&amp;&amp; &gt;= &lt;= ++ -&gt; != = || // == @ ! + ? &lt; . &gt; *">
+      <rule words="&amp;&amp; |&gt; &lt;| &gt;= &lt;= ++ -&gt; != = || // == @ ! + ? &lt; . &gt; *">
         <token type="Operator"/>
       </rule>
       <rule pattern="[;:]">
@@ -132,6 +132,10 @@
       </rule>
     </state>
     <state name="path">
+      <rule pattern="(~|[a-zA-Z0-9._+-]*)/([a-zA-Z0-9._+-]+/)*[a-zA-Z0-9._+-]*(?=\${)">
+        <token type="LiteralStringRegex"/>
+        <push state="path-interpol"/>
+      </rule>
       <rule pattern="[a-zA-Z0-9._+-]*(/[a-zA-Z0-9._+-]+)+">
         <token type="LiteralStringRegex"/>
       </rule>
@@ -140,6 +144,18 @@
       </rule>
       <rule pattern="&lt;[a-zA-Z0-9._+-]+(/[a-zA-Z0-9._+-]+)*&gt;">
         <token type="LiteralStringRegex"/>
+      </rule>
+    </state>
+    <state name="path-interpol">
+      <rule pattern="\${">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpol"/>
+      </rule>
+      <rule pattern="(/?[a-zA-Z0-9._+-])+|/(?=\${)">
+        <token type="LiteralStringRegex"/>
+      </rule>
+      <rule>
+        <pop depth="1"/>
       </rule>
     </state>
     <state name="float">
