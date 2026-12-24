@@ -1,0 +1,15 @@
+package com.example;
+
+@Command(name = "guess", module = true)
+class Loader {
+  private String module = "core";
+
+  void load(Module module, int to, List<String> with) {
+    module.open();
+    open = requires;
+    copy(module, to, with);
+    for (String uses : with) {
+      log(module + ": " + uses);
+    }
+  }
+}

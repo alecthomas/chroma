@@ -48,7 +48,10 @@
         <token type="NameDecorator" />
       </rule>
       <rule
-        pattern="(abstract|const|enum|exports|extends|final|implements|native|non-sealed|open|opens|permits|private|protected|provides|public|requires|sealed|static|strictfp|super|synchronized|throws|to|transient|transitive|uses|volatile|with|yield)\b">
+        pattern="(abstract|const|enum|extends|final|implements|native|non-sealed|permits|private|protected|public|sealed|static|strictfp|super|synchronized|throws|transient|volatile|yield)\b">
+        <token type="KeywordDeclaration" />
+      </rule>
+      <rule pattern="open(?=\s+module\b)|(exports|opens|provides|requires|to|transitive|uses|with)(?=\s+[\w$])">
         <token type="KeywordDeclaration" />
       </rule>
       <rule words="boolean byte char double float int long short void" suffix="\b">
@@ -68,7 +71,7 @@
         <token type="KeywordDeclaration" />
         <push state="class" />
       </rule>
-      <rule pattern="(module)\b">
+      <rule pattern="module(?=\s+[\w$.]+\s*\{)">
         <token type="KeywordDeclaration" />
         <push state="module" />
       </rule>
