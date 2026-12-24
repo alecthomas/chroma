@@ -1,0 +1,18 @@
+.field private static final serialVersionUID:J = -0x734dcd6cffcc0598L
+
+.method public run(Landroid/os/Message;)V
+    .locals 2
+    .local v0, "message":Landroid/os/Message;
+    .local v1, "names":[Ljava/lang/String;
+    .local v2, "root":LRoot;
+    if-eqz v0, :cond_0
+    new-instance v1, Lcom/example/-$$Lambda$Main$1;
+    goto :goto_0
+    :cond_0
+    return-void
+    :array_0
+    .array-data 2
+        0x1s
+        0x7ft
+    .end array-data
+.end method
