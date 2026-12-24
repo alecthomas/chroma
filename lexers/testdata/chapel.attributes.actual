@@ -1,0 +1,9 @@
+@deprecated("use 'area' instead", since="1.2")
+proc size(r: real) { return area(r); }
+
+@unstable
+@chpldoc.nodoc
+record Shape { var sides: int; }
+
+@assertOnGpu
+foreach i in 1..n do A[i] = i;
