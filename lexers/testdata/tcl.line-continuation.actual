@@ -1,0 +1,12 @@
+set_clock_groups -asynchronous \
+    -group {a} \
+    -group [get_clocks \
+        -include b]
+if {$a == 1 \
+    && $b == 2} {
+    puts stdout \
+        "x"
+}
+set c [expr {(1 + \
+    2) * 3}]
+puts done

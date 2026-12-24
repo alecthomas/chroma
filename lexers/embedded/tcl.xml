@@ -97,6 +97,9 @@
       </rule>
     </state>
     <state name="data">
+      <rule pattern="\\\n">
+        <token type="LiteralStringEscape"/>
+      </rule>
       <rule pattern="\s+">
         <token type="Text"/>
       </rule>
