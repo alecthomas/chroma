@@ -1,0 +1,11 @@
+SRCS = main.c \
+util.c \
+parse.c
+
+HELP := awk 'BEGIN { FS = ":" } \
+  /^[a-z]/ { print $$1 }'
+
+TRAILING = a \
+
+all: $(SRCS)
+	cc -o $@ $(SRCS)

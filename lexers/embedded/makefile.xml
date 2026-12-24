@@ -55,7 +55,7 @@
       <rule pattern="^(?:override|private)\s+(?=[^\s!?:+=])">
         <token type="Keyword"/>
       </rule>
-      <rule pattern="(?&lt;![\w{}.-])([\w${}().-]+)(\s*)([!?:+]?=)([ \t]*)((?:.*\\\n)+|.*\n)">
+      <rule pattern="(?&lt;![\w{}.-])([\w${}().-]+)(\s*)([!?:+]?=)([ \t]*)((?:.*\\\n)*.*\n)">
         <bygroups>
           <token type="NameVariable"/>
           <token type="Text"/>
