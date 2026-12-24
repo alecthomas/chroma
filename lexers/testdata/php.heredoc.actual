@@ -1,0 +1,20 @@
+<?php
+run(<<<SQL
+    select 'it''s'
+    SQL, 1);
+$items = [
+    <<<EOT
+        it's {$user->name}
+        EOTX
+        EOT,
+    <<<"HTML"
+        <b>{$row[
+            HTML
+        ]}</b>
+    HTML . PHP_EOL,
+];
+return strlen(<<<EOT
+  EOT);
+echo <<<TXT
+  "done"
+TXT;

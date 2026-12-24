@@ -254,6 +254,17 @@
         <token type="LiteralStringEscape"/>
       </rule>
     </state>
+    <state name="heredoc">
+      <rule>
+        <include state="string-intp-escaped"/>
+      </rule>
+      <rule pattern="[\\#]">
+        <token type="LiteralStringHeredoc"/>
+      </rule>
+      <rule pattern="[^\\#]+">
+        <token type="LiteralStringHeredoc"/>
+      </rule>
+    </state>
     <state name="sb-intp-string">
       <rule pattern="\\[\[]">
         <token type="LiteralStringOther"/>
@@ -400,6 +411,26 @@
       </rule>
       <rule words="get_stack_top StaticArray Concurrent with_color Reference Scheduler read_line Exception at_exit Pointer Channel Float64 sprintf Float32 Process Object Struct caller UInt16 UInt32 UInt64 system future Number printf String Symbol Int32 Range Slice Regex Mutex sleep Array Class raise Tuple Deque delay Float Int16 print abort Value UInt8 Int64 puts Proc File Void exit fork Bool Char gets lazy loop main rand Enum Int8 Time Hash Set Box Nil Dir Int p" prefix="(?&lt;!\.)" suffix="\b">
         <token type="NameBuiltin"/>
+      </rule>
+      <rule pattern="(?&lt;!\w)(&lt;&lt;-)(&#39;)([a-zA-Z_]\w*)(&#39;)([^\n]*\n)(.*?^[ \t]*)(\3)$">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="LiteralStringHeredoc"/>
+          <token type="LiteralStringDelimiter"/>
+          <token type="LiteralStringHeredoc"/>
+          <usingself state="root"/>
+          <token type="LiteralStringHeredoc"/>
+          <token type="LiteralStringDelimiter"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(?&lt;!\w)(&lt;&lt;-)([a-zA-Z_]\w*\b)([^\n]*\n)(.*?^[ \t]*)(\2)$">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="LiteralStringDelimiter"/>
+          <usingself state="root"/>
+          <usingself state="heredoc"/>
+          <token type="LiteralStringDelimiter"/>
+        </bygroups>
       </rule>
       <rule pattern="(?&lt;!\w)(&lt;&lt;-?)([&#34;`\&#39;]?)([a-zA-Z_]\w*)(\2)(.*?\n)">
         <token type="LiteralStringHeredoc"/>
