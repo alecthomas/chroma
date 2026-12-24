@@ -25,13 +25,13 @@
       <rule pattern="[{}\[\]\(\),;:]">
         <token type="Punctuation"/>
       </rule>
-      <rule pattern="[*!#%\-+=?/]">
+      <rule pattern="[*!#%\-+=?/^]">
         <token type="Operator"/>
       </rule>
       <rule words="&lt; &lt;= == != &gt;= &gt; &amp;&amp; ||">
         <token type="Operator"/>
       </rule>
-      <rule pattern="\$(f[asn]|t|vp[rtd]|children)">
+      <rule pattern="\$[a-zA-Z_]\w*">
         <token type="NameVariableMagic"/>
       </rule>
       <rule words="undef PI" suffix="\b">
@@ -44,7 +44,7 @@
         </bygroups>
         <push state="includes"/>
       </rule>
-      <rule pattern="(module)(\s*)([^\s\(]+)">
+      <rule pattern="(module)(\s+)([^\s\(]+)">
         <bygroups>
           <token type="KeywordNamespace"/>
           <token type="Text"/>
@@ -73,8 +73,14 @@
       <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
-      <rule pattern="-?\d+(\.\d+)?(e[+-]?\d+)?">
+      <rule pattern="-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?">
         <token type="LiteralNumber"/>
+      </rule>
+      <rule pattern="(\.)([a-zA-Z_]\w*)">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="NameAttribute"/>
+        </bygroups>
       </rule>
       <rule pattern="[a-zA-Z_]\w*">
         <token type="Name"/>
