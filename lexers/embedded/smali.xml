@@ -40,7 +40,7 @@
       <rule pattern="(\b[a-z][A-Za-z0-9/-]+)(\s+)"><bygroups><token type="Text"/><token type="TextWhitespace"/></bygroups></rule>
     </state>
     <state name="literal">
-      <rule pattern="&quot;.*&quot;"><token type="LiteralString"/></rule>
+      <rule pattern="&quot;(?:\\.|[^&quot;\\\n])*&quot;"><token type="LiteralString"/></rule>
       <rule pattern="0x[0-9A-Fa-f]+[LlSsTt]?"><token type="LiteralNumberHex"/></rule>
       <rule pattern="[0-9]*\.[0-9]+([eE][0-9]+)?[fd]?"><token type="LiteralNumberFloat"/></rule>
       <rule pattern="[0-9]+L?"><token type="LiteralNumberInteger"/></rule>

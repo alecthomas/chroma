@@ -70,7 +70,7 @@
       <rule pattern="&#39;(\\|\\&#39;|[^&#39;])*&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
-      <rule pattern="`.*`">
+      <rule pattern="`[^`]*`">
         <token type="LiteralStringBacktick"/>
       </rule>
       <!-- NOTE: This expression matches everything remaining, which should be only JSONata names.

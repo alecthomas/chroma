@@ -38,7 +38,7 @@
         <token type="LiteralString"/>
         <push state="string"/>
       </rule>
-      <rule pattern="\&#39;.*\&#39;">
+      <rule pattern="&#39;(?:\\.|[^&#39;\\\n])*&#39;">
         <token type="LiteralStringChar"/>
       </rule>
       <rule pattern="=&gt;|[]{}:().~;,|&amp;!^?[]">

@@ -10,7 +10,7 @@
     <state name="root">
       <rule pattern="#.*$"><token type="CommentPreproc"/></rule>
       <rule pattern="//.*$"><token type="CommentSingle"/></rule>
-      <rule pattern="b?\&#x27;.*\&#x27;"><token type="Literal"/></rule>
+      <rule pattern="b?&#x27;(?:\\.|[^&#x27;\\\n])*&#x27;"><token type="Literal"/></rule>
       <rule pattern="#\|.*$"><token type="LiteralString"/></rule>
       <rule pattern="(b)(\&quot;)"><bygroups><token type="LiteralStringAffix"/><token type="LiteralString"/></bygroups><push state="string.inline"/></rule>
       <rule pattern="&quot;"><token type="LiteralString"/><push state="string.inline"/></rule>

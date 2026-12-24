@@ -38,7 +38,7 @@
         <token type="NameFunction"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="`.+`">
+      <rule pattern="`[^`\n]+`">
         <token type="NameFunction"/>
         <pop depth="1"/>
       </rule>
