@@ -11,7 +11,7 @@
   </config>
   <rules>
     <state name="cb-intp">
-      <rule pattern="[^#\}\\]+">
+      <rule pattern="(?:[^#\}\\]|#(?!\{))+">
         <token type="LiteralStringOther"/>
       </rule>
       <rule>
@@ -74,7 +74,7 @@
       </rule>
     </state>
     <state name="apos-intp">
-      <rule pattern="[^#&#39;\\]+">
+      <rule pattern="(?:[^#&#39;\\]|#(?!\{))+">
         <token type="LiteralStringOther"/>
       </rule>
       <rule>
@@ -175,7 +175,7 @@
       </rule>
     </state>
     <state name="pa-intp">
-      <rule pattern="[^#\)\\]+">
+      <rule pattern="(?:[^#\)\\]|#(?!\{))+">
         <token type="LiteralStringOther"/>
       </rule>
       <rule>
@@ -455,7 +455,7 @@
       </rule>
     </state>
     <state name="string_single_atom">
-      <rule pattern="[^#&#39;\\]+">
+      <rule pattern="(?:[^#&#39;\\]|#(?!\{))+">
         <token type="LiteralStringSymbol"/>
       </rule>
       <rule>
@@ -475,7 +475,7 @@
       </rule>
     </state>
     <state name="quot-intp">
-      <rule pattern="[^#&#34;\\]+">
+      <rule pattern="(?:[^#&#34;\\]|#(?!\{))+">
         <token type="LiteralStringOther"/>
       </rule>
       <rule>
@@ -505,7 +505,7 @@
       </rule>
     </state>
     <state name="slas-intp">
-      <rule pattern="[^#/\\]+">
+      <rule pattern="(?:[^#/\\]|#(?!\{))+">
         <token type="LiteralStringOther"/>
       </rule>
       <rule>
@@ -523,7 +523,7 @@
       </rule>
     </state>
     <state name="sb-intp">
-      <rule pattern="[^#\]\\]+">
+      <rule pattern="(?:[^#\]\\]|#(?!\{))+">
         <token type="LiteralStringOther"/>
       </rule>
       <rule>
@@ -552,7 +552,7 @@
       </rule>
     </state>
     <state name="pipe-intp">
-      <rule pattern="[^#\|\\]+">
+      <rule pattern="(?:[^#\|\\]|#(?!\{))+">
         <token type="LiteralStringOther"/>
       </rule>
       <rule>
@@ -592,7 +592,7 @@
       </rule>
     </state>
     <state name="heredoc_interpol">
-      <rule pattern="[^#\\\n]+">
+      <rule pattern="(?:[^#\\\n]|#(?!\{))+">
         <token type="LiteralStringHeredoc"/>
       </rule>
       <rule>
@@ -609,7 +609,7 @@
       </rule>
     </state>
     <state name="string_single">
-      <rule pattern="[^#&#39;\\]+">
+      <rule pattern="(?:[^#&#39;\\]|#(?!\{))+">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule>
@@ -629,7 +629,7 @@
       </rule>
     </state>
     <state name="string_double_atom">
-      <rule pattern="[^#&#34;\\]+">
+      <rule pattern="(?:[^#&#34;\\]|#(?!\{))+">
         <token type="LiteralStringSymbol"/>
       </rule>
       <rule>
@@ -661,7 +661,7 @@
       </rule>
     </state>
     <state name="ab-intp">
-      <rule pattern="[^#&gt;\\]+">
+      <rule pattern="(?:[^#&gt;\\]|#(?!\{))+">
         <token type="LiteralStringOther"/>
       </rule>
       <rule>
@@ -700,7 +700,7 @@
       </rule>
     </state>
     <state name="string_double">
-      <rule pattern="[^#&#34;\\]+">
+      <rule pattern="(?:[^#&#34;\\]|#(?!\{))+">
         <token type="LiteralStringDouble"/>
       </rule>
       <rule>
