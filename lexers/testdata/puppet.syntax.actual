@@ -1,0 +1,28 @@
+@user { 'deploy':
+  ensure => present,
+}
+
+@@nagios_service { "check_${facts['networking']['fqdn']}":
+  use => 'generic',
+}
+
+node /^www\d+\.example\.com$/ {
+  include apache::mod
+}
+
+$motd = @("EOT"/L)
+  Welcome to "${hostname}"
+  | EOT
+
+$apache::params::ports.each |$index, $port| {
+  if $port =~ /^80/ and $index % 2 == 0 {
+    notice("port \"${port}\"", $facts['os']['family'])
+  }
+}
+
+case $path {
+  'C:\\':   { fail('root') }
+  /^\/tmp/: { $half = $size / 2 }
+}
+
+type Mod::Name = Pattern[/^[a-z]+$/]
