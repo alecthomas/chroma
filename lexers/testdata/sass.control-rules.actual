@@ -1,0 +1,18 @@
+@use "library" with ($black: #222, $radius: 0.1rem)
+@forward "src/list" hide $gap
+
+@function contrast($a, $b: 1)
+  @if $a > $b
+    @return $a
+  @else if $a == $b
+    @return math.div($b, 2)
+  @else
+    @return $b * 2
+
+@each $size in 40px, 50px
+  .icon-#{$size}
+    font-size: $size
+
+@each $name, $glyph in $icons
+  .icon-#{$name}:before
+    content: $glyph
