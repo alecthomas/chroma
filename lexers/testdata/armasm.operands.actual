@@ -1,0 +1,27 @@
+#include "defs.h"
+/* A function
+   that sums an array. */
+    .section .rodata
+.Lvalues:
+    .word   0x10, 0b11, -4
+msg: .asciz "say \"hi\"\n"
+
+    .text
+    .globl  sum
+sum:
+    push    {r4-r7, lr}
+    ldr     r5, [r0, #4]!
+    add     r6, r5, r1, lsl #2 
+    cmp     r6, #-1
+    beq     1f              // done
+    ldmfd   sp!, {r4, pc}
+1:  bx      lr
+
+main:
+    stp     x29, x30, [sp, #-16]!
+    adrp    x1, msg@PAGE
+    add     x1, x1, :lo12:msg
+    fadd    v0.4s, v1.4s, v2.4s
+    b.eq    .Lvalues
+    bl      printf
+    ret
