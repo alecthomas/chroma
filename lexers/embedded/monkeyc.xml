@@ -113,7 +113,7 @@
       <rule pattern="\b(Activity(Monitor|Recording)?|Ant(Plus)?|Application|Attention|Background|Communications|Cryptography|FitContributor|Graphics|Gregorian|Lang|Math|Media|Persisted(Content|Locations)|Position|Properties|Sensor(History|Logging)?|Storage|StringUtil|System|Test|Time(r)?|Toybox|UserProfile|WatchUi|Rez|Drawables|Strings|Fonts|method)\b">
         <token type="NameBuiltin"/>
       </rule>
-      <rule words="me self $" prefix="\b" suffix="\b">
+      <rule pattern="\$|\b(me|self)\b">
         <token type="NameBuiltinPseudo"/>
       </rule>
       <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">

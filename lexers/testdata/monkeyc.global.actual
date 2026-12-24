@@ -1,0 +1,3 @@
+$.counter = 5;
+var total = $.add($.counter, self.offset) + me.extra;
+$.Rez.Strings.AppName;
