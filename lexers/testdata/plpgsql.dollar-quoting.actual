@@ -1,0 +1,11 @@
+CREATE FUNCTION add_tax(price numeric) RETURNS numeric AS $$
+BEGIN
+  RETURN price * 1.2;
+END;
+$$ LANGUAGE plpgsql;
+
+DO $body_1$
+BEGIN
+  EXECUTE $q$SELECT $1$q$ USING 1;
+END;
+$body_1$;
