@@ -29,6 +29,9 @@
       <rule>
         <include state="strings_double"/>
       </rule>
+      <rule pattern="&#34;">
+        <token type="LiteralStringDouble"/>
+      </rule>
     </state>
     <state name="keywords">
       <rule words="PI TAU NAN INF true false" prefix="(?&lt;!\w)" suffix="\b">
@@ -65,6 +68,9 @@
       </rule>
       <rule>
         <include state="strings_single"/>
+      </rule>
+      <rule pattern="&#39;">
+        <token type="LiteralStringSingle"/>
       </rule>
     </state>
     <state name="strings_single">
@@ -119,6 +125,9 @@
     <state name="classname">
       <rule pattern="[a-zA-Z_]\w*">
         <token type="NameClass"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
         <pop depth="1"/>
       </rule>
     </state>
