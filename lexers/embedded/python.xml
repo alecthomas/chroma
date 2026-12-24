@@ -572,11 +572,11 @@
         <token type="Punctuation"/>
         <push state="expr-inside-fstring-inner"/>
       </rule>
-      <rule pattern="(=\s*)?(\![sraf])?\}">
+      <rule pattern="(=\s*)?(\![sraf]\s*)?\}">
         <token type="LiteralStringInterpol"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="(=\s*)?(\![sraf])?:">
+      <rule pattern="(=\s*)?(\![sraf]\s*)?:">
         <token type="LiteralStringInterpol"/>
         <pop depth="1"/>
       </rule>

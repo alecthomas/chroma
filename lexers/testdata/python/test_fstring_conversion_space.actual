@@ -1,0 +1,6 @@
+print(f"{x!r }")
+print(f'{x!r :>4}', f'{x = !s }')
+message = f'''{
+    name!r
+}'''
+done = x != y
