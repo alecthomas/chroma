@@ -1,0 +1,7 @@
+string_start = re.compile(r"""
+    \"""  # an escaped quote does not close the string
+    | \\""", re.VERBOSE)
+single = r'''\''' isn't the end'''
+data = rb"""\""" isn't the end"""
+message = rf"""\""" {name} \\"""
+done = True
