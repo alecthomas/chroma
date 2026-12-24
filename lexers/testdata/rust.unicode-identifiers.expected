@@ -124,7 +124,7 @@
   {"type":"TextWhitespace","value":"\n    "},
   {"type":"NameAttribute","value":"'循环"},
   {"type":"Text","value":": "},
-  {"type":"NameClass","value":"loop"},
+  {"type":"Keyword","value":"loop"},
   {"type":"TextWhitespace","value":" "},
   {"type":"Punctuation","value":"{"},
   {"type":"TextWhitespace","value":" "},

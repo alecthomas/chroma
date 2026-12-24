@@ -390,6 +390,12 @@
         <token type="NameAttribute"/>
         <push state="lifetime"/>
       </rule>
+      <rule words="mut dyn impl" suffix="\b">
+        <token type="Keyword"/>
+      </rule>
+      <rule pattern="(?=(?:unsafe|static|extern|return|const|crate|where|while|await|trait|super|async|match|else|move|loop|pub|ref|for|use|box|in|if|as|fn|let|mod|struct|enum|type|abstract|override|unsized|virtual|become|typeof|final|macro|yield|priv|try|do|true|false|self)\b)">
+        <pop depth="1"/>
+      </rule>
       <rule words="DoubleEndedIterator ExactSizeIterator IntoIterator PartialOrd PartialEq ToString Iterator ToOwned Default Result String FnOnce Extend Option FnMut Unpin Sized AsRef AsMut Clone None From Into Sync drop Send Drop Copy Some Ord Err Box Vec Eq Ok Fn" suffix="\b">
         <token type="NameBuiltin"/>
       </rule>
