@@ -18,6 +18,9 @@
       <rule pattern="\\\n">
         <token type="Text"/>
       </rule>
+      <rule pattern="\\(\\\\|[^\\\n])+\\">
+        <token type="Name"/>
+      </rule>
       <rule pattern="--.*?$">
         <token type="CommentSingle"/>
       </rule>
@@ -25,6 +28,9 @@
         <token type="CommentMultiline"/>
       </rule>
       <rule pattern="&#39;(U|X|0|1|Z|W|L|H|-)&#39;">
+        <token type="LiteralStringChar"/>
+      </rule>
+      <rule pattern="(?&lt;![\w)])&#39;[^\n]&#39;">
         <token type="LiteralStringChar"/>
       </rule>
       <rule pattern="[~!%^&amp;*+=|?:&lt;&gt;/-]">
@@ -36,7 +42,7 @@
       <rule pattern="[()\[\],.;\&#39;]">
         <token type="Punctuation"/>
       </rule>
-      <rule pattern="&#34;[^\n\\&#34;]*&#34;">
+      <rule pattern="&#34;[^\n&#34;]*&#34;">
         <token type="LiteralString"/>
       </rule>
       <rule pattern="(library)(\s+)([a-z_]\w*)">
@@ -129,8 +135,14 @@
       <rule>
         <include state="keywords"/>
       </rule>
+      <rule pattern="\\(\\\\|[^\\\n])+\\">
+        <token type="NameClass"/>
+      </rule>
       <rule pattern="[a-z_]\w*">
         <token type="NameClass"/>
+      </rule>
+      <rule pattern="&#34;[^\n&#34;]*&#34;">
+        <token type="LiteralString"/>
       </rule>
       <rule pattern="(\s+)">
         <token type="Text"/>
