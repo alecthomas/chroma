@@ -1,0 +1,8 @@
+string greeting = string `Hello, ${user.name}! It's $5`;
+xml book = xml `<book id="1">
+    <!-- in stock -->
+    <title>${title}</title>
+</book>`;
+sql:ParameterizedQuery q = `SELECT * FROM users WHERE id = ${id} AND age > ${{min: 18}.min}`;
+string nested = string `a ${string `b ${c}`} d`;
+int n = 1;
