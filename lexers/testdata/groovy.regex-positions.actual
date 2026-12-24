@@ -1,0 +1,3 @@
+println /a\d+/
+print(/b/)
+def half = println.size() / 2; def x = half / 3
