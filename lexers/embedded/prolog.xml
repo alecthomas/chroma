@@ -17,7 +17,7 @@
       <rule pattern="%.*">
         <token type="CommentSingle"/>
       </rule>
-      <rule pattern="0\&#39;.">
+      <rule pattern="0&#39;(?:\\(?:x[0-9a-fA-F]+\\|[0-7]+\\|.)|&#39;&#39;|.)">
         <token type="LiteralStringChar"/>
       </rule>
       <rule pattern="0b[01]+">
@@ -47,8 +47,11 @@
       <rule pattern="&#34;(?:\\x[0-9a-fA-F]+\\|\\u[0-9a-fA-F]{4}|\\U[0-9a-fA-F]{8}|\\[0-7]+\\|\\[&#34;\\abcefnrstv]|[^\\&#34;])*&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
-      <rule pattern="&#39;(?:&#39;&#39;|[^&#39;])*&#39;">
+      <rule pattern="&#39;(?:&#39;&#39;|\\[\s\S]|[^\\&#39;])*&#39;">
         <token type="LiteralStringAtom"/>
+      </rule>
+      <rule pattern="`(?:``|\\[\s\S]|[^\\`])*`">
+        <token type="LiteralStringBacktick"/>
       </rule>
       <rule pattern="is\b">
         <token type="Operator"/>

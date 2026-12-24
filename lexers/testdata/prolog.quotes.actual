@@ -1,0 +1,8 @@
+codes(X) :- X = `abc\n`.
+greet :- write('don\'t panic'), nl.
+path('C:\\', 'x').
+newline(0'\n).
+quote(0''').
+space(0' ).
+letter(0'a).
+twice('it''s').
