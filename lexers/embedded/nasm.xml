@@ -23,7 +23,7 @@
       <rule words="seg wrt strict" suffix="\b">
         <token type="OperatorWord"/>
       </rule>
-      <rule pattern="byte|[dq]?word">
+      <rule pattern="(?:byte|[dq]?word)\b">
         <token type="KeywordType"/>
       </rule>
     </state>
@@ -91,7 +91,7 @@
       <rule>
         <include state="punctuation"/>
       </rule>
-      <rule pattern="r[0-9][0-5]?[bwd]|[a-d][lh]|[er]?[a-d]x|[er]?[sb]p|[er]?[sd]i|[c-gs]s|st[0-7]|mm[0-7]|cr[0-4]|dr[0-367]|tr[3-7]">
+      <rule pattern="(?:r[0-9][0-5]?[bwd]|[a-d][lh]|[er]?[a-d]x|[er]?[sb]p|[er]?[sd]i|[c-gs]s|st[0-7]|mm[0-7]|cr[0-4]|dr[0-367]|tr[3-7])\b">
         <token type="NameBuiltin"/>
       </rule>
       <rule pattern="[a-z$._?][\w$.?#@~]*">

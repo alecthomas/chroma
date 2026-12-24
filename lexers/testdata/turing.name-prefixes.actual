@@ -1,0 +1,4 @@
+var index, model : int := 5
+if not done and index in set1 then
+  model := index mod divisor + notes
+end if

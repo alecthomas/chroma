@@ -1,0 +1,20 @@
+[
+  {"type":"NameVariable","value":"$a"},
+  {"type":"Text","value":" "},
+  {"type":"Punctuation","value":"="},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"functionality"},
+  {"type":"Text","value":"\n"},
+  {"type":"KeywordDeclaration","value":"filter"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"NameBuiltin","value":"Get-Odd"},
+  {"type":"Text","value":" "},
+  {"type":"Punctuation","value":"{"},
+  {"type":"Text","value":" "},
+  {"type":"NameVariable","value":"$_"},
+  {"type":"Text","value":" "},
+  {"type":"Punctuation","value":"}"},
+  {"type":"Text","value":"\n"},
+  {"type":"Name","value":"filtered"},
+  {"type":"Text","value":"\n"}
+]

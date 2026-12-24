@@ -1,0 +1,3 @@
+$a = functionality
+filter Get-Odd { $_ }
+filtered

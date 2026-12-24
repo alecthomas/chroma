@@ -1,0 +1,4 @@
+mov al, character
+mov eax, divisor
+mov ebx, [classes]
+mov byte [byte_count], cl

@@ -51,7 +51,7 @@
           <token type="NameNamespace"/>
         </bygroups>
       </rule>
-      <rule pattern="(function)(\s*)([^\s\(]+)">
+      <rule pattern="(function)(\s+)([^\s\(]+)">
         <bygroups>
           <token type="KeywordDeclaration"/>
           <token type="Text"/>
