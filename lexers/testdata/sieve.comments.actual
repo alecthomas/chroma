@@ -1,0 +1,9 @@
+/* If the spamtest fails for some reason,
+   file the mail into "unsure". */
+if spamtest :value "eq" "0" {
+  fileinto "unsure"; /* one line */ stop; /* another */
+}
+/**
+ * stars ** inside / the comment
+ **/
+keep;
