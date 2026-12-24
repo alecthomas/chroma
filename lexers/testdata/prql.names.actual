@@ -1,0 +1,5 @@
+let recent = (from letters)
+
+from `dir/employees.parquet`
+filter !is_deleted && letter_count > 5
+derive total = `unit price` * quantity

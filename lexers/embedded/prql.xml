@@ -13,7 +13,7 @@
       <rule pattern="^(\s*)(module)(\s*)"><bygroups><token type="TextWhitespace"/><token type="KeywordNamespace"/><token type="TextWhitespace"/></bygroups><push state="imports"/></rule>
       <rule words="bool int int8 int16 int32 int64 int128 float text set" suffix="\b"><token type="KeywordType"/></rule>
       <rule pattern="^prql "><token type="KeywordReserved"/></rule>
-      <rule pattern="let"><token type="KeywordDeclaration"/></rule>
+      <rule pattern="let\b"><token type="KeywordDeclaration"/></rule>
       <rule><include state="keywords"/></rule>
       <rule><include state="expr"/></rule>
       <rule pattern="^[A-Za-z_][a-zA-Z0-9_]*"><token type="Keyword"/></rule>
@@ -41,8 +41,9 @@
       <rule pattern="[^\S\n]+"><token type="Text"/></rule>
       <rule><include state="numbers"/></rule>
       <rule words="-&gt; =&gt; == != &gt;= &lt;= ~= &amp;&amp; || ?? //"><token type="Operator"/></rule>
-      <rule pattern="[-~+/*%=&lt;&gt;&amp;^|.@]"><token type="Operator"/></rule>
+      <rule pattern="[-~+/*%=&lt;&gt;&amp;^|.@!]"><token type="Operator"/></rule>
       <rule pattern="[]{}:(),;[]"><token type="Punctuation"/></rule>
+      <rule pattern="`[^`\n]*`"><token type="NameVariable"/></rule>
       <rule><include state="functions"/></rule>
       <rule pattern="[A-Za-z_][a-zA-Z0-9_]*"><token type="NameVariable"/></rule>
     </state>
