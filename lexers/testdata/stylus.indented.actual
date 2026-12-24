@@ -1,0 +1,36 @@
+// variables
+btn-size = 10px
+$pad = 1.5em
+theme ?= '#feature'
+
+/* a mixin
+ * with a comment */
+border-radius(n)
+  -webkit-border-radius n
+  border-radius n
+
+#feature .box-2
+  width 100%
+  height: 20px
+  color #fff
+  padding $pad -5px
+  background url(http://example.com/a.png) no-repeat
+  border-radius(5px)
+  &:hover
+    opacity .5
+  &::before
+    content "a \"b\""
+  > li:nth-child(2n+1)
+    margin-left (btn-size / 2)
+
+if $pad > 1em
+  body
+    font 14px/1.5 Arial, sans-serif
+
+for num in 1..3
+  .col-{num}
+    width (num * 10)%
+
+@media (max-width: 600px)
+  form
+    display none
