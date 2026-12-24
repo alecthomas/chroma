@@ -1,0 +1,24 @@
+include "llvm/Target/Target.td"
+
+#ifdef SMALL
+defvar NumRegs = 8;
+#else
+defvar NumRegs = 16;
+#endif
+
+class Inst<bits<8> op, string cc = ?> {
+  bits<32> Encoding = ?;
+  let Encoding{31 - 24} = op;
+  bit isBranch = false;
+}
+
+foreach i = 0...7 in
+  def R#i : Register<"r"#i>;
+
+if !gt(NumRegs, 8) then {
+  defset list<Register> HighRegs = {
+    def R8 : Register<"r8">;
+  }
+} else {
+  assert !eq(NumRegs, 8), "unexpected register count";
+}
