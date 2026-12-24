@@ -1,0 +1,4 @@
+actor Main
+  new create(env: Env) =>
+    env.out.print("\a\b\e\f\n\r\t\v\\\0\"")
+    env.out.print("\x41 \u00FE \U10FFFE")

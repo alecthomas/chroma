@@ -10,8 +10,8 @@
         <token type="LiteralString"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="\\&#34;">
-        <token type="LiteralString"/>
+      <rule pattern="\\(?:[abefnrtv\\0&#34;]|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{6})">
+        <token type="LiteralStringEscape"/>
       </rule>
       <rule pattern="[^\\&#34;]+">
         <token type="LiteralString"/>
