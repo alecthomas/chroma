@@ -1,0 +1,10 @@
+require ["date", "relational", "index", "fileinto"];
+
+if anyof(currentdate :is "weekday" "0",
+         currentdate :zone "+0100" :value "lt" "hour" "09") {
+  fileinto "later";
+}
+if allof(date :value "ge" :originalzone "date" "hour" "09",
+         date :index 1 :last :is "received" "year" "2024") {
+  keep;
+}

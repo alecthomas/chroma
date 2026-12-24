@@ -16,13 +16,13 @@
       <rule pattern="(?i)require">
         <token type="KeywordNamespace"/>
       </rule>
-      <rule pattern="(?i)(:)(addresses|all|contains|content|create|copy|comparator|count|days|detail|domain|fcc|flags|from|handle|importance|is|localpart|length|lowerfirst|lower|matches|message|mime|options|over|percent|quotewildcard|raw|regex|specialuse|subject|text|under|upperfirst|upper|value)">
+      <rule pattern="(?i)(:)(addresses|all|contains|content|create|copy|comparator|count|days|detail|domain|fcc|flags|from|handle|importance|index|is|last|localpart|length|lowerfirst|lower|matches|message|mime|options|originalzone|over|percent|quotewildcard|raw|regex|specialuse|subject|text|under|upperfirst|upper|value|zone)">
         <bygroups>
           <token type="NameTag"/>
           <token type="NameTag"/>
         </bygroups>
       </rule>
-      <rule pattern="(?i)(address|addflag|allof|anyof|body|discard|elsif|else|envelope|ereject|exists|false|fileinto|if|hasflag|header|keep|notify_method_capability|notify|not|redirect|reject|removeflag|setflag|size|spamtest|stop|string|true|vacation|virustest)">
+      <rule pattern="(?i)(address|addflag|allof|anyof|body|currentdate|date|discard|elsif|else|envelope|ereject|exists|false|fileinto|if|hasflag|header|keep|notify_method_capability|notify|not|redirect|reject|removeflag|setflag|size|spamtest|stop|string|true|vacation|virustest)">
         <token type="NameBuiltin"/>
       </rule>
       <rule pattern="(?i)set">
