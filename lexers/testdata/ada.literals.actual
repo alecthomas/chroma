@@ -1,0 +1,14 @@
+procedure Literals is
+   Mask    : constant := 16#FFFF_0000#;
+   Bits    : constant := 2#1010_0101#;
+   Big     : constant := 16#F.FF#E+2;
+   Small   : constant := 1.5E-3;
+   Million : Integer := 1E6;
+   Quote   : Character := ''';
+   Letter  : Character := 'a';
+begin
+   for I in 1..3 loop
+      Put (Integer'Image (I) & ',' & Character'Val (65));
+   end loop;
+   Put (Line (1)'Length);
+end Literals;
