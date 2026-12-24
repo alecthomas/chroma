@@ -16,6 +16,13 @@
         </bygroups>
         <push state="args"/>
       </rule>
+      <rule pattern="(@)(\w+)(@)">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="NameVariable"/>
+          <token type="Operator"/>
+        </bygroups>
+      </rule>
       <rule pattern="\n">
         <token type="Text"/>
       </rule>
