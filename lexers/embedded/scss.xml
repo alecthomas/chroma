@@ -250,6 +250,15 @@
         <token type="Keyword"/>
         <push state="selector"/>
       </rule>
+      <rule pattern="([\w-]+)(\.)(\$[\w-]*\w)([ \t]*:)">
+        <bygroups>
+          <token type="NameNamespace"/>
+          <token type="Operator"/>
+          <token type="NameVariable"/>
+          <token type="Operator"/>
+        </bygroups>
+        <push state="value"/>
+      </rule>
       <rule pattern="(\$[\w-]*\w)([ \t]*:)">
         <bygroups>
           <token type="NameVariable"/>

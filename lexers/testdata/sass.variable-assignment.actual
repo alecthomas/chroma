@@ -1,0 +1,11 @@
+@use "config"
+
+$primary-color: red
+$font_size-lg: 2em
+config.$primary-color: green
+config.$gap : 1px
+
+.a
+  $local-gap: 4px
+  config.$size: math.$pi
+  color: config.$primary-color
