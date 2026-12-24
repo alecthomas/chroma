@@ -1,0 +1,8 @@
+/* ARexx */
+x=0 ; y=0 ; fil#=0
+IF RC~=0 THEN EXIT 20
+IF ~Open(fh, 'a;b', 'READ') THEN EXIT 10
+IF Right(dir,1)~=='/' THEN dir=dir || '/'
+DO key# = 1 TO 3; SAY key#; END
+$cost = @rate + total!
+done?: RETURN
