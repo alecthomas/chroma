@@ -1,0 +1,22 @@
+[
+  {"type":"NameLabel","value":"load_level"},
+  {"type":"Punctuation","value":":"},
+  {"type":"TextWhitespace","value":"\n  "},
+  {"type":"Keyword","value":"ld"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Keyword","value":"a"},
+  {"type":"Punctuation","value":","},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Punctuation","value":"["},
+  {"type":"Name","value":"bank_id"},
+  {"type":"Punctuation","value":"]"},
+  {"type":"TextWhitespace","value":"\n  "},
+  {"type":"Keyword","value":"call"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Name","value":"fortress"},
+  {"type":"TextWhitespace","value":"\n  "},
+  {"type":"NameBuiltin","value":"db"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralNumberInteger","value":"5"},
+  {"type":"TextWhitespace","value":"\n"}
+]

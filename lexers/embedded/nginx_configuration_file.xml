@@ -52,7 +52,7 @@
       <rule pattern="#.*(?:\n|$)">
         <token type="CommentSingle"/>
       </rule>
-      <rule words="on off">
+      <rule words="on off" suffix="(?=[\s;])">
         <token type="NameConstant"/>
       </rule>
       <rule pattern="\$[^\s;#()]+">

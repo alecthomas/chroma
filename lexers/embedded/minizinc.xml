@@ -41,13 +41,13 @@
       <rule words="array_intersect index_set_2of3 index_set_1of3 index_set_3of3 index_set_1of2 index_set_2of2 array_union show_float dom_array int2float set2array index_set dom_size lb_array is_fixed ub_array bool2int show_int array4d array2d array1d array5d array6d array3d product length assert concat trace acosh round abort log10 floor sinh tanh atan sqrt asin show log2 card ceil cosh join pow cos max log exp dom sin abs fix sum tan min lb ln ub" prefix="\b" suffix="\b">
         <token type="NameBuiltin"/>
       </rule>
-      <rule words="not &lt;-&gt; -&gt; &lt;- \/ xor /\">
+      <rule pattern="(?:not|xor)\b|&lt;-&gt;|-&gt;|&lt;-|\\/|/\\">
         <token type="Operator"/>
       </rule>
       <rule words="&lt; &gt; &lt;= &gt;= == = !=">
         <token type="Operator"/>
       </rule>
-      <rule words="+ - * / div mod">
+      <rule pattern="(?:div|mod)\b|[-+*/]">
         <token type="Operator"/>
       </rule>
       <rule words="intersect superset symdiff subset union diff in" prefix="\b" suffix="\b">

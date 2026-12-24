@@ -1,0 +1,14 @@
+[
+  {"type":"Name","value":"errors"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Operator","value":":="},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Name","value":"signals"},
+  {"type":"Punctuation","value":";"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"NameException","value":"error"},
+  {"type":"Punctuation","value":"("},
+  {"type":"LiteralString","value":"\"a\""},
+  {"type":"Punctuation","value":");"},
+  {"type":"TextWhitespace","value":"\n"}
+]

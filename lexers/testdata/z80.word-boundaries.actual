@@ -1,0 +1,4 @@
+  ld hl, address
+  jp incoming
+  call print
+  jr nz, zero

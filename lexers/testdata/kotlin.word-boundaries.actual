@@ -1,0 +1,5 @@
+class Box<in T, inner, outer> {
+    fun check(items: List<T>, input: Boolean) {
+        if (!isEmpty() && !input && x !in items && x !is String) return
+    }
+}

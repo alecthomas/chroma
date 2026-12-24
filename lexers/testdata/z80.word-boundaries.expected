@@ -1,0 +1,16 @@
+[
+  {"type":"Text","value":"  "},
+  {"type":"Keyword","value":"ld"},
+  {"type":"Text","value":" hl"},
+  {"type":"Punctuation","value":","},
+  {"type":"Text","value":" address\n  "},
+  {"type":"Keyword","value":"jp"},
+  {"type":"Text","value":" incoming\n  "},
+  {"type":"Keyword","value":"call"},
+  {"type":"Text","value":" print\n  "},
+  {"type":"Keyword","value":"jr"},
+  {"type":"Text","value":" "},
+  {"type":"Keyword","value":"nz"},
+  {"type":"Punctuation","value":","},
+  {"type":"Text","value":" zero\n"}
+]

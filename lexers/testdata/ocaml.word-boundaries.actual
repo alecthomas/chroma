@@ -1,0 +1,2 @@
+let falsey = true_value && true || false
+let f () = []

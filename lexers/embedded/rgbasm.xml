@@ -188,7 +188,7 @@
         <token type="NameVariableMagic"/>
       </rule>
       <!-- Built-in statements -->
-      <rule words="align assert bank break charmap db dl ds dw elif else endc endl endm endr endsection endu export fail fatal for fragment hram if incbin include load macro newcharmap nextu oam popc popo pops println print purge pushc pusho pushs redef rept rom0 romx rsreset rsset section setcharmap shift sram static_assert union vram warn wram0 wramx" prefix="\b">
+      <rule words="align assert bank break charmap db dl ds dw elif else endc endl endm endr endsection endu export fail fatal for fragment hram if incbin include load macro newcharmap nextu oam popc popo pops println print purge pushc pusho pushs redef rept rom0 romx rsreset rsset section setcharmap shift sram static_assert union vram warn wram0 wramx" prefix="\b" suffix="\b">
         <token type="NameBuiltin"/>
       </rule>
       <!-- Integer functions -->
@@ -204,7 +204,7 @@
         <token type="NameFunction"/>
       </rule>
       <!-- Other functions, excluding some that are the same as built-ins (BANK and SECTION) -->
-      <rule words="def isconst sizeof startof" prefix="\b">
+      <rule words="def isconst sizeof startof" prefix="\b" suffix="\b">
         <token type="NameFunction"/>
       </rule>
       <!-- Opcodes -->

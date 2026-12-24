@@ -30,7 +30,7 @@
       <rule pattern="\s+">
         <token type="Text"/>
       </rule>
-      <rule words="false true () []">
+      <rule pattern="(?:false|true)\b|\(\)|\[\]">
         <token type="NameBuiltinPseudo"/>
       </rule>
       <rule pattern="\b([A-Z][\w\&#39;]*)(?=\s*\.)">

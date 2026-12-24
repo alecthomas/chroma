@@ -1,0 +1,6 @@
+server {
+  gzip on;
+  root office;
+  index online.html off.html;
+  access_log off;
+}

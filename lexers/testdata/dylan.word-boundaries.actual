@@ -1,0 +1,2 @@
+errors := signals;
+error("a");

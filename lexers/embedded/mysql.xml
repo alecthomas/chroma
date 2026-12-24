@@ -99,7 +99,7 @@
       <rule words="auto_increment engine charset tables" prefix="\b" suffix="\b">
         <token type="KeywordPseudo"/>
       </rule>
-      <rule words="true false null">
+      <rule words="true false null" suffix="\b">
         <token type="NameConstant"/>
       </rule>
       <rule pattern="([a-z_]\w*)(\s*)(\()">

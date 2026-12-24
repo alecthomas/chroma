@@ -1,0 +1,1 @@
+Definition f := if true_or_x then falsehood else false.

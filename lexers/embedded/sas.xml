@@ -137,7 +137,7 @@
       </rule>
     </state>
     <state name="special">
-      <rule words="null missing _all_ _automatic_ _character_ _n_ _infile_ _name_ _null_ _numeric_ _user_ _webout_">
+      <rule words="null missing _all_ _automatic_ _character_ _n_ _infile_ _name_ _null_ _numeric_ _user_ _webout_" suffix="\b">
         <token type="KeywordConstant"/>
       </rule>
     </state>

@@ -1,0 +1,21 @@
+[
+  {"type":"KeywordNamespace","value":"Definition"},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"f"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":":="},
+  {"type":"Text","value":" "},
+  {"type":"Keyword","value":"if"},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"true_or_x"},
+  {"type":"Text","value":" "},
+  {"type":"Keyword","value":"then"},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"falsehood"},
+  {"type":"Text","value":" "},
+  {"type":"Keyword","value":"else"},
+  {"type":"Text","value":" "},
+  {"type":"NameBuiltinPseudo","value":"false"},
+  {"type":"Operator","value":"."},
+  {"type":"Text","value":"\n"}
+]

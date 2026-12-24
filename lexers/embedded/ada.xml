@@ -12,7 +12,7 @@
   </config>
   <rules>
     <state name="end">
-      <rule words="if case record loop select">
+      <rule words="if case record loop select" suffix="\b">
         <token type="KeywordReserved"/>
       </rule>
       <rule pattern="&#34;[^&#34;]+&#34;|[\w.]+">
@@ -90,7 +90,7 @@
         <token type="Punctuation"/>
         <push state="formal_part"/>
       </rule>
-      <rule words="with and use">
+      <rule words="with and use" suffix="\b">
         <token type="KeywordReserved"/>
       </rule>
       <rule pattern="array\b">
@@ -140,13 +140,13 @@
       </rule>
     </state>
     <state name="package">
-      <rule pattern="body">
+      <rule pattern="body\b">
         <token type="KeywordDeclaration"/>
       </rule>
       <rule pattern="is\s+new|renames">
         <token type="KeywordReserved"/>
       </rule>
-      <rule pattern="is">
+      <rule pattern="is\b">
         <token type="KeywordReserved"/>
         <pop depth="1"/>
       </rule>
@@ -192,7 +192,7 @@
       <rule pattern="[^\S\n]+">
         <token type="Text"/>
       </rule>
-      <rule words="function procedure entry">
+      <rule words="function procedure entry" suffix="\b">
         <token type="KeywordDeclaration"/>
         <push state="subprogram"/>
       </rule>
@@ -204,7 +204,7 @@
         </bygroups>
         <push state="type_def"/>
       </rule>
-      <rule words="task protected">
+      <rule words="task protected" suffix="\b">
         <token type="KeywordDeclaration"/>
       </rule>
       <rule pattern="(subtype)(\s+)">
@@ -236,10 +236,10 @@
       <rule pattern="(and(\s+then)?|in|mod|not|or(\s+else)|rem)\b">
         <token type="OperatorWord"/>
       </rule>
-      <rule words="generic private">
+      <rule words="generic private" suffix="\b">
         <token type="KeywordDeclaration"/>
       </rule>
-      <rule pattern="package">
+      <rule pattern="package\b">
         <token type="KeywordDeclaration"/>
         <push state="package"/>
       </rule>
