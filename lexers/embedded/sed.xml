@@ -20,7 +20,7 @@
       <rule pattern="[0-9]+">
         <token type="LiteralNumberInteger" />
       </rule>
-      <rule pattern="\$">
+      <rule pattern="\$|[~+](?=[0-9])">
         <token type="Operator" />
       </rule>
       <rule pattern="[{};,!]">
@@ -47,19 +47,21 @@
           <token type="LiteralNumberInteger" />
         </bygroups>
       </rule>
-      <rule pattern="(/)((?:(?:\\[^\n]|[^\\])*?\\\n)*?(?:\\.|[^\\])*?)(/)">
+      <rule pattern="(/)((?:(?:\\[^\n]|[^\\])*?\\\n)*?(?:\\.|[^\\])*?)(/)([IM]*)">
         <bygroups>
           <token type="Punctuation" />
           <token type="LiteralStringRegex" />
           <token type="Punctuation" />
+          <token type="Keyword" />
         </bygroups>
       </rule>
-      <rule pattern="(\\)(.)((?:(?:\\[^\n]|[^\\])*?\\\n)*?(?:\\.|[^\\])*?)(\2)">
+      <rule pattern="(\\)(.)((?:(?:\\[^\n]|[^\\])*?\\\n)*?(?:\\.|[^\\])*?)(\2)([IM]*)">
         <bygroups>
           <token type="Punctuation" />
           <token type="Punctuation" />
           <token type="LiteralStringRegex" />
           <token type="Punctuation" />
+          <token type="Keyword" />
         </bygroups>
       </rule>
       <rule
