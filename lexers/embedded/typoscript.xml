@@ -136,11 +136,18 @@
       </rule>
     </state>
     <state name="other">
-      <rule pattern="[\w&#34;\-!/&amp;;]+">
+      <rule pattern="[\w&#34;&#39;\-!/&amp;;?$@~^`]+">
         <token type="Text"/>
       </rule>
     </state>
     <state name="keywords">
+      <rule pattern="(@import)([ \t]+)(&#39;[^&#39;\n]*&#39;|&#34;[^&#34;\n]*&#34;)">
+        <bygroups>
+          <token type="Keyword"/>
+          <token type="Text"/>
+          <token type="LiteralString"/>
+        </bygroups>
+      </rule>
       <rule pattern="(\[)(?i)(browser|compatVersion|dayofmonth|dayofweek|dayofyear|device|ELSE|END|GLOBAL|globalString|globalVar|hostname|hour|IP|language|loginUser|loginuser|minute|month|page|PIDinRootline|PIDupinRootline|system|treeLevel|useragent|userFunc|usergroup|version)([^\]]*)(\])">
         <bygroups>
           <token type="LiteralStringSymbol"/>
