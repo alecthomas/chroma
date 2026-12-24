@@ -1,0 +1,3 @@
+Dim count As Integer? = Nothing
+Dim length = customer?.Name?.Length
+Dim first = customers?(0)
