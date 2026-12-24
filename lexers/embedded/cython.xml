@@ -203,7 +203,7 @@
       </rule>
     </state>
     <state name="keywords">
-      <rule words="continue ctypedef except? include finally global return lambda assert except print nogil while fused yield break raise exec else elif pass with gil for try del by as if" suffix="\b">
+      <rule words="continue ctypedef except? include finally global return lambda assert except print nogil while fused yield break raise exec else elif pass with gil for try del by as if" suffix="(?!\w)">
         <token type="Keyword"/>
       </rule>
       <rule words="DEF IF ELIF ELSE" suffix="\b">

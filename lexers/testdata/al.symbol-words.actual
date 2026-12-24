@@ -1,0 +1,3 @@
+total := price * count + tax - discount / 2;
+if total >= 100 then
+    if a < b then exit;

@@ -1,0 +1,8 @@
+[
+  {"type":"Keyword","value":"write-quit!"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Text","value":"file"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"Keyword","value":"quit!"},
+  {"type":"TextWhitespace","value":"\n"}
+]

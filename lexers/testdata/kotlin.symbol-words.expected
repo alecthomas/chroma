@@ -1,0 +1,14 @@
+[
+  {"type":"Keyword","value":"val"},
+  {"type":"Text","value":" "},
+  {"type":"NameProperty","value":"name"},
+  {"type":"Text","value":" "},
+  {"type":"Punctuation","value":"="},
+  {"type":"Text","value":" "},
+  {"type":"Keyword","value":"value"},
+  {"type":"Text","value":" "},
+  {"type":"Keyword","value":"as?"},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"String"},
+  {"type":"Text","value":"\n"}
+]
