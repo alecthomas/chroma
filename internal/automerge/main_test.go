@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"strings"
 	"testing"
@@ -147,6 +148,42 @@ func TestReviewGoTests(t *testing.T) {
 			_, actual, err := fakePullRequest(test.head).review(t.Context(), test.files)
 			assert.NoError(t, err)
 			assert.Equal(t, test.expected, actual)
+		})
+	}
+}
+
+func TestMergeFirst(t *testing.T) {
+	tests := []struct {
+		name      string
+		mergeable map[string]bool
+		attempted []string
+	}{
+		{
+			name:      "StopsAfterFirstMerge",
+			mergeable: map[string]bool{"1": true, "2": true, "3": true},
+			attempted: []string{"1"},
+		},
+		{
+			name:      "SkipsUnmergeable",
+			mergeable: map[string]bool{"2": true, "3": true},
+			attempted: []string{"1", "2"},
+		},
+		{
+			name:      "NoneMergeable",
+			attempted: []string{"1", "2", "3"},
+		},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			var attempted []string
+			mergeFirst(t.Context(), []*pullRequest{{number: "1"}, {number: "2"}, {number: "3"}}, func(pr *pullRequest, _ context.Context) error {
+				attempted = append(attempted, pr.number)
+				if !test.mergeable[pr.number] {
+					return errors.New("not mergeable")
+				}
+				return nil
+			})
+			assert.Equal(t, test.attempted, attempted)
 		})
 	}
 }

@@ -1,5 +1,5 @@
-// Command automerge approves CI and enables auto-merge for pull requests that
-// only change lexer rules, style entries or lexer test data.
+// Command automerge approves CI for pull requests that only change lexer rules,
+// style entries or lexer test data, and merges at most one of them per run.
 package main
 
 import (
@@ -25,6 +25,10 @@ import (
 const (
 	bot           = "github-actions[bot]"
 	goTestsMarker = "<!-- auto-merge:go-tests -->"
+	queuedMarker  = "<!-- auto-merge:queued -->"
+	queuedComment = "This PR is eligible to be merged automatically once CI passes. " +
+		"Only one PR like this is merged per day, oldest first, so it may take a while. " +
+		"If you have several changes to merge, combine them into a single PR."
 )
 
 var (
@@ -34,42 +38,130 @@ var (
 )
 
 type pullRequest struct {
-	repo      string
-	number    string
-	head      string
-	mergeBase string
-	content   func(ctx context.Context, path, ref string) (string, error)
+	repo         string
+	number       string
+	base         string
+	head         string
+	changedFiles int
+	mergeBase    string
+	content      func(ctx context.Context, path, ref string) (string, error)
+}
+
+func newPullRequest(repo, number, base, head string, changedFiles int) *pullRequest {
+	pr := &pullRequest{repo: repo, number: number, base: base, head: head, changedFiles: changedFiles}
+	pr.content = pr.fetchContent
+	return pr
 }
 
 func main() {
 	log.SetFlags(0)
 	log.SetPrefix("automerge: ")
+	if len(os.Args) != 2 {
+		log.Fatal("usage: automerge approve|merge")
+	}
 	ctx := context.Background()
+	var err error
+	switch os.Args[1] {
+	case "approve":
+		err = approve(ctx)
+	case "merge":
+		err = merge(ctx)
+	default:
+		err = fmt.Errorf("unknown command %q", os.Args[1])
+	}
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+func approve(ctx context.Context) error {
 	changedFiles, err := strconv.Atoi(mustEnv("CHANGED_FILES"))
 	if err != nil {
-		log.Fatalf("CHANGED_FILES: %s", err)
+		return fmt.Errorf("CHANGED_FILES: %w", err)
 	}
-	pr := &pullRequest{repo: mustEnv("REPO"), number: mustEnv("PR"), head: mustEnv("HEAD_SHA")}
-	pr.content = pr.fetchContent
-
-	reasons, err := pr.ineligibleReasons(ctx, mustEnv("BASE_SHA"), changedFiles)
+	pr := newPullRequest(mustEnv("REPO"), mustEnv("PR"), mustEnv("BASE_SHA"), mustEnv("HEAD_SHA"), changedFiles)
+	reasons, err := pr.ineligibleReasons(ctx)
 	if err != nil {
-		pr.disableAutoMerge(ctx)
-		log.Fatal(err)
+		return err
 	}
 	if len(reasons) > 0 {
 		fmt.Printf("Not eligible: %s\n", strings.Join(reasons, "; "))
-		pr.disableAutoMerge(ctx)
-		return
+		return nil
 	}
 
-	fmt.Println("Eligible: approving CI and enabling auto-merge")
+	fmt.Println("Eligible: approving CI and queueing for the daily merge")
 	if err := pr.approveCIRuns(ctx); err != nil {
-		log.Fatal(err)
+		return err
 	}
-	if _, err := gh(ctx, "pr", "merge", pr.number, "--repo", pr.repo, "--auto", "--squash", "--match-head-commit", pr.head); err != nil {
-		log.Fatal(err)
+	return pr.commentOnce(ctx, queuedMarker, queuedComment)
+}
+
+func merge(ctx context.Context) error {
+	prs, err := openPullRequests(ctx, mustEnv("REPO"))
+	if err != nil {
+		return err
 	}
+	mergeFirst(ctx, prs, (*pullRequest).merge)
+	return nil
+}
+
+// mergeFirst merges at most one pull request, skipping any that cannot be merged.
+func mergeFirst(ctx context.Context, prs []*pullRequest, merge func(*pullRequest, context.Context) error) {
+	for _, pr := range prs {
+		if err := merge(pr, ctx); err != nil {
+			fmt.Printf("Skipping #%s: %s\n", pr.number, err)
+			continue
+		}
+		fmt.Printf("Merged #%s\n", pr.number)
+		return
+	}
+	fmt.Println("Nothing to merge")
+}
+
+// openPullRequests returns non-draft pull requests against master, oldest first.
+func openPullRequests(ctx context.Context, repo string) ([]*pullRequest, error) {
+	out, err := gh(ctx, "pr", "list", "--repo", repo, "--base", "master", "--limit", "1000",
+		"--search", "draft:false sort:created-asc", "--json", "number,baseRefOid,headRefOid,changedFiles")
+	if err != nil {
+		return nil, err
+	}
+	var listed []struct {
+		Number       int    `json:"number"`
+		BaseRefOid   string `json:"baseRefOid"`
+		HeadRefOid   string `json:"headRefOid"`
+		ChangedFiles int    `json:"changedFiles"`
+	}
+	if err := json.Unmarshal([]byte(out), &listed); err != nil {
+		return nil, fmt.Errorf("decoding pull requests: %w", err)
+	}
+	prs := make([]*pullRequest, 0, len(listed))
+	for _, pr := range listed {
+		prs = append(prs, newPullRequest(repo, strconv.Itoa(pr.Number), pr.BaseRefOid, pr.HeadRefOid, pr.ChangedFiles))
+	}
+	return prs, nil
+}
+
+func (pr *pullRequest) merge(ctx context.Context) error {
+	queued, err := pr.hasComment(ctx, queuedMarker)
+	if err != nil {
+		return err
+	}
+	if !queued {
+		return errors.New("not queued")
+	}
+	// The queued comment outlives later pushes, so the current head must be checked again.
+	reasons, err := pr.ineligibleReasons(ctx)
+	if err != nil {
+		return err
+	}
+	if len(reasons) > 0 {
+		return fmt.Errorf("not eligible: %s", strings.Join(reasons, "; "))
+	}
+	if _, err := gh(ctx, "pr", "checks", pr.number, "--repo", pr.repo, "--required"); err != nil {
+		return fmt.Errorf("CI has not passed: %w", err)
+	}
+	_, err = gh(ctx, "pr", "merge", pr.number, "--repo", pr.repo, "--squash", "--match-head-commit", pr.head)
+	return err
 }
 
 func mustEnv(name string) string {
@@ -99,8 +191,8 @@ func (pr *pullRequest) fetchContent(ctx context.Context, path, ref string) (stri
 	return gh(ctx, "api", "-H", "Accept: application/vnd.github.raw", endpoint)
 }
 
-func (pr *pullRequest) ineligibleReasons(ctx context.Context, baseSHA string, changedFiles int) ([]string, error) {
-	mergeBase, err := gh(ctx, "api", fmt.Sprintf("repos/%s/compare/%s...%s", pr.repo, baseSHA, pr.head), "--jq", ".merge_base_commit.sha")
+func (pr *pullRequest) ineligibleReasons(ctx context.Context) ([]string, error) {
+	mergeBase, err := gh(ctx, "api", fmt.Sprintf("repos/%s/compare/%s...%s", pr.repo, pr.base, pr.head), "--jq", ".merge_base_commit.sha")
 	if err != nil {
 		return nil, err
 	}
@@ -111,8 +203,8 @@ func (pr *pullRequest) ineligibleReasons(ctx context.Context, baseSHA string, ch
 		return nil, err
 	}
 	// The files API silently truncates at 3000 entries.
-	if len(files) != changedFiles {
-		return []string{fmt.Sprintf("only %d of %d changed files could be listed", len(files), changedFiles)}, nil
+	if len(files) != pr.changedFiles {
+		return []string{fmt.Sprintf("only %d of %d changed files could be listed", len(files), pr.changedFiles)}, nil
 	}
 	reasons, goTests, err := pr.review(ctx, files)
 	if err != nil {
@@ -233,38 +325,32 @@ func metadata(kind, content string) (string, error) {
 }
 
 func (pr *pullRequest) commentOnGoTests(ctx context.Context, paths []string) error {
-	jq := fmt.Sprintf(".[] | select(.user.login == %q) | .body", bot)
-	comments, err := gh(ctx, "api", "--paginate", fmt.Sprintf("repos/%s/issues/%s/comments", pr.repo, pr.number), "--jq", jq)
-	if err != nil {
-		return err
-	}
-	if strings.Contains(comments, goTestsMarker) {
-		return nil
-	}
 	body := &strings.Builder{}
-	body.WriteString(goTestsMarker + "\n" +
-		"If the lexer change is syntax only, test it with the data-driven `lexers/testdata` files, not Go tests. " +
+	body.WriteString("If the lexer change is syntax only, test it with the data-driven `lexers/testdata` files, not Go tests. " +
 		"Add a `.actual` input, generate its `.expected` output with " +
 		"`RECORD=true go test ./lexers`, and remove the changes to:\n\n")
 	for _, path := range paths {
 		fmt.Fprintf(body, "- `%s`\n", path)
 	}
-	_, err = gh(ctx, "pr", "comment", pr.number, "--repo", pr.repo, "--body", body.String())
+	return pr.commentOnce(ctx, goTestsMarker, body.String())
+}
+
+func (pr *pullRequest) commentOnce(ctx context.Context, marker, body string) error {
+	exists, err := pr.hasComment(ctx, marker)
+	if err != nil || exists {
+		return err
+	}
+	_, err = gh(ctx, "pr", "comment", pr.number, "--repo", pr.repo, "--body", marker+"\n"+body)
 	return err
 }
 
-func (pr *pullRequest) disableAutoMerge(ctx context.Context) {
-	enabledBy, err := gh(ctx, "api", fmt.Sprintf("repos/%s/pulls/%s", pr.repo, pr.number), "--jq", ".auto_merge.enabled_by.login // empty")
+func (pr *pullRequest) hasComment(ctx context.Context, marker string) (bool, error) {
+	jq := fmt.Sprintf(".[] | select(.user.login == %q) | .body", bot)
+	comments, err := gh(ctx, "api", "--paginate", fmt.Sprintf("repos/%s/issues/%s/comments", pr.repo, pr.number), "--jq", jq)
 	if err != nil {
-		log.Printf("checking auto-merge: %s", err)
-		return
+		return false, err
 	}
-	if strings.TrimSpace(enabledBy) != bot {
-		return
-	}
-	if _, err := gh(ctx, "pr", "merge", pr.number, "--repo", pr.repo, "--disable-auto"); err != nil {
-		log.Printf("disabling auto-merge: %s", err)
-	}
+	return strings.Contains(comments, marker), nil
 }
 
 func (pr *pullRequest) approveCIRuns(ctx context.Context) error {
