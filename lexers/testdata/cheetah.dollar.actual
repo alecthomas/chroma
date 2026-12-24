@@ -1,0 +1,12 @@
+#set $total = 0
+#for $item in $items
+  $item.name: ${item.price * $rate}
+  #set $total = $total + $item.price
+#end for
+#if $total > 5 and $user['name'] != "a $b"
+  Hello $user
+#else if $total
+  None
+#end if
+#def row($a, b='x')
+#end def

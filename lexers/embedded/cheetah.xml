@@ -27,20 +27,20 @@
       <rule pattern="(#[a-zA-Z]+)([^#\n]*)(#|$)">
         <bygroups>
           <token type="CommentPreproc"/>
-          <using lexer="Python"/>
+          <usingself state="python"/>
           <token type="CommentPreproc"/>
         </bygroups>
       </rule>
       <rule pattern="(\$)([a-zA-Z_][\w.]*\w)">
         <bygroups>
           <token type="CommentPreproc"/>
-          <using lexer="Python"/>
+          <usingself state="python"/>
         </bygroups>
       </rule>
       <rule pattern="(\$\{!?)(.*?)(\})(?s)">
         <bygroups>
           <token type="CommentPreproc"/>
-          <using lexer="Python"/>
+          <usingself state="python"/>
           <token type="CommentPreproc"/>
         </bygroups>
       </rule>
@@ -49,6 +49,17 @@
       </rule>
       <rule pattern="\s+">
         <token type="Text"/>
+      </rule>
+    </state>
+    <state name="python">
+      <rule pattern="\$">
+        <token type="CommentPreproc"/>
+      </rule>
+      <rule pattern="(?:&#34;(?:\\.|[^&#34;\\\n])*&#34;|&#39;(?:\\.|[^&#39;\\\n])*&#39;|[^$&#34;&#39;])+">
+        <using lexer="Python"/>
+      </rule>
+      <rule pattern="[&#34;&#39;]">
+        <using lexer="Python"/>
       </rule>
     </state>
   </rules>
