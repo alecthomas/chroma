@@ -123,7 +123,7 @@
       <rule pattern="&amp;O[0-7]+([SILDFR]|US|UI|UL)?">
         <token type="LiteralNumberInteger"/>
       </rule>
-      <rule pattern="&amp;=|[*]=|/=|\\=|\^=|\+=|-=|&lt;&lt;=|&gt;&gt;=|&lt;&lt;|&gt;&gt;|:=|&lt;=|&gt;=|&lt;&gt;|[-&amp;*/\\^+=&lt;&gt;\[\]]">
+      <rule pattern="&amp;=|[*]=|/=|\\=|\^=|\+=|-=|&lt;&lt;=|&gt;&gt;=|&lt;&lt;|&gt;&gt;|:=|&lt;=|&gt;=|&lt;&gt;|[-&amp;*/\\^+=&lt;&gt;\[\]?]">
         <token type="Operator"/>
       </rule>
       <rule pattern="\$&#34;">
