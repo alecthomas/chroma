@@ -359,7 +359,7 @@
         </bygroups>
         <push state="triquot-end" state="triquot-intp"/>
       </rule>
-      <rule pattern="(~[A-Z])(&#34;&#34;&#34;)">
+      <rule pattern="(~[A-Z][A-Z0-9]*)(&#34;&#34;&#34;)">
         <bygroups>
           <token type="LiteralStringOther"/>
           <token type="LiteralStringHeredoc"/>
@@ -373,7 +373,7 @@
         </bygroups>
         <push state="triapos-end" state="triapos-intp"/>
       </rule>
-      <rule pattern="(~[A-Z])(&#39;&#39;&#39;)">
+      <rule pattern="(~[A-Z][A-Z0-9]*)(&#39;&#39;&#39;)">
         <bygroups>
           <token type="LiteralStringOther"/>
           <token type="LiteralStringHeredoc"/>
@@ -384,7 +384,7 @@
         <token type="LiteralStringOther"/>
         <push state="cb-intp"/>
       </rule>
-      <rule pattern="~[A-Z]\{">
+      <rule pattern="~[A-Z][A-Z0-9]*\{">
         <token type="LiteralStringOther"/>
         <push state="cb-no-intp"/>
       </rule>
@@ -392,7 +392,7 @@
         <token type="LiteralStringOther"/>
         <push state="sb-intp"/>
       </rule>
-      <rule pattern="~[A-Z]\[">
+      <rule pattern="~[A-Z][A-Z0-9]*\[">
         <token type="LiteralStringOther"/>
         <push state="sb-no-intp"/>
       </rule>
@@ -400,7 +400,7 @@
         <token type="LiteralStringOther"/>
         <push state="pa-intp"/>
       </rule>
-      <rule pattern="~[A-Z]\(">
+      <rule pattern="~[A-Z][A-Z0-9]*\(">
         <token type="LiteralStringOther"/>
         <push state="pa-no-intp"/>
       </rule>
@@ -408,7 +408,7 @@
         <token type="LiteralStringOther"/>
         <push state="ab-intp"/>
       </rule>
-      <rule pattern="~[A-Z]&lt;">
+      <rule pattern="~[A-Z][A-Z0-9]*&lt;">
         <token type="LiteralStringOther"/>
         <push state="ab-no-intp"/>
       </rule>
@@ -416,7 +416,7 @@
         <token type="LiteralStringOther"/>
         <push state="slas-intp"/>
       </rule>
-      <rule pattern="~[A-Z]/">
+      <rule pattern="~[A-Z][A-Z0-9]*/">
         <token type="LiteralStringOther"/>
         <push state="slas-no-intp"/>
       </rule>
@@ -424,7 +424,7 @@
         <token type="LiteralStringOther"/>
         <push state="pipe-intp"/>
       </rule>
-      <rule pattern="~[A-Z]\|">
+      <rule pattern="~[A-Z][A-Z0-9]*\|">
         <token type="LiteralStringOther"/>
         <push state="pipe-no-intp"/>
       </rule>
@@ -432,7 +432,7 @@
         <token type="LiteralStringOther"/>
         <push state="quot-intp"/>
       </rule>
-      <rule pattern="~[A-Z]&#34;">
+      <rule pattern="~[A-Z][A-Z0-9]*&#34;">
         <token type="LiteralStringOther"/>
         <push state="quot-no-intp"/>
       </rule>
@@ -440,7 +440,7 @@
         <token type="LiteralStringOther"/>
         <push state="apos-intp"/>
       </rule>
-      <rule pattern="~[A-Z]&#39;">
+      <rule pattern="~[A-Z][A-Z0-9]*&#39;">
         <token type="LiteralStringOther"/>
         <push state="apos-no-intp"/>
       </rule>
