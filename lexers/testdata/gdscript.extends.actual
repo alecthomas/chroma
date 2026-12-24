@@ -1,0 +1,5 @@
+extends "res://enemies/enemy.gd"
+
+class Boss extends "enemy.gd".Inner:
+	var speech = """He said "run" and left."""
+	var note = '''It's over'''
