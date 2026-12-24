@@ -44,6 +44,18 @@
       </rule>
     </state>
     <state name="if">
+      <rule pattern="([a-zA-Z_]\w*)(\s*)(\()">
+        <bygroups>
+          <token type="NameFunction"/>
+          <token type="Text"/>
+          <token type="Punctuation"/>
+        </bygroups>
+        <push/>
+      </rule>
+      <rule pattern="\(">
+        <token type="Punctuation"/>
+        <push/>
+      </rule>
       <rule pattern="\)">
         <token type="Punctuation"/>
         <pop depth="1"/>
@@ -95,6 +107,9 @@
       <rule pattern="@[a-zA-Z_]\w*">
         <token type="NameConstant"/>
       </rule>
+      <rule pattern="\$\w+">
+        <token type="NameVariable"/>
+      </rule>
       <rule pattern="\\\n">
         <token type="Text"/>
       </rule>
@@ -129,13 +144,32 @@
         <token type="Keyword"/>
         <push state="fit"/>
       </rule>
-      <rule pattern="(if)(\s*)(\()">
+      <rule pattern="(if|while)(\s*)(\()">
         <bygroups>
           <token type="Keyword"/>
           <token type="Text"/>
           <token type="Punctuation"/>
         </bygroups>
         <push state="if"/>
+      </rule>
+      <rule pattern="(do|array|stats)\b">
+        <token type="Keyword"/>
+        <push state="genericargs"/>
+      </rule>
+      <rule pattern="[{}]">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="(\$[a-zA-Z_]\w*)(\s*)(&lt;&lt;)(\s*)(\w+)(\s*?\n)([\s\S]*?)(^\5\b)">
+        <bygroups>
+          <token type="NameVariable"/>
+          <token type="Text"/>
+          <token type="Operator"/>
+          <token type="Text"/>
+          <token type="LiteralStringDelimiter"/>
+          <token type="Text"/>
+          <token type="LiteralStringHeredoc"/>
+          <token type="LiteralStringDelimiter"/>
+        </bygroups>
       </rule>
       <rule pattern="else\b">
         <token type="Keyword"/>
@@ -158,7 +192,7 @@
       </rule>
       <rule pattern="show\b|sho\b|sh\b|unset\b|unse\b|uns\b">
         <token type="Keyword"/>
-        <push state="noargs" state="optionarg"/>
+        <push state="genericargs" state="optionarg"/>
       </rule>
       <rule pattern="lower\b|lowe\b|low\b|raise\b|rais\b|rai\b|ra\b|call\b|cal\b|ca\b|cd\b|clear\b|clea\b|cle\b|cl\b|help\b|hel\b|he\b|h\b|\?\b|history\b|histor\b|histo\b|hist\b|his\b|hi\b|load\b|loa\b|lo\b|l\b|print\b|prin\b|pri\b|pr\b|pwd\b|reread\b|rerea\b|rere\b|rer\b|re\b|reset\b|rese\b|res\b|screendump\b|screendum\b|screendu\b|screend\b|screen\b|scree\b|scre\b|scr\b|shell\b|shel\b|she\b|system\b|syste\b|syst\b|sys\b|sy\b|update\b|updat\b|upda\b|upd\b|up\b">
         <token type="Keyword"/>
@@ -167,6 +201,13 @@
       <rule pattern="pwd\b|reread\b|rerea\b|rere\b|rer\b|re\b|reset\b|rese\b|res\b|screendump\b|screendum\b|screendu\b|screend\b|screen\b|scree\b|scre\b|scr\b|shell\b|shel\b|she\b|test\b">
         <token type="Keyword"/>
         <push state="noargs"/>
+      </rule>
+      <rule pattern="([a-zA-Z_]\w*)(\[)">
+        <bygroups>
+          <token type="NameVariable"/>
+          <token type="Punctuation"/>
+        </bygroups>
+        <push state="genericargs"/>
       </rule>
       <rule pattern="([a-zA-Z_]\w*)(\s*)(=)">
         <bygroups>

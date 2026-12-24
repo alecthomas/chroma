@@ -1,0 +1,19 @@
+$scores << EOD
+1 20
+2 35
+EOD
+
+if (exists("n") && (n > 1)) {
+  plot $scores using 1:($2 * 2) with lines
+} else {
+  do for [i = 1:5] {
+    print i
+  }
+}
+
+while (abs(x) > 1) { x = x / 2 }
+
+array A[3] = [1, 2, 3]
+A[1] = 5
+stats $scores using 2 nooutput
+unset label 1
