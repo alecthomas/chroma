@@ -1,0 +1,8 @@
+# Macro lines start with a dollar sign.
+$say $(name) has $(count) points
+$give @s minecraft:stone $(count)
+$data modify storage example:data title set value "Hello $(name), $5"
+
+# Typed arrays
+data modify storage example:data list set value [I; 1, -2, 3]
+data merge entity @s {UUID:[I;1,2,3,4],Bytes:[B;1b,0b],Longs:[L;5L]}
