@@ -1,0 +1,27 @@
+"Issue #5"
+"# #{title} ##{id} #"
+'C#'
+:"room #1"
+:'room #1'
+~s(color: #fff; id: ##{id})
+~s{#}
+~w[#a #b]
+~s<#a>
+~s|#a|
+~s/#a/
+~s"#a"
+~s'#a'
+~r/^#\d+ #{name}/
+"""
+# Title #{title}
+"""
+'''
+# Title
+'''
+~s"""
+# Title #{title}
+"""
+~s'''
+# Title
+'''
+"\##{id}" # comment
