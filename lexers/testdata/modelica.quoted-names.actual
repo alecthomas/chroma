@@ -1,0 +1,8 @@
+package Digital
+  type Logic = enumeration('U' "Uninitialized", '0' "Zero", '1' "One");
+  function 'and'
+    input Logic a;
+  end 'and';
+  Real 'H2O mass'(unit="kg") = 1.5;
+  Real 'it\'s';
+end Digital;
