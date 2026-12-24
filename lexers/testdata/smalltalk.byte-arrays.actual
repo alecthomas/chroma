@@ -1,0 +1,4 @@
+bytes := #[1 2 255].
+bytes size printNl.
+mixed := #(1 #[16 32] #name 'text').
+#[] isEmpty.

@@ -100,6 +100,14 @@
         <token type="LiteralStringChar"/>
         <push state="afterobject"/>
       </rule>
+      <rule pattern="(#\[)([\d\s]*)(\])">
+        <bygroups>
+          <token type="LiteralStringSymbol"/>
+          <token type="LiteralNumber"/>
+          <token type="LiteralStringSymbol"/>
+        </bygroups>
+        <push state="afterobject"/>
+      </rule>
       <rule pattern="#\(">
         <token type="LiteralStringSymbol"/>
         <push state="parenth"/>
@@ -149,6 +157,13 @@
       </rule>
     </state>
     <state name="_parenth_helper">
+      <rule pattern="(#\[)([\d\s]*)(\])">
+        <bygroups>
+          <token type="LiteralStringSymbol"/>
+          <token type="LiteralNumber"/>
+          <token type="LiteralStringSymbol"/>
+        </bygroups>
+      </rule>
       <rule>
         <include state="whitespaces"/>
       </rule>
