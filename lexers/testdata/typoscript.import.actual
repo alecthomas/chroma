@@ -1,0 +1,7 @@
+@import 'EXT:my_extension/Configuration/TypoScript/setup.typoscript'
+@import "EXT:other/setup.typoscript"
+page.10 = TEXT
+page.10.value = It's here, isn't it?
+[request.getQueryParams()['id'] == 5 && like(page["title"], "a")]
+  page.10.wrap = <p>|</p>
+[END]
