@@ -1,0 +1,10 @@
+DECLARE @price money = $19.95, @fee money = -$5;
+
+SELECT $IDENTITY, $ROWGUID FROM dbo.Orders WHERE Total > $100;
+
+MERGE dbo.Stock AS t
+USING dbo.Delivery AS s ON t.Id = s.Id
+WHEN MATCHED THEN UPDATE SET Amount = t.Amount + s.Amount
+OUTPUT $action, inserted.Id;
+
+SELECT $PARTITION.RangePF1(10);
