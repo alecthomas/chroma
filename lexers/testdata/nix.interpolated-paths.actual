@@ -1,0 +1,7 @@
+{
+  a = ./${host}.nix;
+  b = ./hosts/${host}/default.nix;
+  c = [ ../foo-${x} ~/${x}/${y} /etc/${x}/bin ];
+  d = ./plain.nix;
+  e = x // y;
+}

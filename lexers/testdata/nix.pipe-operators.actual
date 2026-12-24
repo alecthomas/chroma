@@ -1,0 +1,5 @@
+{
+  a = xs |> map f;
+  b = map f <| xs;
+  c = x <= y || y >= x;
+}
