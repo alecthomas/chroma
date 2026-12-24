@@ -17,7 +17,12 @@
       <rule><include state="operators"/></rule>
       <rule><include state="selectors"/></rule>
     </state>
+    <state name="macro">
+      <rule pattern="\$\(\w+\)"><token type="NameVariableMagic"/></rule>
+    </state>
     <state name="names">
+      <rule><include state="macro"/></rule>
+      <rule pattern="^(\s*)(\$)([a-z_]+)"><bygroups><token type="TextWhitespace"/><token type="Operator"/><token type="NameBuiltin"/></bygroups></rule>
       <rule pattern="^(\s*)([a-z_]+)"><bygroups><token type="TextWhitespace"/><token type="NameBuiltin"/></bygroups></rule>
       <rule pattern="(?&lt;=run)\s+[a-z_]+"><token type="NameBuiltin"/></rule>
       <rule pattern="\b[0-9a-fA-F]+(?:-[0-9a-fA-F]+){4}\b"><token type="NameVariable"/></rule>
@@ -62,6 +67,7 @@
       <rule pattern="[\-~%^?!+*&lt;&gt;\\/|&amp;=.]"><token type="Operator"/></rule>
     </state>
     <state name="literals">
+      <rule><include state="macro"/></rule>
       <rule pattern="\.\."><token type="Literal"/></rule>
       <rule words="true false"><token type="KeywordPseudo"/></rule>
       <rule pattern="[A-Za-z_]+"><token type="NameVariableClass"/></rule>
@@ -72,21 +78,32 @@
       <rule pattern="&#x27;"><token type="LiteralStringSingle"/><push state="literals.string-single"/></rule>
     </state>
     <state name="literals.string-double">
+      <rule><include state="macro"/></rule>
       <rule pattern="\\."><token type="LiteralStringEscape"/></rule>
-      <rule pattern="[^\\&quot;\n]+"><token type="LiteralStringDouble"/></rule>
+      <rule pattern="[^\\&quot;\n$]+|\$"><token type="LiteralStringDouble"/></rule>
       <rule pattern="&quot;"><token type="LiteralStringDouble"/><pop depth="1"/></rule>
     </state>
     <state name="literals.string-single">
+      <rule><include state="macro"/></rule>
       <rule pattern="\\."><token type="LiteralStringEscape"/></rule>
-      <rule pattern="[^\\&#x27;\n]+"><token type="LiteralStringSingle"/></rule>
+      <rule pattern="[^\\&#x27;\n$]+|\$"><token type="LiteralStringSingle"/></rule>
       <rule pattern="&#x27;"><token type="LiteralStringSingle"/><pop depth="1"/></rule>
     </state>
     <state name="selectors">
       <rule pattern="@[a-z]"><token type="NameVariable"/></rule>
     </state>
     <state name="property">
+      <rule pattern="(\[)([BIL])(;)"><bygroups><token type="Punctuation"/><token type="KeywordType"/><token type="Punctuation"/></bygroups><push state="array"/></rule>
       <rule pattern="\{"><token type="Punctuation"/><push state="property.curly" state="property.key"/></rule>
       <rule pattern="\["><token type="Punctuation"/><push state="property.square" state="property.key"/></rule>
+    </state>
+    <state name="array">
+      <rule><include state="whitespace"/></rule>
+      <rule><include state="macro"/></rule>
+      <rule pattern="-?\d+[bBlL]?"><token type="LiteralNumberInteger"/></rule>
+      <rule words="true false"><token type="KeywordPseudo"/></rule>
+      <rule pattern=","><token type="Punctuation"/></rule>
+      <rule pattern="\]"><token type="Punctuation"/><pop depth="1"/></rule>
     </state>
     <state name="property.curly">
       <rule><include state="whitespace"/></rule>
