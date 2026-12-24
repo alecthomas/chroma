@@ -1,0 +1,9 @@
+caveat on_weekday(day string, limit int) {
+	day != "saturday" && day != 'sunday' && limit > 10 && true
+}
+
+definition document {
+	relation viewer: user | user with on_weekday
+	permission view = viewer
+	permission none = nil
+}
