@@ -6,11 +6,24 @@
   </config>
   <rules>
     <state name="strings">
-      <rule pattern="&#34;([^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*&#34;">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="&#39;(\\&#39;|[^&#39;])*&#39;">
+      <rule pattern="&#39;(\\[\s\S]|[^&#39;\\])*&#39;">
         <token type="LiteralString"/>
+      </rule>
+      <rule pattern="(@\([ \t]*&#34;?)([^&#34;:/)\n]+?)(&#34;?[ \t]*(?:[:/][^)\n]*)?\))([ \t]*\n)((?:.*\n)*?)([ \t]*\|?[ \t]*-?[ \t]*\2)(?=[ \t]*$)">
+        <bygroups>
+          <token type="LiteralStringDelimiter"/>
+          <token type="LiteralStringDelimiter"/>
+          <token type="LiteralStringDelimiter"/>
+          <token type="TextWhitespace"/>
+          <token type="LiteralStringHeredoc"/>
+          <token type="LiteralStringDelimiter"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(?&lt;=(?:=~|!~|=&gt;|\bnode|[[{}(,])\s*)/(\\.|[^/\\\n])+/">
+        <token type="LiteralStringRegex"/>
       </rule>
     </state>
     <state name="root">
@@ -27,12 +40,12 @@
         <include state="numbers"/>
       </rule>
       <rule>
-        <include state="operators"/>
-      </rule>
-      <rule>
         <include state="strings"/>
       </rule>
-      <rule pattern="[]{}:(),;[]">
+      <rule>
+        <include state="operators"/>
+      </rule>
+      <rule pattern="[]{}:(),;.[]">
         <token type="Punctuation"/>
       </rule>
       <rule pattern="[^\S\n]+">
@@ -51,7 +64,7 @@
       </rule>
     </state>
     <state name="operators">
-      <rule words="=&gt; ? &lt; &gt; = + - / * ~ ! |">
+      <rule words="=&gt; ? &lt; &gt; = + - / * % ~ ! | @@ @">
         <token type="Operator"/>
       </rule>
       <rule words="in and or not" suffix="\b">
@@ -62,15 +75,7 @@
       <rule pattern="[a-zA-Z_]\w*">
         <token type="NameAttribute"/>
       </rule>
-      <rule pattern="(\$\S+)(\[)(\S+)(\])">
-        <bygroups>
-          <token type="NameVariable"/>
-          <token type="Punctuation"/>
-          <token type="LiteralString"/>
-          <token type="Punctuation"/>
-        </bygroups>
-      </rule>
-      <rule pattern="\$\S+">
+      <rule pattern="\$(::)?\w+(::\w+)*">
         <token type="NameVariable"/>
       </rule>
     </state>
