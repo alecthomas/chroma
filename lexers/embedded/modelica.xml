@@ -52,6 +52,9 @@
       </rule>
 
       <!-- Identifiers and names -->
+      <rule pattern="'(\\.|[^'\\\n])+'">
+        <token type="Name"/>
+      </rule>
       <rule pattern="@[A-Za-z_]\w*">
         <token type="Name"/>
       </rule>
