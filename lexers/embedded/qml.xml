@@ -72,6 +72,50 @@
       <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
+      <rule pattern="`">
+        <token type="LiteralStringBacktick"/>
+        <push state="template"/>
+      </rule>
+    </state>
+    <state name="template">
+      <rule pattern="`">
+        <token type="LiteralStringBacktick"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\$\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="template-expression" state="slashstartsregex"/>
+      </rule>
+      <rule pattern="(\\.|\$(?!\{)|[^`\\$])+">
+        <token type="LiteralStringBacktick"/>
+      </rule>
+    </state>
+    <state name="template-expression">
+      <rule pattern="\}">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="expression"/>
+      </rule>
+    </state>
+    <state name="braces">
+      <rule pattern="\}">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="expression"/>
+      </rule>
+    </state>
+    <state name="expression">
+      <rule pattern="\{">
+        <token type="Punctuation"/>
+        <push state="braces" state="slashstartsregex"/>
+      </rule>
+      <rule>
+        <include state="root"/>
+      </rule>
     </state>
     <state name="commentsandwhitespace">
       <rule pattern="\s+">

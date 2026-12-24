@@ -1,0 +1,5 @@
+Text {
+    text: `Hello ${user.name}, \`${items.map(i => { return `<${i / 2}>` }).join("}")}\` costs $5`
+    property string path: `${root}/${/a}/.test(name) ? "x" : 'y'}
+second line`
+}
