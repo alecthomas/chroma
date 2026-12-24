@@ -75,6 +75,9 @@
       <rule pattern="\\\n">
         <token type="Text"/>
       </rule>
+      <rule pattern="\\\S+">
+        <token type="Name"/>
+      </rule>
       <rule pattern="/(\\\n)?/(\n|(.|\n)*?[^\\]\n)">
         <token type="CommentSingle"/>
       </rule>
@@ -151,6 +154,9 @@
       </rule>
       <rule pattern="\$?[a-zA-Z_]\w*">
         <token type="Name"/>
+      </rule>
+      <rule pattern="\$">
+        <token type="Operator"/>
       </rule>
     </state>
     <state name="classname">

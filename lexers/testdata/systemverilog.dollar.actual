@@ -1,0 +1,4 @@
+int q[$], r[$:10];
+assign x = q[$] + q[$-1];
+assert property (@(posedge clk) a |-> ##[1:$] b);
+initial $display("x", $my_task);

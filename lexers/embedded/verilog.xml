@@ -22,6 +22,9 @@
       <rule pattern="\\\n">
         <token type="Text"/>
       </rule>
+      <rule pattern="\\\S+">
+        <token type="Name"/>
+      </rule>
       <rule pattern="/(\\\n)?/(\n|(.|\n)*?[^\\]\n)">
         <token type="CommentSingle"/>
       </rule>

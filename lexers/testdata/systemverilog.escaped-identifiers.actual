@@ -1,0 +1,2 @@
+logic \bus[0] ;
+assign \a+b = \bus[0] & c;
