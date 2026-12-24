@@ -1,0 +1,4 @@
+fn void f() {
+	char character = 5;
+	int integers = void_count;
+}

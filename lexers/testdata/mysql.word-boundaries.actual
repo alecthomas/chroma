@@ -1,0 +1,1 @@
+SELECT null_count, true_positives, IFNULL(a, null) FROM stats WHERE b = true;

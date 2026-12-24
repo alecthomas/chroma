@@ -123,7 +123,7 @@
       </rule>
     </state>
     <state name="function_type">
-      <rule words="void bool char double float float16 bfloat int128 ichar int iptr isz long short uint128 uint ulong uptr ushort usz float128 any fault typeid">
+      <rule words="void bool char double float float16 bfloat int128 ichar int iptr isz long short uint128 uint ulong uptr ushort usz float128 any fault typeid" suffix="\b">
         <token type="NameBuiltin" />
       </rule>
       <rule pattern="\[&#60;">
@@ -292,7 +292,7 @@
       <rule pattern="[$]{2}(C_INT_SIZE|C_SHORT_SIZE|C_LONG_SIZE|C_LONG_LONG_SIZE|C_CHAR_IS_SIGNED|JMP_BUF_SIZE|BUILD_HASH|BUILD_DATE|OS_TYPE|ARCH_TYPE|MAX_VECTOR_SIZE|REGISTER_SIZE |REGISTER_SIZE |COMPILER_LIBC_AVAILABLE|COMPILER_LIBC_AVAILABLE|COMPILER_OPT_LEVEL|PLATFORM_BIG_ENDIAN|PLATFORM_I128_SUPPORTED|PLATFORM_F16_SUPPORTED|PLATFORM_F128_SUPPORTED|REGISTER_SIZE|COMPILER_SAFE_MODE|DEBUG_SYMBOLS|BACKTRACE|LLVM_VERSION|BENCHMARKING|TESTING|PANIC_MSG|MEMORY_ENVIRONMENT|ADDRESS_SANITIZER|MEMORY_SANITIZER|THREAD_SANITIZER|LANGUAGE_DEV_VERSION|AUTHORS|AUTHOR_EMAILS|PROJECT_VERSION)">
         <token type="NameBuiltin" />
       </rule>
-      <rule pattern="(void|bool|char|double|float|float16|bfloat|int128|ichar|int|iptr|isz|long|short|uint128|uint|ulong|uptr|ushort|usz|float128|any|fault|typeid)(\s*)(\?)?">
+      <rule pattern="(void|bool|char|double|float|float16|bfloat|int128|ichar|int|iptr|isz|long|short|uint128|uint|ulong|uptr|ushort|usz|float128|any|fault|typeid)\b(\s*)(\?)?">
         <bygroups>
           <token type="NameBuiltin" />
           <token type="Text" />
@@ -302,7 +302,7 @@
       <rule words="$alignof $assert $assignable $case $default $defined $echo $else $embed $endforeach $endfor $endif $endswitch $eval $evaltype $error $exec $extnameof $feature $foreach $for $if $include $is_const $nameof $offsetof $qnameof $sizeof $stringify $switch $typefrom $typeof $vacount $vatype $vaconst $vaarg $vaexpr $vasplat alias assert asm attrdef bitstruct break case catch continue default defer do else enum extern false faultdef foreach_r foreach for fn tlocal if inline import macro module nextcase null interface return static struct switch true try typedef union while" suffix="(?!\w)">
         <token type="Keyword" />
       </rule>
-      <rule words="var const">
+      <rule words="var const" suffix="\b">
         <token type="KeywordDeclaration" />
       </rule>
       <rule pattern="\A#! ?/.*?\n">

@@ -66,7 +66,7 @@
       </rule>
     </state>
     <state name="for">
-      <rule words="from to through">
+      <rule words="from to through" suffix="\b">
         <token type="OperatorWord"/>
       </rule>
       <rule>
@@ -162,10 +162,10 @@
       <rule pattern="\!(important|default)">
         <token type="NameException"/>
       </rule>
-      <rule words="true false">
+      <rule words="true false" suffix="\b">
         <token type="NamePseudo"/>
       </rule>
-      <rule words="and or not">
+      <rule words="and or not" suffix="\b">
         <token type="OperatorWord"/>
       </rule>
       <rule pattern="/\*">

@@ -1,0 +1,2 @@
+mov eax, segment_size
+mov ax, seg data

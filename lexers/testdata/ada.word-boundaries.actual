@@ -1,0 +1,8 @@
+with Tasks;
+package Packages is
+   Task_Id : Integer;
+   Private_Key : Integer;
+   procedure Use_Key (Entry_Point : Integer);
+private
+   Issue : Integer;
+end Packages;

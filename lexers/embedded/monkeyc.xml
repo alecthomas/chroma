@@ -67,7 +67,7 @@
       <rule pattern="=&gt;|[+-]=|&amp;&amp;|\|\||&gt;&gt;|&lt;&lt;|[&lt;&gt;]=?|[!=]=">
         <token type="Operator"/>
       </rule>
-      <rule words="and or instanceof has extends new" prefix="\b">
+      <rule words="and or instanceof has extends new" prefix="\b" suffix="\b">
         <token type="OperatorWord"/>
       </rule>
       <rule words="false null true NaN" suffix="\b">

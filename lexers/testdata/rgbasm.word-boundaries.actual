@@ -1,0 +1,4 @@
+load_level:
+  ld a, [bank_id]
+  call fortress
+  db 5
