@@ -1,0 +1,2 @@
+Скидка = ?(Сумма > 1000, 10, 0);
+Text = ?(IsBlankString(Name), "none", Name);

@@ -47,7 +47,7 @@
       <rule pattern="~[^\s:]+">
         <token type="NameLabel"/>
       </rule>
-      <rule pattern="&lt;=|&gt;=|&lt;&gt;|[-+*/%&lt;&gt;=]">
+      <rule pattern="&lt;=|&gt;=|&lt;&gt;|[-+*/%&lt;&gt;=?]">
         <token type="Operator"/>
       </rule>
       <rule pattern="[(){}\[\];,.:]">
