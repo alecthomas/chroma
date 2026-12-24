@@ -309,6 +309,9 @@
         <token type="LiteralStringSingle"/>
         <pop depth="1"/>
       </rule>
+      <rule pattern="\\\\|\\&#39;">
+        <token type="LiteralStringEscape"/>
+      </rule>
       <rule>
         <include state="strings-single"/>
       </rule>
@@ -337,6 +340,9 @@
       <rule pattern="&#34;&#34;&#34;">
         <token type="LiteralStringDouble"/>
         <pop depth="1"/>
+      </rule>
+      <rule pattern="\\\\|\\&#34;">
+        <token type="LiteralStringEscape"/>
       </rule>
       <rule>
         <include state="fstrings-double"/>
@@ -502,6 +508,9 @@
         <token type="LiteralStringSingle"/>
         <pop depth="1"/>
       </rule>
+      <rule pattern="\\\\|\\&#39;">
+        <token type="LiteralStringEscape"/>
+      </rule>
       <rule>
         <include state="fstrings-single"/>
       </rule>
@@ -582,6 +591,9 @@
       <rule pattern="&#34;&#34;&#34;">
         <token type="LiteralStringDouble"/>
         <pop depth="1"/>
+      </rule>
+      <rule pattern="\\\\|\\&#34;">
+        <token type="LiteralStringEscape"/>
       </rule>
       <rule>
         <include state="strings-double"/>
