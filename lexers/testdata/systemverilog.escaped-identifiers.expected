@@ -1,0 +1,21 @@
+[
+  {"type":"Keyword","value":"logic"},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"\\bus[0]"},
+  {"type":"Text","value":" "},
+  {"type":"Punctuation","value":";"},
+  {"type":"Text","value":"\n"},
+  {"type":"Keyword","value":"assign"},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"\\a+b"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"="},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"\\bus[0]"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"\u0026"},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"c"},
+  {"type":"Punctuation","value":";"},
+  {"type":"Text","value":"\n"}
+]
