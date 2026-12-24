@@ -1,0 +1,2 @@
+functional = true;
+function area(r) = r * r;
