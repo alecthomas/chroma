@@ -1,0 +1,20 @@
+[
+  {"type":"KeywordType","value":"int"},
+  {"type":"Text","value":" "},
+  {"type":"NameFunction","value":"main"},
+  {"type":"Punctuation","value":"()"},
+  {"type":"Text","value":" "},
+  {"type":"Punctuation","value":"{"},
+  {"type":"Text","value":"\n  "},
+  {"type":"NameFunction","value":"a"},
+  {"type":"Punctuation","value":"();"},
+  {"type":"Text","value":" \n  "},
+  {"type":"CommentPreproc","value":"#if DEBUG\n"},
+  {"type":"Text","value":"  "},
+  {"type":"NameFunction","value":"b"},
+  {"type":"Punctuation","value":"();"},
+  {"type":"Text","value":"\t\n  "},
+  {"type":"CommentPreproc","value":"#endif\n"},
+  {"type":"Punctuation","value":"}"},
+  {"type":"Text","value":"\n"}
+]

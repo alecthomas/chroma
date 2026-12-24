@@ -1,0 +1,6 @@
+int main() {
+  a(); 
+  #if DEBUG
+  b();	
+  #endif
+}
