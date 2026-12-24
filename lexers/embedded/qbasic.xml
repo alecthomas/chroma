@@ -132,7 +132,7 @@
       <rule pattern="!=|==|:=|\.=|&lt;&lt;|&gt;&gt;|[-~+/\\*%=&lt;&gt;&amp;^|?:!.]">
         <token type="Operator"/>
       </rule>
-      <rule pattern="[\[\]{}(),;]">
+      <rule pattern="[\[\]{}(),;#]">
         <token type="Punctuation"/>
       </rule>
       <rule pattern="[\w]+">
