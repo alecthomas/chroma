@@ -1,0 +1,30 @@
+abstract class Shape {
+  public final name:String;
+  public static final ORIGIN = 0;
+
+  abstract function area():Float;
+  final inline function describe() return '$name: ${area()}';
+}
+
+enum abstract Color(Int) {
+  var Red = 0xff0000;
+  var Green = 0x00ff00;
+}
+
+typedef Point = {
+  final x:Int;
+  final y:Int;
+}
+
+typedef Named = Point & { name:String }
+
+final class Main {
+  static function main() {
+    final add = (a:Int, b:Int) -> a + b;
+    var twice = x -> x * 2;
+    var log:(message:String, ?level:Int) -> Void = null;
+    var size = shape?.name?.length ?? 0;
+    size ??= 5;
+    for (key => value in map) trace(value is String ? key : null);
+  }
+}
