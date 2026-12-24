@@ -10,13 +10,19 @@
   </config>
   <rules>
     <state name="escape-sequence">
-      <rule pattern="\\[\\&#34;\&#39;ntbr]">
+      <rule pattern="\\[\\&#34;\&#39;ntbr ]">
         <token type="LiteralStringEscape"/>
       </rule>
       <rule pattern="\\[0-9]{3}">
         <token type="LiteralStringEscape"/>
       </rule>
       <rule pattern="\\x[0-9a-fA-F]{2}">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="\\o[0-3][0-7]{2}">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="\\u\{[0-9a-fA-F]+\}">
         <token type="LiteralStringEscape"/>
       </rule>
     </state>
@@ -64,22 +70,25 @@
       <rule pattern="[^\W\d][\w&#39;]*">
         <token type="Name"/>
       </rule>
-      <rule pattern="-?\d[\d_]*(.[\d_]*)?([eE][+\-]?\d[\d_]*)">
+      <rule pattern="0[xX][\da-fA-F][\da-fA-F_]*(?:\.[\da-fA-F_]*(?:[pP][+\-]?\d[\d_]*)?|[pP][+\-]?\d[\d_]*)">
         <token type="LiteralNumberFloat"/>
       </rule>
-      <rule pattern="0[xX][\da-fA-F][\da-fA-F_]*">
+      <rule pattern="\d[\d_]*(?:\.[\d_]*(?:[eE][+\-]?\d[\d_]*)?|[eE][+\-]?\d[\d_]*)">
+        <token type="LiteralNumberFloat"/>
+      </rule>
+      <rule pattern="0[xX][\da-fA-F][\da-fA-F_]*[lLn]?">
         <token type="LiteralNumberHex"/>
       </rule>
-      <rule pattern="0[oO][0-7][0-7_]*">
+      <rule pattern="0[oO][0-7][0-7_]*[lLn]?">
         <token type="LiteralNumberOct"/>
       </rule>
-      <rule pattern="0[bB][01][01_]*">
+      <rule pattern="0[bB][01][01_]*[lLn]?">
         <token type="LiteralNumberBin"/>
       </rule>
-      <rule pattern="\d[\d_]*">
+      <rule pattern="\d[\d_]*[lLn]?">
         <token type="LiteralNumberInteger"/>
       </rule>
-      <rule pattern="&#39;(?:(\\[\\\&#34;&#39;ntbr ])|(\\[0-9]{3})|(\\x[0-9a-fA-F]{2}))&#39;">
+      <rule pattern="&#39;(?:(\\[\\\&#34;&#39;ntbr ])|(\\[0-9]{3})|(\\x[0-9a-fA-F]{2})|(\\o[0-3][0-7]{2}))&#39;">
         <token type="LiteralStringChar"/>
       </rule>
       <rule pattern="&#39;.&#39;">
