@@ -1,0 +1,7 @@
+#let area(r) = {
+  let pi = calc.pi; let unit = "\"cm\""
+  $pi r^2$
+}
+#let x = 5; The value is #x.
+#show <intro>: it => { `raw`; it }
+#rotate(45deg)[#"a \"quoted\" word" and #[*content*]]
