@@ -1,0 +1,11 @@
+<?php
+$items = ['a' => 1];
+?>
+
+<h1>Items</h1>
+<?php foreach ($items as $name => $count): ?>
+  <p class="<?= $name ?>">It's <?= $count ?></p>
+<? endforeach; ?>
+<?php
+
+echo 'done';
