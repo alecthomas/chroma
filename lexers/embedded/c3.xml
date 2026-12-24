@@ -190,6 +190,21 @@
         <pop depth="1" />
       </rule>
     </state>
+    <state name="path_types">
+      <rule pattern="\s+">
+        <token type="Text" />
+      </rule>
+      <rule pattern=",">
+        <token type="Punctuation" />
+      </rule>
+      <rule pattern="[$@]?(?:_)?[A-Z][a-zA-Z_0-9]*">
+        <token type="NameClass" />
+      </rule>
+      <rule pattern="\}">
+        <token type="Punctuation" />
+        <pop depth="1" />
+      </rule>
+    </state>
     <state name="path_segment">
       <rule pattern="[_a-z][a-z0-9_]*">
         <token type="NameNamespace" />
@@ -206,19 +221,12 @@
       <rule pattern="`(\\\\|\\`|[^`])*`">
         <token type="LiteralStringDouble" />
       </rule>
-      <rule pattern="(\s*)(\{)(\s*)([$@]?(?:_)?[A-Z][a-zA-Z_0-9]*)(?:(\s*)(,)(\s*)([$@]?(?:_)?[A-Z][a-zA-Z_0-9]*))*(\s*)(\})">
+      <rule pattern="(\s*)(\{)(?=\s*[$@]?(?:_)?[A-Z][a-zA-Z_0-9]*(?:\s*,\s*[$@]?(?:_)?[A-Z][a-zA-Z_0-9]*)*\s*\})">
         <bygroups>
           <token type="Text" />
           <token type="Punctuation" />
-          <token type="Text" />
-          <token type="NameClass" />
-          <token type="Text" />
-          <token type="Punctuation" />
-          <token type="Text" />
-          <token type="NameClass" />
-          <token type="Text" />
-          <token type="Punctuation" />
         </bygroups>
+        <push state="path_types" />
       </rule>
       <rule words="@align @benchmark @bigendian @builtin @callconv @compact @const @deprecated @dynamic @export @extern @finalizer @format @if @inline @init @link @littleendian @local @maydiscard @naked @noalias @nodiscard @noinit @noinline @nopadding @norecurse @noreturn @nosanitize @nostrip @obfuscate @operator @operator_r @operator_s @optional @overlap @packed @private @public @pure @reflect @safemacro @section @tag @test @unused @used @wasm @weak @winmain">
         <token type="NameAttribute" />

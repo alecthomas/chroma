@@ -1,0 +1,6 @@
+#+build linux,darwin,!windows
+#+build linux, darwin amd64, windows  
+#+feature dynamic-literals // comment
+
+
+package main

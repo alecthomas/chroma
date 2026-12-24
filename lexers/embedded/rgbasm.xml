@@ -55,6 +55,18 @@
       </rule>
     </state>
     <!-- Root state -->
+    <state name="options">
+      <rule pattern="(,)([\t ]*)([^,\s]+)">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="TextWhitespace"/>
+          <token type="Literal"/>
+        </bygroups>
+      </rule>
+      <rule>
+        <pop depth="1"/>
+      </rule>
+    </state>
     <state name="root">
       <!-- Comments -->
       <rule pattern=";.*?$">
@@ -173,15 +185,13 @@
         </bygroups>
       </rule>
       <!-- Specific rule for options redefinitions -->
-      <rule pattern="\b(opt|pusho)([\t ]+)([^,\s]+)(?:(,)([\t ]*)([^,\s]+))*">
+      <rule pattern="\b(opt|pusho)([\t ]+)([^,\s]+)">
         <bygroups>
           <token type="NameBuiltin"/>
           <token type="TextWhitespace"/>
           <token type="Literal"/>
-          <token type="Punctuation"/>
-          <token type="TextWhitespace"/>
-          <token type="Literal"/>
         </bygroups>
+        <push state="options"/>
       </rule>
       <!-- Predeclared symbols -->
       <rule words="_rs _narg __date__ __time__ __iso_8601_local__ __iso_8601_utc__ __utc_year__ __utc_month__ __utc_day__ __utc_hour__ __utc_minute__ __utc_second__ __rgbds_major__ __rgbds_minor__ __rgbds_patch__ __rgbds_rc__ __rgbds_version__" prefix="\b" suffix="\b">
