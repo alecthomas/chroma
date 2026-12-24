@@ -1,0 +1,17 @@
+defmodule CounterLive do
+  def render(assigns) do
+    ~LVN"""
+    <Text class="bold">Count: #{@count}</Text>
+    """
+  end
+
+  def script, do: ~JS'''
+  export const x = 1
+  '''
+
+  def page, do: ~HTML[<p class="a">hello</p>]
+  def query, do: ~SQL"SELECT 1"
+  def markup, do: ~MD2{# title}s
+  def one_letter, do: {~H"<b>x</b>", ~w(a b)a, ~D[2026-12-24]}
+  def custom(a, b), do: a ~> b
+end
