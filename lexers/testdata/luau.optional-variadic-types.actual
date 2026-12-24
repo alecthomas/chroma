@@ -1,0 +1,11 @@
+local count: number? = 5
+local names: {string?} = {}
+type Callback = (id: number?, ...string) -> ...any
+type Pack<T...> = (T...) -> T...
+local function find(name: string?, ...: any): Instance?
+	return nil
+end
+local function all(...: number): ...number
+	return ...
+end
+local n = (x :: number?)
