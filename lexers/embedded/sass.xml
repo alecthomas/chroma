@@ -57,6 +57,14 @@
         <pop depth="1"/>
       </rule>
     </state>
+    <state name="each">
+      <rule pattern="in\b">
+        <token type="OperatorWord"/>
+      </rule>
+      <rule>
+        <include state="value"/>
+      </rule>
+    </state>
     <state name="for">
       <rule words="from to through">
         <token type="OperatorWord"/>
@@ -284,12 +292,27 @@
         <token type="Keyword"/>
         <push state="import"/>
       </rule>
-      <rule pattern="@for">
+      <rule pattern="@for\b">
         <token type="Keyword"/>
         <push state="for"/>
       </rule>
-      <rule pattern="@(debug|error|warn|if|while)">
+      <rule pattern="@each\b">
         <token type="Keyword"/>
+        <push state="each"/>
+      </rule>
+      <rule pattern="@else[ \t]+if\b">
+        <token type="Keyword"/>
+        <push state="value"/>
+      </rule>
+      <rule pattern="@(debug|error|warn|if|while|return|use|forward)\b">
+        <token type="Keyword"/>
+        <push state="value"/>
+      </rule>
+      <rule pattern="(@function)( [\w-]+)">
+        <bygroups>
+          <token type="Keyword"/>
+          <token type="NameFunction"/>
+        </bygroups>
         <push state="value"/>
       </rule>
       <rule pattern="(@mixin)( [\w-]+)">
