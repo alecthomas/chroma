@@ -29,8 +29,9 @@
     <state name="markup">
       <rule><include state="comment"/></rule>
       <rule pattern="^\s*=+.*$"><token type="GenericHeading"/></rule>
-      <rule pattern="[*][^*]*[*]"><token type="GenericStrong"/></rule>
-      <rule pattern="_[^_]*_"><token type="GenericEmph"/></rule>
+      <rule pattern="\\(?:u\{[0-9a-fA-F]+\}|\S)"><token type="Text"/></rule>
+      <rule pattern="[*](?:\\[\s\S]|[^*\\])*[*]"><token type="GenericStrong"/></rule>
+      <rule pattern="_(?:\\[\s\S]|[^_\\])*_"><token type="GenericEmph"/></rule>
       <rule pattern="\$"><token type="Punctuation"/><push state="math"/></rule>
       <rule pattern="`[^`]*`"><token type="LiteralStringBacktick"/></rule>
       <rule pattern="^(\s*)(-)(\s+)"><bygroups><token type="TextWhitespace"/><token type="Punctuation"/><token type="TextWhitespace"/></bygroups></rule>
@@ -39,13 +40,10 @@
       <rule pattern="^(\s*)(/)(\s+)([^:]+)(:)"><bygroups><token type="TextWhitespace"/><token type="Punctuation"/><token type="TextWhitespace"/><token type="NameVariable"/><token type="Punctuation"/></bygroups></rule>
       <rule pattern="&lt;[a-zA-Z_][a-zA-Z0-9_-]*&gt;"><token type="NameLabel"/></rule>
       <rule pattern="@[a-zA-Z_][a-zA-Z0-9_-]*"><token type="NameLabel"/></rule>
-      <rule pattern="\\#"><token type="Text"/></rule>
       <rule><include state="into_code"/></rule>
       <rule pattern="```(?:.|\n)*?```"><token type="LiteralStringBacktick"/></rule>
       <rule pattern="https?://[0-9a-zA-Z~/%#&amp;=\&#x27;,;.+?]*"><token type="GenericEmph"/></rule>
       <rule words="--- \ ~ -- ..." suffix="\B"><token type="Punctuation"/></rule>
-      <rule pattern="\\\["><token type="Punctuation"/></rule>
-      <rule pattern="\\\]"><token type="Punctuation"/></rule>
       <rule pattern="\["><token type="Punctuation"/><push/></rule>
       <rule pattern="\]"><token type="Punctuation"/><pop depth="1"/></rule>
       <rule pattern="[ \t]+\n?|\n"><token type="TextWhitespace"/></rule>
