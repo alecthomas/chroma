@@ -35,8 +35,11 @@
       </rule>
     </state>
     <state name="keyword">
-      <rule words="multiclass foreach string class field defm bits code list def int let dag bit in" suffix="\b">
+      <rule words="multiclass deftype foreach include assert defset defvar string class field defm bits code dump else list then def int let dag bit if in" suffix="\b">
         <token type="Keyword"/>
+      </rule>
+      <rule words="false true" suffix="\b">
+        <token type="KeywordConstant"/>
       </rule>
     </state>
     <state name="root">
@@ -68,6 +71,12 @@
       <rule pattern="[+-]?\d+">
         <token type="LiteralNumber"/>
       </rule>
+      <rule pattern="\?">
+        <token type="KeywordConstant"/>
+      </rule>
+      <rule pattern="[-#]">
+        <token type="Operator"/>
+      </rule>
       <rule pattern="[=&lt;&gt;{}\[\]()*.,!:;]">
         <token type="Punctuation"/>
       </rule>
@@ -85,7 +94,7 @@
       <rule pattern="^\s*#define\s+[_\w][_\w\d]*">
         <token type="CommentPreproc"/>
       </rule>
-      <rule pattern="^\s*#endif">
+      <rule pattern="^\s*#(else|endif)\b">
         <token type="CommentPreproc"/>
       </rule>
     </state>
