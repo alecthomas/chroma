@@ -37,7 +37,7 @@
       <rule pattern="#.*$">
         <token type="CommentSingle"/>
       </rule>
-      <rule pattern="/\*.*\*/">
+      <rule pattern="(?s)/\*.*?\*/">
         <token type="CommentMultiline"/>
       </rule>
       <rule pattern="&#34;[^&#34;]*?&#34;">
