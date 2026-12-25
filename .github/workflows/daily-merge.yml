@@ -9,7 +9,7 @@ permissions:
   statuses: read
 jobs:
   daily-merge:
-    name: Merge one lexer or style change
+    name: Merge lexer and style changes
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -17,7 +17,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: cashapp/activate-hermit@8b06fc4d5d6244e2dda86b9fedcfd10510f03483 # ratchet:cashapp/activate-hermit@v1.1.6
-      - name: Merge the oldest queued pull request that has passed CI
+      - name: Merge queued pull requests that have passed CI
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
