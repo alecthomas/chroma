@@ -1,0 +1,17 @@
+[
+  {"type":"Keyword","value":"SELECT"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralStringName","value":"`order`"},
+  {"type":"Punctuation","value":","},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralStringName","value":"`a``b`"},
+  {"type":"Punctuation","value":","},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralStringName","value":"`total#1`"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Keyword","value":"FROM"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralStringName","value":"`my-table`"},
+  {"type":"Punctuation","value":";"},
+  {"type":"TextWhitespace","value":"\n"}
+]
