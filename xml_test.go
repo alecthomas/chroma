@@ -3,8 +3,10 @@ package chroma
 import (
 	"encoding/xml"
 	"slices"
+	"strings"
 	"testing"
 	"testing/fstest"
+	"time"
 
 	assert "github.com/alecthomas/assert/v2"
 )
@@ -173,4 +175,25 @@ func TestXMLImport(t *testing.T) {
 		{Punctuation, ")"},
 	}, slices.Collect(it))
 	assert.NotZero(t, importer.(*RegexLexer).rules["code"][1].words, "imported words rule should be matched natively")
+}
+
+func TestXMLAnalyserMatchTimeout(t *testing.T) {
+	original := MatchTimeout
+	t.Cleanup(func() { MatchTimeout = original })
+	MatchTimeout = 10 * time.Millisecond
+
+	lexer, err := NewXMLLexerFromConfig(&Config{
+		Name:    "Slow",
+		Analyse: &AnalyseConfig{Regexes: []RegexConfig{{Pattern: `(a+)+b`, Score: 1}}},
+	}, fstest.MapFS{}, "slow.xml")
+	assert.NoError(t, err)
+
+	scored := make(chan float32, 1)
+	go func() { scored <- lexer.AnalyseText(strings.Repeat("a", 64)) }()
+	select {
+	case score := <-scored:
+		assert.Equal(t, 0, score)
+	case <-time.After(5 * time.Second):
+		t.Fatal("AnalyseText was not bounded by MatchTimeout")
+	}
 }

@@ -12,8 +12,8 @@
     <mime_type>image/x-xpixmap</mime_type>
     <ensure_nl>true</ensure_nl>
     <analyse first="true" >
-      <regex pattern="(?m)^\s*#include &lt;" score="0.1" />
-      <regex pattern="(?m)^\s*#ifn?def " score="0.1" />
+      <regex pattern="(?m)^[^\S\n]*#include &lt;" score="0.1" />
+      <regex pattern="(?m)^[^\S\n]*#ifn?def " score="0.1" />
     </analyse>
   </config>
   <rules>

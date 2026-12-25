@@ -388,3 +388,20 @@ func TestLexersTextAnalyser(t *testing.T) {
 		FileTestAnalysis(t, lexer, actualFilepath, expectedFilepath)
 	}
 }
+
+func TestAnalyseAfterManyBlankLines(t *testing.T) {
+	blank := strings.Repeat("\n", 100_000)
+	for _, test := range []struct {
+		lexer, text string
+		score       float32
+	}{
+		{"C", "  #include <stdio.h>\n", 0.1},
+		{"FSharp", "  module Main\n", 0.4},
+		{"Hyprlang", "  $mod = SUPER\n", 0.4},
+		{"Templ", "  templ Page() {\n", 0.7},
+	} {
+		t.Run(test.lexer, func(t *testing.T) {
+			assert.Equal(t, test.score, lexers.Get(test.lexer).AnalyseText(blank+test.text))
+		})
+	}
+}
