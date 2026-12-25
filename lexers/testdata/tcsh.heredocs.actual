@@ -1,0 +1,17 @@
+cat <<EOF | sort
+it's not EOF yet
+	EOF
+EOF
+cat << 'EOF'
+it's $HOME
+EOF
+'EOF'
+cat <<\EOF
+it's $HOME
+EOF
+\EOF
+cat <<'END OF; FILE'
+it's
+END OF; FILE
+'END OF; FILE'
+echo 'done'

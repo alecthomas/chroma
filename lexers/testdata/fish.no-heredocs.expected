@@ -1,0 +1,10 @@
+[
+  {"type":"Keyword","value":"echo"},
+  {"type":"Text","value":" a "},
+  {"type":"Operator","value":"\u003c\u003c"},
+  {"type":"Text","value":"b\n"},
+  {"type":"Keyword","value":"echo"},
+  {"type":"Text","value":" b "},
+  {"type":"LiteralStringSingle","value":"'c'"},
+  {"type":"Text","value":"\n"}
+]

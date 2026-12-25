@@ -1,0 +1,13 @@
+define-command greet %{ evaluate-commands %sh{
+cat <<EOF
+it's not EOF yet
+EOF
+cat <<-"EOF"
+	it's $kak_buffile
+	EOF
+cat <<'END OF; FILE'
+it's
+END OF
+END OF; FILE
+echo 'done'
+} }

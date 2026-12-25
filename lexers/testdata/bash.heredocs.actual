@@ -1,0 +1,25 @@
+cat <<EOF
+it's not EOF yet
+	EOF
+EOFX
+EOF
+cat <<-'EOF' | sort
+	it's $HOME
+	EOF
+cat << \END-1.x > out
+it's
+END
+END-1.x
+cat <<EOF
+EOF
+echo $((1 << n)) $((a > b))
+n
+cat <<'END OF; FILE'
+it's
+END OF
+END OF; FILE
+x=$((git describe || echo v0) 2>/dev/null)
+cat <<EOF
+it's here
+EOF
+echo 'done'

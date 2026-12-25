@@ -94,9 +94,6 @@
       <rule pattern="(?&lt;=\[[^\]]+)\.\.|-(?=[^\[]+\])">
         <token type="Operator"/>
       </rule>
-      <rule pattern="&lt;&lt;-?\s*(\&#39;?)\\?(\w+)[\w\W]+?\2">
-        <token type="LiteralString"/>
-      </rule>
       <rule pattern="(?&lt;=set\s+(?:--?[^\d\W][\w-]*\s+)?)\w+">
         <token type="NameVariable"/>
       </rule>
