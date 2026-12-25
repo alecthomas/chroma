@@ -8,7 +8,6 @@
     <filename>*.jsonl</filename>
     <filename>*.ndjson</filename>
     <filename>*.jsonc</filename>
-    <filename>*.json5</filename>
     <filename>*.avsc</filename>
     <filename>.luaurc</filename>
     <mime_type>application/json</mime_type>
