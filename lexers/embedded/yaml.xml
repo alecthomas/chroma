@@ -66,7 +66,7 @@
       <rule pattern="&#34;(?:\\.|[^&#34;])*&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
-      <rule pattern="&#39;(?:\\.|[^&#39;])*&#39;">
+      <rule pattern="&#39;(?:&#39;&#39;|[^&#39;])*&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule pattern="\d\d\d\d-\d\d-\d\d([T ]\d\d:\d\d:\d\d(\.\d+)?(Z|\s+[-+]\d+)?)?">
@@ -135,7 +135,7 @@
       <rule pattern="[&amp;*][^\s,\[\]{}]+">
         <token type="CommentPreproc"/>
       </rule>
-      <rule pattern="(&#34;(?:\\.|[^&#34;])*&#34;|&#39;(?:\\.|[^&#39;])*&#39;)([ \t]*)(:)">
+      <rule pattern="(&#34;(?:\\.|[^&#34;])*&#34;|&#39;(?:&#39;&#39;|[^&#39;])*&#39;)([ \t]*)(:)">
         <bygroups>
           <token type="NameTag"/>
           <token type="TextWhitespace"/>
@@ -145,7 +145,7 @@
       <rule pattern="&#34;(?:\\.|[^&#34;])*&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
-      <rule pattern="&#39;(?:\\.|[^&#39;])*&#39;">
+      <rule pattern="&#39;(?:&#39;&#39;|[^&#39;])*&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule pattern="((?:[^\s,\[\]{}:#&#34;&#39;]|:(?=[^\s,\[\]{}]))(?:[^\s,\[\]{}:]|:(?=[^\s,\[\]{}]))*(?:[ \t]+(?:[^\s,\[\]{}:#]|:(?=[^\s,\[\]{}]))(?:[^\s,\[\]{}:]|:(?=[^\s,\[\]{}]))*)*)([ \t]*)(:)(?=[\s,\[\]{}])">
