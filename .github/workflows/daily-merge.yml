@@ -2,6 +2,7 @@ name: Daily merge
 on:
   schedule:
     - cron: "17 3 * * *"
+  workflow_dispatch:
 permissions:
   checks: read
   contents: write
