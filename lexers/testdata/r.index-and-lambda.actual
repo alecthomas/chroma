@@ -1,0 +1,5 @@
+x[i] <- y[[name]]
+x[which(x > 2)]
+df[order(df$id), ]
+sapply(x, \(v) v[1]^2)
+sapply(x, function(v) v + 1)
