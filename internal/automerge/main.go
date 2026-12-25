@@ -28,7 +28,7 @@ const (
 	queuedMarker  = "<!-- auto-merge:queued -->"
 	queuedComment = "This PR is eligible to be merged automatically once CI passes. " +
 		"Only one PR like this is merged per day, oldest first, so it may take a while. " +
-		"If you have several changes to merge, combine them into a single PR."
+		"If you have several similar changes to merge, combine them into a single PR."
 )
 
 var (
