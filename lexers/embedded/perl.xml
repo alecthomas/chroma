@@ -38,6 +38,12 @@
       <rule words="eq lt gt le ge ne not and or cmp" suffix="\b">
         <token type="OperatorWord"/>
       </rule>
+      <rule pattern="(?:(?&lt;=[=!]~\s*)(?:tr|y)|(?&lt;![\w&gt;-])tr(?=/))([^\w\s({\[&lt;])(?:\\.|(?!\1)[^\\])*\1(?:\\.|(?!\1)[^\\])*\1[cdsr]*">
+        <token type="LiteralStringRegex"/>
+      </rule>
+      <rule pattern="(?:(?&lt;=[=!]~\s*)(?:tr|y)|(?&lt;![\w&gt;-])tr(?=/))(?:\s*(?:\{(?:\\.|[^\\}])*\}|\[(?:\\.|[^\\\]])*\]|\((?:\\.|[^\\)])*\)|&lt;(?:\\.|[^\\&gt;])*&gt;)){2}[cdsr]*">
+        <token type="LiteralStringRegex"/>
+      </rule>
       <rule pattern="s/(\\\\|\\[^\\]|[^\\/])*/(\\\\|\\[^\\]|[^\\/])*/[egimosx]*">
         <token type="LiteralStringRegex"/>
       </rule>

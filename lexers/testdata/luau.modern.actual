@@ -1,0 +1,20 @@
+@native
+local function last(list: {number}): number
+	return list[#list]
+end
+
+@[deprecated {use = "Map"}]
+export type function optional(value)
+	return types.unionof(value, types.singleton(nil))
+end
+
+type Render = <P, T>(P | T, P?) -> string
+
+const part = workspace.Map:FindFirstChild("Part")
+local missing = part and not part.Name:find "^%d"
+local count = -#part.Name + #part:GetChildren()
+local copy: typeof(part) = part :: any
+print(`\{{count}\}`, "a\-b")
+setup().start (1)
+local long = missing
+                                                and copy
