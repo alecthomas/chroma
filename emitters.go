@@ -46,6 +46,15 @@ func (b *byGroupsEmitter) ValidateEmitter(rule *CompiledRule) error {
 }
 
 func (b *byGroupsEmitter) Emit(groups []string, state *LexerState) iter.Seq[Token] {
+	if len(b.emitterList) == len(groups)-1 && b.onlyTokens() {
+		return func(yield func(Token) bool) {
+			for i, group := range groups[1:] {
+				if tokenType, ok := b.emitterList[i].(TokenType); ok && !yield(Token{tokenType, group}) {
+					return
+				}
+			}
+		}
+	}
 	iterators := make([]iter.Seq[Token], 0, len(groups)-1)
 	if len(b.emitterList) != len(groups)-1 {
 		iterators = append(iterators, Error.Emit(groups, state))
@@ -57,6 +66,16 @@ func (b *byGroupsEmitter) Emit(groups []string, state *LexerState) iter.Seq[Toke
 		}
 	}
 	return Concaterator(iterators...)
+}
+
+// onlyTokens reports whether every group is emitted as a single token or not at all.
+func (b *byGroupsEmitter) onlyTokens() bool {
+	for _, emitter := range b.emitterList {
+		if _, ok := emitter.(TokenType); !ok && emitter != nil {
+			return false
+		}
+	}
+	return true
 }
 
 // ByGroupNames emits a token for each named matching group in the rule's regex.
