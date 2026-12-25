@@ -1,0 +1,4 @@
+fun <@Suppress("UNCHECKED_CAST") T> cast(value: Any): T = value as T
+fun <T : Map.Entry<String, *>> keys(entries: List<T>) = entries.map { it.key }
+fun <F : (Int) -> Unit> each(block: F) = block(1)
+fun <reified T : Any?> name() = T::class
