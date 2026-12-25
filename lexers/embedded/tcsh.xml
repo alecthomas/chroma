@@ -31,7 +31,7 @@
       <rule pattern="[\[\]{}()=]+">
         <token type="Operator"/>
       </rule>
-      <rule pattern="&lt;&lt;\s*(\&#39;?)\\?(\w+)[\w\W]+?\2">
+      <rule pattern="&lt;&lt;[ \t]*(&#39;[^&#39;\n]*&#39;|&#34;[^&#34;\n]*&#34;|[^\s;&amp;|&lt;&gt;()]+)(?=[\s;&amp;|&lt;&gt;()]).*\n(?:.*\n)*?\1(?=\r?$)">
         <token type="LiteralString"/>
       </rule>
       <rule pattern=";">

@@ -118,7 +118,7 @@
         <token type="Keyword"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="[-+*/%^|&amp;]|\*\*|\|\|">
+      <rule pattern="\*\*|\|\||&lt;&lt;(?=.*\)\))|&gt;&gt;|[-+*/%^|&amp;&gt;]|&lt;(?!&lt;)">
         <token type="Operator"/>
       </rule>
       <rule pattern="\d+#\d+">
@@ -190,7 +190,7 @@
       <rule pattern="&lt;&lt;&lt;">
         <token type="Operator"/>
       </rule>
-      <rule pattern="&lt;&lt;-?\s*([&#39;&#34;]?)\\?(\w+)\1[\w\W]*?\n\t*\2(?=\r?$)">
+      <rule pattern="&lt;&lt;(-)?[ \t]*(?:([&#39;&#34;])(.+?)\2|\\?([^\s&#39;&#34;\\;&amp;|&lt;&gt;()]+))(?=[\s;&amp;|&lt;&gt;()]).*\n(?:.*\n)*?(?(1)\t*)(?:\3|\4)(?=\r?$)">
         <token type="LiteralString"/>
       </rule>
       <rule words="&amp;&amp; ||">

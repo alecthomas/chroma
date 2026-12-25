@@ -30,10 +30,6 @@
             type="Operator"
           /></bygroups></rule>
       <rule pattern="[\[\]{}()=]"><token type="Operator" /></rule>
-      <rule pattern="&lt;&lt;&lt;"><token type="Operator" /></rule>
-      <rule pattern="&lt;&lt;-?\s*(\&#x27;?)\\?(\w+)[\w\W]+?\2"><token
-          type="LiteralString"
-        /></rule>
       <rule words="&amp;&amp; ||"><token type="Operator" /></rule>
       <rule pattern="\$[a-zA-Z_]\w*"><token type="NameVariable" /></rule>
     </state>
