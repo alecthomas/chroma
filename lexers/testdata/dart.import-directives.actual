@@ -1,0 +1,8 @@
+import 'stub.dart'
+    if (dart.library.io) 'io.dart'
+    if (dart.library.js_interop == 'true') 'web.dart';
+import 'big.dart' deferred as big; // loaded on demand
+export 'a.dart' /* public API */ show A, B; // C stays private
+export 'b.dart' // everything but B
+    hide B;
+final ready = big.ready;
