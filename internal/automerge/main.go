@@ -1,5 +1,5 @@
 // Command automerge approves CI for pull requests that only change lexer rules,
-// style entries or lexer test data, and merges at most one of them per run.
+// style entries or lexer test data, and merges those that have passed CI.
 package main
 
 import (
@@ -27,8 +27,8 @@ const (
 	goTestsMarker = "<!-- auto-merge:go-tests -->"
 	queuedMarker  = "<!-- auto-merge:queued -->"
 	queuedComment = "This PR is eligible to be merged automatically once CI passes. " +
-		"Only one PR like this is merged per day, oldest first, so it may take a while. " +
-		"If you have several similar changes to merge, combine them into a single PR."
+		"PRs like this are merged once a day. " +
+		"Each user is limited to one open PR at a time, so combine similar changes into a single PR."
 )
 
 var (
@@ -101,21 +101,22 @@ func merge(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	mergeFirst(ctx, prs, (*pullRequest).merge)
+	mergeAll(ctx, prs, (*pullRequest).merge)
 	return nil
 }
 
-// mergeFirst merges at most one pull request, skipping any that cannot be merged.
-func mergeFirst(ctx context.Context, prs []*pullRequest, merge func(*pullRequest, context.Context) error) {
+// mergeAll merges each pull request in order, skipping any that cannot be merged.
+func mergeAll(ctx context.Context, prs []*pullRequest, merge func(*pullRequest, context.Context) error) {
+	merged := 0
 	for _, pr := range prs {
 		if err := merge(pr, ctx); err != nil {
 			fmt.Printf("Skipping #%s: %s\n", pr.number, err)
 			continue
 		}
 		fmt.Printf("Merged #%s\n", pr.number)
-		return
+		merged++
 	}
-	fmt.Println("Nothing to merge")
+	fmt.Printf("Merged %d pull requests\n", merged)
 }
 
 // openPullRequests returns non-draft pull requests against master, oldest first.
