@@ -462,6 +462,9 @@ func (r *RegexLexer) fetchRulesOnce() error {
 	return r.compileError
 }
 
+// byteOrderMark can start a file in any language and is not part of its syntax.
+const byteOrderMark = "\ufeff"
+
 // Tokenise text using lexer, returning an iterator.
 func (r *RegexLexer) Tokenise(text string, opts ...TokeniseOption) (iter.Seq[Token], error) {
 	err := r.needRules()
@@ -472,6 +475,7 @@ func (r *RegexLexer) Tokenise(text string, opts ...TokeniseOption) (iter.Seq[Tok
 	if options.EnsureLF {
 		text = ensureLF(text)
 	}
+	text, hasBOM := strings.CutPrefix(text, byteOrderMark)
 	newlineAdded := false
 	if !options.Nested && r.config.EnsureNL && !strings.HasSuffix(text, "\n") {
 		text += "\n"
@@ -487,7 +491,15 @@ func (r *RegexLexer) Tokenise(text string, opts ...TokeniseOption) (iter.Seq[Tok
 		Rules:          r.rules,
 		mutatorContext: map[any]any{},
 	}
-	return state.Iterator(), nil
+	tokens := state.Iterator()
+	if !hasBOM {
+		return tokens, nil
+	}
+	return func(yield func(Token) bool) {
+		if yield(Token{Type: Text, Value: byteOrderMark}) {
+			tokens(yield)
+		}
+	}, nil
 }
 
 func matchRules(text []rune, pos int, rules []*CompiledRule) (int, *CompiledRule, []string, map[string]string, error) {
