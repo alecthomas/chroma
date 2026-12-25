@@ -1,0 +1,36 @@
+//! Fid example file.
+// a line comment
+/* block
+   comment */
+
+use net::http with { Net, FS }
+
+@constant_time
+@secret
+
+type Status = enum { Ok, Err(str) }
+
+struct Response {
+	status: Status,
+	body: str,
+}
+
+const MAX_BODY: i64 = 1_048_576
+
+fn handle(req: Request) -> Response !{IO, Net} {
+	val text = f"got {req.path} in {elapsed_ms}ms"
+	val raw = r#"C:\temp\fid\#"#
+	val plain = "escapes: \n \x41 \u{1F600}"
+	val ch = 'x'
+	val n = 0xFF + 0b1010 + 0o17 + 1_000 + 3.14e2
+
+	if req.method == "GET" && req.path != "" {
+		return Response { status: Ok, body: text }
+	} else {
+		match req.status {
+			200..=299 => spawn forward(req),
+			_ => return Response { status: Err("bad"), body: "" },
+		}
+	}
+	defer cleanup()
+}
