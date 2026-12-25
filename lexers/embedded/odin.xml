@@ -19,6 +19,23 @@
             <token type = "CommentMultiline"/>
         </rule>
     </state>
+    <state name="FileTag">
+        <rule pattern = "[ \t]+">
+            <token type = "TextWhitespace"/>
+        </rule>
+        <rule pattern = "\!">
+            <token type = "Operator"/>
+        </rule>
+        <rule pattern = ",">
+            <token type = "Punctuation"/>
+        </rule>
+        <rule pattern = "[\w-]+">
+            <token type = "Name"/>
+        </rule>
+        <rule>
+            <pop depth = "1"/>
+        </rule>
+    </state>
     <state name="root">
         <rule pattern = "\n">
             <token type = "TextWhitespace"/>
@@ -54,16 +71,12 @@
         <rule pattern = "^\#\+\w+\s*$">
             <token type = "NameAttribute"/>
         </rule>
-        <rule pattern = "^(\#\+\w+)(\s+)(\!)?([A-Za-z0-9-_!]+)(?:(,)(\!)?([A-Za-z0-9-_!]+))*\s*$">
+        <rule pattern = "^(\#\+\w+)([ \t]+)(?=[\w!-])">
             <bygroups>
                 <token type = "NameAttribute"/>
                 <token type = "TextWhitespace"/>
-                <token type = "Operator"/>
-                <token type = "Name"/>
-                <token type = "Punctuation"/>
-                <token type = "Operator"/>
-                <token type = "Name"/>
             </bygroups>
+            <push state = "FileTag"/>
         </rule>
         <rule pattern = "\@(\([a-zA-Z_]+\b\s*.*\)|\(?[a-zA-Z_]+\)?)">
             <token type = "NameAttribute"/>

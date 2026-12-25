@@ -1,0 +1,22 @@
+[
+  {"type":"NameVariable","value":"\u003chttp://example.org/a\u003e"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"NameVariable","value":"\u003chttp://example.org/b\u003e"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralString","value":"\"colour\""},
+  {"type":"Operator","value":"@"},
+  {"type":"GenericEmph","value":"en-GB"},
+  {"type":"Punctuation","value":","},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralString","value":"\"顏色\""},
+  {"type":"Operator","value":"@"},
+  {"type":"GenericEmph","value":"zh-Hant-TW"},
+  {"type":"Punctuation","value":","},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralString","value":"\"Farbe\""},
+  {"type":"Operator","value":"@"},
+  {"type":"GenericEmph","value":"de"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Punctuation","value":"."},
+  {"type":"TextWhitespace","value":"\n"}
+]

@@ -1,0 +1,22 @@
+[
+  {"type":"KeywordNamespace","value":"Section"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralStringEscape","value":"\"Screen\""},
+  {"type":"TextWhitespace","value":"\n\t"},
+  {"type":"NameKeyword","value":"Identifier"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralString","value":"\"Screen0\""},
+  {"type":"TextWhitespace","value":"\n\t"},
+  {"type":"KeywordNamespace","value":"SubSection"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralStringEscape","value":"\"Display\""},
+  {"type":"TextWhitespace","value":"\n\t\t"},
+  {"type":"NameKeyword","value":"Depth"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralString","value":"24"},
+  {"type":"TextWhitespace","value":"\n\t"},
+  {"type":"KeywordNamespace","value":"EndSubSection"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"KeywordNamespace","value":"EndSection"},
+  {"type":"TextWhitespace","value":"\n"}
+]
