@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 	"slices"
 	"strconv"
 	"strings"
@@ -112,6 +113,32 @@ func TestPlan9RCLoneBacktick(t *testing.T) {
 			case <-time.After(500 * time.Millisecond):
 				t.Fatalf("plan9rc lexer did not terminate on %q", test.input)
 			}
+		})
+	}
+}
+
+func TestPlan9RCDeepNesting(t *testing.T) {
+	original := debug.SetMaxStack(16 << 20)
+	t.Cleanup(func() { debug.SetMaxStack(original) })
+	const depth = 1 << 20
+	lexer := lexers.Get("plan9rc")
+	for _, opener := range []string{"`{", "<{", ">{", "$`{", "$<{", "$>{"} {
+		t.Run(opener, func(t *testing.T) {
+			it, err := lexer.Tokenise(strings.Repeat(opener, depth) + strings.Repeat("}", depth) + "}\n")
+			assert.NoError(t, err)
+			closed := 0
+			var last chroma.Token
+			for token := range it {
+				if token.Value != "}" {
+					continue
+				}
+				if token.Type == chroma.LiteralStringBacktick {
+					closed++
+				}
+				last = token
+			}
+			assert.Equal(t, depth, closed)
+			assert.Equal(t, chroma.Token{Type: chroma.Operator, Value: "}"}, last)
 		})
 	}
 }

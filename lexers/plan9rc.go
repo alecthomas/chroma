@@ -33,7 +33,7 @@ func (l *plan9RCLexer) Tokenise(text string, opts ...TokeniseOption) (iter.Seq[T
 	}
 	return func(yield func(Token) bool) {
 		scanner := &plan9RCScanner{text: text, commandStart: true, yield: yield}
-		scanner.scan(false)
+		scanner.scan()
 	}, nil
 }
 
@@ -71,19 +71,15 @@ type plan9RCScanner struct {
 	yield        func(Token) bool
 	stopped      bool
 	hereDocs     []plan9RCHereDoc
+	braces       []bool
 	commandStart bool
 	commandParen bool
 }
 
-func (s *plan9RCScanner) scan(stopAtBrace bool) {
+func (s *plan9RCScanner) scan() {
 	for s.pos < len(s.text) && !s.stopped {
-		if stopAtBrace && s.text[s.pos] == '}' {
-			s.emit(LiteralStringBacktick, s.text[s.pos:s.pos+1])
-			s.pos++
-			return
-		}
-
 		switch {
+		case s.scanSubstitutionBrace():
 		case s.pos == 0 && strings.HasPrefix(s.text, "#!"):
 			s.emitLine(CommentHashbang)
 		case s.text[s.pos] == '#':
@@ -95,14 +91,7 @@ func (s *plan9RCScanner) scan(stopAtBrace bool) {
 			s.scanWhitespace()
 		case s.text[s.pos] == '\'':
 			s.scanSingleQuoted()
-		case strings.HasPrefix(s.text[s.pos:], "`{"):
-			s.emit(LiteralStringBacktick, "`{")
-			s.pos += 2
-			s.scanSubstitution()
-		case strings.HasPrefix(s.text[s.pos:], "<{") || strings.HasPrefix(s.text[s.pos:], ">{"):
-			s.emit(Operator, s.text[s.pos:s.pos+2])
-			s.pos += 2
-			s.scanSubstitution()
+		case s.scanSubstitutionStart():
 		case s.text[s.pos] == '$':
 			s.scanVariable()
 		case s.scanRedirection():
@@ -164,14 +153,7 @@ func (s *plan9RCScanner) scanVariable() {
 		return
 	case s.text[s.pos] == '\'':
 		s.scanSingleQuoted()
-	case strings.HasPrefix(s.text[s.pos:], "`{"):
-		s.emit(LiteralStringBacktick, "`{")
-		s.pos += 2
-		s.scanSubstitution()
-	case strings.HasPrefix(s.text[s.pos:], "<{") || strings.HasPrefix(s.text[s.pos:], ">{"):
-		s.emit(Operator, s.text[s.pos:s.pos+2])
-		s.pos += 2
-		s.scanSubstitution()
+	case s.scanSubstitutionStart():
 	case s.text[s.pos] == '(':
 		s.scanOperator()
 	case isPlan9RCVarChar(s.text[s.pos]):
@@ -184,55 +166,42 @@ func (s *plan9RCScanner) scanVariable() {
 	}
 }
 
-func (s *plan9RCScanner) scanSubstitution() {
-	braceDepth := 0
-	for s.pos < len(s.text) && !s.stopped {
-		if s.text[s.pos] == '}' {
-			if braceDepth == 0 {
-				s.emit(LiteralStringBacktick, s.text[s.pos:s.pos+1])
-				s.pos++
-				return
-			}
-			s.emit(Operator, s.text[s.pos:s.pos+1])
-			s.pos++
-			braceDepth--
-			continue
-		}
-		if s.text[s.pos] == '{' {
-			s.emit(Operator, s.text[s.pos:s.pos+1])
-			s.pos++
-			braceDepth++
-			s.commandStart = true
-			continue
-		}
-
-		switch {
-		case s.text[s.pos] == '#':
-			s.emitLine(CommentSingle)
-		case strings.HasPrefix(s.text[s.pos:], "\\\n"):
-			s.emit(LiteralStringEscape, s.text[s.pos:s.pos+2])
-			s.pos += 2
-		case isPlan9RCWhitespace(s.text[s.pos]):
-			s.scanWhitespace()
-		case s.text[s.pos] == '\'':
-			s.scanSingleQuoted()
-		case strings.HasPrefix(s.text[s.pos:], "`{"):
-			s.emit(LiteralStringBacktick, "`{")
-			s.pos += 2
-			s.scanSubstitution()
-		case strings.HasPrefix(s.text[s.pos:], "<{") || strings.HasPrefix(s.text[s.pos:], ">{"):
-			s.emit(Operator, s.text[s.pos:s.pos+2])
-			s.pos += 2
-			s.scanSubstitution()
-		case s.text[s.pos] == '$':
-			s.scanVariable()
-		case s.scanRedirection():
-		case s.scanPipe():
-		case s.scanOperator():
-		default:
-			s.scanWord()
-		}
+func (s *plan9RCScanner) scanSubstitutionStart() bool {
+	tokenType := Operator
+	switch {
+	case strings.HasPrefix(s.text[s.pos:], "`{"):
+		tokenType = LiteralStringBacktick
+	case strings.HasPrefix(s.text[s.pos:], "<{"), strings.HasPrefix(s.text[s.pos:], ">{"):
+	default:
+		return false
 	}
+	s.emit(tokenType, s.text[s.pos:s.pos+2])
+	s.pos += 2
+	s.braces = append(s.braces, true)
+	return true
+}
+
+func (s *plan9RCScanner) scanSubstitutionBrace() bool {
+	if len(s.braces) == 0 {
+		return false
+	}
+	tokenType := Operator
+	switch s.text[s.pos] {
+	case '{':
+		s.braces = append(s.braces, false)
+		s.commandStart = true
+	case '}':
+		last := len(s.braces) - 1
+		if s.braces[last] {
+			tokenType = LiteralStringBacktick
+		}
+		s.braces = s.braces[:last]
+	default:
+		return false
+	}
+	s.emit(tokenType, s.text[s.pos:s.pos+1])
+	s.pos++
+	return true
 }
 
 func (s *plan9RCScanner) scanRedirection() bool {
