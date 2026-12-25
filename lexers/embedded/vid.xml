@@ -1,0 +1,59 @@
+<!-- Generated from specs/vid.syntax.ccl by syntax gen -->
+<lexer>
+  <config>
+    <name>Vid</name>
+    <alias>vid</alias>
+    <alias>vid</alias>
+    <filename>*.vid</filename>
+    <mime_type>text/x-vid</mime_type>
+  </config>
+  <rules>
+    <state name="root">
+      <rule pattern="//[^\n]*">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule pattern="#(?:param|query|route|slot|use|def)\b">
+        <token type="CommentPreproc"/>
+      </rule>
+      <rule pattern="\+[a-zA-Z][a-zA-Z0-9_-]*">
+        <token type="NameFunction"/>
+      </rule>
+      <rule pattern="\$[a-zA-Z0-9_-]+">
+        <token type="NameAttribute"/>
+      </rule>
+      <rule pattern="#[a-zA-Z0-9_-]+">
+        <token type="NameAttribute"/>
+      </rule>
+      <rule pattern="\.[a-zA-Z0-9_-]+">
+        <token type="NameClass"/>
+      </rule>
+      <rule pattern="@[a-zA-Z0-9_:-]+">
+        <token type="NameBuiltin"/>
+      </rule>
+      <rule pattern="[$!#]\{[^}]*\}">
+        <token type="LiteralStringInterpol"/>
+      </rule>
+      <rule pattern="&quot;(?:\\.|[^&quot;\\])*&quot;">
+        <token type="LiteralStringDouble"/>
+      </rule>
+      <rule pattern="=&gt;|@|\|">
+        <token type="Keyword"/>
+      </rule>
+      <rule pattern="!=|=">
+        <token type="Operator"/>
+      </rule>
+      <rule pattern="[\(\),;:/]">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="[A-Za-z_][A-Za-z0-9_-]*">
+        <token type="NameTag"/>
+      </rule>
+      <rule pattern="\s+">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule pattern="[^\s\(\)\{\}&quot;]+">
+        <token type="Text"/>
+      </rule>
+    </state>
+  </rules>
+</lexer>

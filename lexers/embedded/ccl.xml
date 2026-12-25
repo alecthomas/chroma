@@ -1,0 +1,30 @@
+<!-- Generated from specs/ccl.syntax.ccl by syntax gen -->
+<lexer>
+  <config>
+    <name>CCL</name>
+    <alias>ccl</alias>
+    <alias>ccl</alias>
+    <filename>*.ccl</filename>
+    <mime_type>text/x-ccl</mime_type>
+  </config>
+  <rules>
+    <state name="root">
+      <rule pattern="[ \t]*(?:/=|#)[^\n]*">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule pattern="([^=\r\n]+)(=)([^\r\n]*)">
+        <bygroups>
+          <token type="NameAttribute"/>
+          <token type="Operator"/>
+          <token type="LiteralString"/>
+        </bygroups>
+      </rule>
+      <rule pattern="[^\r\n]+">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="\r?\n">
+        <token type="TextWhitespace"/>
+      </rule>
+    </state>
+  </rules>
+</lexer>

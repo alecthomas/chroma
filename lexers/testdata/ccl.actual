@@ -1,0 +1,10 @@
+/= Package manifest
+name = shva
+version = 0.3.0
+edva = 1.6.8
+
+targets =
+  shva =
+    src = src/main.dva
+    out = shva
+    opt = -O2

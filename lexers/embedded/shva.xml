@@ -1,0 +1,110 @@
+<!-- Generated from specs/shva.syntax.ccl by syntax gen -->
+<lexer>
+  <config>
+    <name>Shva</name>
+    <alias>shva</alias>
+    <alias>shva</alias>
+    <filename>*.shva</filename>
+    <mime_type>text/x-shva</mime_type>
+  </config>
+  <rules>
+    <state name="root">
+      <rule pattern="//[^\n]*">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule pattern="&quot;">
+        <token type="LiteralStringDouble"/>
+        <push state="string"/>
+      </rule>
+      <rule pattern="''">
+        <token type="LiteralStringSingle"/>
+        <push state="raw_double"/>
+      </rule>
+      <rule pattern="'[^\s\t\r\n\(\)\{\}\[\],;&quot;`]+">
+        <token type="LiteralStringSingle"/>
+      </rule>
+      <rule pattern="`[^`]*`">
+        <token type="LiteralStringBacktick"/>
+      </rule>
+      <rule pattern="\b[a-zA-Z][a-zA-Z0-9+.-]*://[^\s\t\r\n\(\)\{\}\[\],;&quot;']+">
+        <token type="LiteralStringOther"/>
+      </rule>
+      <rule pattern="[&lt;&gt;][a-z][a-z0-9_-]*\b">
+        <token type="KeywordReserved"/>
+      </rule>
+      <rule pattern="&lt;\-\-&gt;|&lt;\+&gt;|&lt;\-&gt;">
+        <token type="KeywordConstant"/>
+      </rule>
+      <rule pattern="\[\-\-!\]|!\[\]|\[\]">
+        <token type="Keyword"/>
+      </rule>
+      <rule pattern="\-\-&lt;!|\-\-&lt;|\-\-!|\-\-\||\-\-&gt;|\-\-\^|@!|@">
+        <token type="Keyword"/>
+      </rule>
+      <rule pattern="\|&gt;&gt;|!&gt;&gt;|\+&gt;&gt;|\$&gt;&gt;|&gt;&gt;&gt;|\|_\||\|&gt;|!&gt;|\$&gt;|\|=|!=|\+=|\$=|!\||\+\||\$\||\|\$|!\$|\+\$|=&gt;|\|">
+        <token type="Operator"/>
+      </rule>
+      <rule pattern="\$[A-Za-z_][A-Za-z0-9_]*">
+        <token type="NameVariableGlobal"/>
+      </rule>
+      <rule pattern="\b\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})?)?\b">
+        <token type="LiteralDate"/>
+      </rule>
+      <rule pattern="\b(?:0x[0-9a-fA-F_]+|0b[01_]+|0o[0-7_]+|\d+(?:\.\d+)?(?:KiB|MiB|GiB|TiB|KB|MB|GB|TB|B|ns|us|ms|sec|min|hr|day|wk|s|m|h|d)?)\b">
+        <token type="LiteralNumber"/>
+      </rule>
+      <rule pattern="\b(?:map\-values|with\-dir|with\-env|history|reverse|flatten|explore|timeout|overlay|source|filter|values|select|export|mktemp|prompt|sqlite|lines|first|count|stats|group|which|error|retry|mkdir|touch|sleep|input|echo|glob|take|drop|last|sort|uniq|fold|keys|memo|trap|help|stat|open|exit|path|time|math|rand|hash|http|file|pwd|use|sum|avg|zip|any|all|min|max|job|set|str|url|env|sys|net|cd|ls|ps|rx|fg|bg|rm|cp|mv)\b">
+        <token type="NameBuiltin"/>
+      </rule>
+      <rule pattern="~(?:/[^\s\t\r\n\(\)\{\}\[\],;&quot;']*)?">
+        <token type="LiteralStringOther"/>
+      </rule>
+      <rule pattern="\.\.\.|\.\.|\+\+|==|&lt;&gt;|&lt;=|&gt;=|&amp;&amp;|\|\||\?\.|\+|\-|\*|\/|%|&lt;|&gt;|=|!|\?">
+        <token type="Operator"/>
+      </rule>
+      <rule pattern="[\(\)\[\]\{\},;:.]">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="[A-Za-z_][A-Za-z0-9_.-]*">
+        <token type="Name"/>
+      </rule>
+      <rule pattern="\s+">
+        <token type="TextWhitespace"/>
+      </rule>
+    </state>
+    <state name="string">
+      <rule pattern="\\.">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="interp"/>
+      </rule>
+      <rule pattern="&quot;">
+        <token type="LiteralStringDouble"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^&quot;\\\{]+">
+        <token type="LiteralStringDouble"/>
+      </rule>
+    </state>
+    <state name="interp">
+      <rule pattern="\}">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="root"/>
+      </rule>
+    </state>
+    <state name="raw_double">
+      <rule pattern="''">
+        <token type="LiteralStringSingle"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^']+|'">
+        <token type="LiteralStringSingle"/>
+      </rule>
+    </state>
+  </rules>
+</lexer>
