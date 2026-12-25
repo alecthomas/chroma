@@ -83,6 +83,9 @@
         </bygroups>
         <push state="double-string"/>
       </rule>
+      <rule pattern="`(?:``|[^`])*`">
+        <token type="LiteralStringName"/>
+      </rule>
       <rule pattern="[+*/&lt;&gt;=~!@#%^&amp;|`?-]">
         <token type="Operator"/>
       </rule>
