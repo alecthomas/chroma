@@ -380,6 +380,9 @@
       <rule pattern="\s+">
         <token type="Text"/>
       </rule>
+      <rule pattern="(?=b?&#39;(?:\\|[^\\]&#39;))">
+        <pop depth="1"/>
+      </rule>
       <rule pattern="&amp;">
         <token type="KeywordPseudo"/>
       </rule>
