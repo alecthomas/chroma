@@ -30,3 +30,17 @@ User-Agent: foo
 	}
 	assert.True(t, found, "expected body to be tokenised by sub-lexer")
 }
+
+func TestHTTPBodyContentTypeIsCaseInsensitive(t *testing.T) {
+	source := `HTTP/1.1 200 OK
+Content-Type: Application/JSON; charset=UTF-8
+
+{"hello": "world"}
+`
+	it, err := Get("http").Tokenise(source)
+	assert.NoError(t, err)
+	tokens := slices.Collect(it)
+	assert.Equal(t, source, chroma.Stringify(tokens...))
+	assert.True(t, slices.Contains(tokens, chroma.Token{Type: chroma.LiteralStringDouble, Value: `"world"`}),
+		"expected body to be tokenised by sub-lexer")
+}
