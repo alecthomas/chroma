@@ -97,16 +97,25 @@ func approve(ctx context.Context) error {
 }
 
 func merge(ctx context.Context) error {
-	prs, err := openPullRequests(ctx, mustEnv("REPO"))
+	repo := mustEnv("REPO")
+	prs, err := openPullRequests(ctx, repo)
 	if err != nil {
 		return err
 	}
-	mergeAll(ctx, prs, (*pullRequest).merge)
+	if mergeAll(ctx, prs, (*pullRequest).merge) == 0 {
+		return nil
+	}
+	// GitHub does not run push workflows for merges made with the workflow's own token.
+	if _, err := gh(ctx, "workflow", "run", "ci.yml", "--repo", repo, "--ref", "master"); err != nil {
+		return fmt.Errorf("starting CI on master: %w", err)
+	}
+	fmt.Println("Started CI on master")
 	return nil
 }
 
-// mergeAll merges each pull request in order, skipping any that cannot be merged.
-func mergeAll(ctx context.Context, prs []*pullRequest, merge func(*pullRequest, context.Context) error) {
+// mergeAll merges each pull request in order, skipping any that cannot be merged,
+// and returns the number merged.
+func mergeAll(ctx context.Context, prs []*pullRequest, merge func(*pullRequest, context.Context) error) int {
 	merged := 0
 	for _, pr := range prs {
 		if err := merge(pr, ctx); err != nil {
@@ -117,6 +126,7 @@ func mergeAll(ctx context.Context, prs []*pullRequest, merge func(*pullRequest, 
 		merged++
 	}
 	fmt.Printf("Merged %d pull requests\n", merged)
+	return merged
 }
 
 // openPullRequests returns non-draft pull requests against master, oldest first.
