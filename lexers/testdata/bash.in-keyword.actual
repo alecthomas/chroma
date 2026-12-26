@@ -1,0 +1,9 @@
+for name in a b; do
+  echo "$name"
+done
+case $value in
+  a) echo a ;;
+esac
+select choice in x y; do
+  break
+done
