@@ -26,6 +26,7 @@ const (
 	bot           = "github-actions[bot]"
 	goTestsMarker = "<!-- auto-merge:go-tests -->"
 	queuedMarker  = "<!-- auto-merge:queued -->"
+	queuedLabel   = "automerge"
 	queuedComment = "This PR is eligible to be merged automatically once CI passes. " +
 		"PRs like this are merged once a day. " +
 		"Each user is limited to one open PR at a time, so combine similar changes into a single PR."
@@ -93,12 +94,15 @@ func approve(ctx context.Context) error {
 	if err := pr.approveCIRuns(ctx); err != nil {
 		return err
 	}
+	if err := pr.label(ctx, queuedLabel); err != nil {
+		return err
+	}
 	return pr.commentOnce(ctx, queuedMarker, queuedComment)
 }
 
 func merge(ctx context.Context) error {
 	repo := mustEnv("REPO")
-	prs, err := openPullRequests(ctx, repo)
+	prs, err := queuedPullRequests(ctx, repo)
 	if err != nil {
 		return err
 	}
@@ -129,10 +133,10 @@ func mergeAll(ctx context.Context, prs []*pullRequest, merge func(*pullRequest, 
 	return merged
 }
 
-// openPullRequests returns non-draft pull requests against master, oldest first.
-func openPullRequests(ctx context.Context, repo string) ([]*pullRequest, error) {
+// queuedPullRequests returns labelled, non-draft pull requests against master, oldest first.
+func queuedPullRequests(ctx context.Context, repo string) ([]*pullRequest, error) {
 	out, err := gh(ctx, "pr", "list", "--repo", repo, "--base", "master", "--limit", "1000",
-		"--search", "draft:false sort:created-asc", "--json", "number,baseRefOid,headRefOid,changedFiles")
+		"--search", "draft:false sort:created-asc label:"+queuedLabel, "--json", "number,baseRefOid,headRefOid,changedFiles")
 	if err != nil {
 		return nil, err
 	}
@@ -153,14 +157,7 @@ func openPullRequests(ctx context.Context, repo string) ([]*pullRequest, error) 
 }
 
 func (pr *pullRequest) merge(ctx context.Context) error {
-	queued, err := pr.hasComment(ctx, queuedMarker)
-	if err != nil {
-		return err
-	}
-	if !queued {
-		return errors.New("not queued")
-	}
-	// The queued comment outlives later pushes, so the current head must be checked again.
+	// The label outlives later pushes, so the current head must be checked again.
 	reasons, err := pr.ineligibleReasons(ctx)
 	if err != nil {
 		return err
@@ -333,6 +330,11 @@ func metadata(kind, content string) (string, error) {
 	default:
 		return "", fmt.Errorf("unknown kind %q", kind)
 	}
+}
+
+func (pr *pullRequest) label(ctx context.Context, name string) error {
+	_, err := gh(ctx, "api", "-X", "POST", fmt.Sprintf("repos/%s/issues/%s/labels", pr.repo, pr.number), "-f", "labels[]="+name)
+	return err
 }
 
 func (pr *pullRequest) commentOnGoTests(ctx context.Context, paths []string) error {
