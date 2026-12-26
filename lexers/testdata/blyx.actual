@@ -1,0 +1,50 @@
+#!/usr/bin/env blyx
+//! Blyx sample program for Chroma lexer tests.
+
+const SCALE: i64 = 2;
+const EPS: f64 = 1.5e-2;
+
+/// Computes a weighted sum over `1..=limit`.
+/* Outer block comment
+   /* Nested block comment */
+   Closing outer comment
+*/
+fn weighted_sum(limit: i64) -> i64 {
+    let mut total: i64 = 0;
+    for i in 1..=limit {
+        if i % 2 == 0 {
+            total += i * SCALE;
+        } else {
+            total += i;
+        }
+    }
+    total
+}
+
+fn classify(value: i64) -> str {
+    match value {
+        -1 => "neg",
+        0 => "zero",
+        n if n > 20 => "high",
+        _ => "normal",
+    }
+}
+
+fn main() {
+    let hex_val = 0x1F;
+    let bin_val = 0b1010_0101;
+    let oct_val = 0o755;
+    let score = weighted_sum(5);
+    let ok: bool = score > 15 && true || false;
+    let ch: char = '\n';
+    let msg: str = "Blyx\tOK\u{21}";
+    let readings = [1.0, 2.5, 3.5];
+
+    assert!(ok && EPS > 0.0);
+    assert_eq!(score, 21);
+    assert_eq!(hex_val + oct_val + bin_val, 689);
+    println!(msg);
+    println!(classify(score));
+    println!(len(readings));
+    println!(ch);
+}
