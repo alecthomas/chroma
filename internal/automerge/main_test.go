@@ -155,7 +155,7 @@ func TestReviewGoTests(t *testing.T) {
 func TestMergeAll(t *testing.T) {
 	mergeable := map[string]bool{"1": true, "3": true}
 	var attempted, merged []string
-	mergeAll(t.Context(), []*pullRequest{{number: "1"}, {number: "2"}, {number: "3"}}, func(pr *pullRequest, _ context.Context) error {
+	count := mergeAll(t.Context(), []*pullRequest{{number: "1"}, {number: "2"}, {number: "3"}}, func(pr *pullRequest, _ context.Context) error {
 		attempted = append(attempted, pr.number)
 		if !mergeable[pr.number] {
 			return errors.New("not mergeable")
@@ -165,6 +165,7 @@ func TestMergeAll(t *testing.T) {
 	})
 	assert.Equal(t, []string{"1", "2", "3"}, attempted)
 	assert.Equal(t, []string{"1", "3"}, merged)
+	assert.Equal(t, 2, count)
 }
 
 func fakePullRequest(head string) *pullRequest {
