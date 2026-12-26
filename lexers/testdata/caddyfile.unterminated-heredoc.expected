@@ -1,0 +1,22 @@
+[
+  {"type":"GenericHeading","value":":8080"},
+  {"type":"Text","value":" "},
+  {"type":"Punctuation","value":"{"},
+  {"type":"Text","value":"\n\t"},
+  {"type":"Keyword","value":"respond"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralString","value":"\u003c\u003cHTML"},
+  {"type":"Text","value":"\n\t\t"},
+  {"type":"Keyword","value":"line"},
+  {"type":"Text","value":"\n\t\t"},
+  {"type":"Keyword","value":"line"},
+  {"type":"Text","value":"\n\t\t"},
+  {"type":"Keyword","value":"line"},
+  {"type":"Text","value":"\n\t\t"},
+  {"type":"Keyword","value":"line"},
+  {"type":"Text","value":"\n\t\t"},
+  {"type":"Keyword","value":"line"},
+  {"type":"Text","value":"\n"},
+  {"type":"Punctuation","value":"}"},
+  {"type":"Text","value":"\n"}
+]
