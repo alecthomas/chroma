@@ -1,0 +1,15 @@
+[
+  {"type":"LiteralStringAffix","value":"r"},
+  {"type":"LiteralStringRegex","value":"\"he\\\\llo\""},
+  {"type":"Text","value":"\n"},
+  {"type":"LiteralStringAffix","value":"r"},
+  {"type":"LiteralStringRegex","value":"\"hello\\\"\""},
+  {"type":"Text","value":"\n"},
+  {"type":"LiteralStringAffix","value":"r"},
+  {"type":"LiteralStringRegex","value":"\"hello\\\\\""},
+  {"type":"Text","value":"\n"},
+  {"type":"LiteralStringAffix","value":"r"},
+  {"type":"LiteralStringRegex","value":"\"\\d+\""},
+  {"type":"LiteralStringAffix","value":"i"},
+  {"type":"Text","value":"\n"}
+]

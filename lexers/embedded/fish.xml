@@ -118,7 +118,7 @@
       <rule pattern="(?s)\$&#39;(\\\\|\\[0-7]+|\\.|[^&#39;\\])*&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
-      <rule pattern="(?s)&#39;.*?&#39;">
+      <rule pattern="(?s)&#39;(?:\\[\\&#39;]|[^&#39;\\]+|\\)*&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule pattern=";">

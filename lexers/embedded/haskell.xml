@@ -65,6 +65,9 @@
       <rule pattern="&#39;[^\\]&#39;">
         <token type="LiteralStringChar"/>
       </rule>
+      <rule pattern="&#39;\\.&#39;">
+        <token type="LiteralStringChar"/>
+      </rule>
       <rule pattern="^[_\p{Ll}][\w\&#39;]*">
         <token type="NameFunction"/>
       </rule>

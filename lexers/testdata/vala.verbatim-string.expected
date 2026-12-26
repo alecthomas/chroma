@@ -1,0 +1,11 @@
+[
+  {"type":"KeywordType","value":"string"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Name","value":"v"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Operator","value":"="},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralString","value":"\"\"\"A \"verbatim\" string with \\n,\n   spanning lines.\"\"\""},
+  {"type":"Punctuation","value":";"},
+  {"type":"TextWhitespace","value":"\n"}
+]
