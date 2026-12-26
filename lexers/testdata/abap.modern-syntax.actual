@@ -1,0 +1,3 @@
+SELECT carrid FROM scarr WHERE carrid = @lt INTO TABLE @DATA(itab).
+SELECT SINGLE * FROM scarr WHERE carrid = @( p_id ) INTO @<wa>.
+result = VALUE #( ( %tky = row-%tky ) ).
