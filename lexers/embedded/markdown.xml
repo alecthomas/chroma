@@ -131,7 +131,8 @@
           <token type="Text"/>
         </bygroups>
       </rule>
-      <rule pattern="(\s)(~~[^~]+~~)((?=\W|\n))">
+      <!-- A soft line break can continue strikethrough, but a blank line ends the paragraph. -->
+      <rule pattern="(\s)(~~(?:[^~\n]++|\n(?![ \t]*\r?\n))+~~)((?=\W|\n))">
         <bygroups>
           <token type="Text"/>
           <token type="GenericDeleted"/>

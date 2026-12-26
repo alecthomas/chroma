@@ -1,0 +1,9 @@
+[
+  {"type":"Text","value":"An unmatched ~~opening.\n\n"},
+  {"type":"GenericSubheading","value":"## A heading\n"},
+  {"type":"Text","value":"\nClosing~~ here.\n\nUse "},
+  {"type":"GenericDeleted","value":"~~one~~"},
+  {"type":"Text","value":" or "},
+  {"type":"GenericDeleted","value":"~~two\nlines~~"},
+  {"type":"Text","value":" here.\n"}
+]
