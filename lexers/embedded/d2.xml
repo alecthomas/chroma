@@ -1,0 +1,293 @@
+<lexer>
+  <config>
+    <name>D2</name>
+    <alias>d2</alias>
+    <alias>d2lang</alias>
+    <filename>*.d2</filename>
+    <ensure_nl>true</ensure_nl>
+  </config>
+  <rules>
+    <state name="root">
+      <rule>
+        <include state="statements"/>
+      </rule>
+    </state>
+    <state name="map">
+      <rule pattern="\}">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="statements"/>
+      </rule>
+    </state>
+    <state name="statements">
+      <rule pattern="\s+">
+        <token type="Text"/>
+      </rule>
+      <rule pattern="&#34;&#34;&#34;">
+        <token type="CommentMultiline"/>
+        <push state="block-comment"/>
+      </rule>
+      <rule pattern="#.*">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule pattern=";">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="(\.\.\.@|@)([^\s#;\[\]{}|$'&#34;]+)">
+        <bygroups>
+          <token type="KeywordNamespace"/>
+          <token type="NameNamespace"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(?:\.\.\.)?\$\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="substitution"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="Punctuation"/>
+        <push state="map"/>
+      </rule>
+      <rule pattern=":">
+        <token type="Punctuation"/>
+        <push state="value"/>
+      </rule>
+      <rule pattern="(\))(\[)(\*)(\])">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="Punctuation"/>
+          <token type="Operator"/>
+          <token type="Punctuation"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(\))(\[)([0-9_]+)(\])">
+        <bygroups>
+          <token type="Punctuation"/>
+          <token type="Punctuation"/>
+          <token type="LiteralNumberInteger"/>
+          <token type="Punctuation"/>
+        </bygroups>
+      </rule>
+      <rule pattern="[()]">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="&lt;?-+&gt;|&lt;-+|-{2,}">
+        <token type="Operator"/>
+      </rule>
+      <rule pattern="\*\*?|!?&amp;">
+        <token type="Operator"/>
+      </rule>
+      <rule pattern="\.">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="(?:grid\-gap|vertical\-gap|horizontal\-gap|classes|direction|grid\-columns|grid\-rows|text\-transform|shape|layers|steps|tooltip|font|bold|italic|underline|top|left|icon|constraint|near|opacity|stroke|fill\-pattern|fill|filled|stroke\-width|width|height|double\-border|border\-radius|source\-arrowhead|target\-arrowhead|link|stroke\-dash|font\-size|font\-color|shadow|multiple|3d|animated|class|label|style|vars|scenarios|on_click|src|dst)(?=\s*[#;\[\]{}|$'&#34;:.&lt;&gt;*&amp;()]|\s*$|-+[-&gt;*])">
+        <token type="Keyword"/>
+      </rule>
+      <rule pattern="&#34;(?:[^&#34;\\\n]|\\.)*&#34;|'(?:[^'\\\n]|\\.)*'">
+        <token type="NameTag"/>
+      </rule>
+      <rule pattern="(?:[^\s#;\[\]{}|$'&#34;:.&lt;&gt;*&amp;()\\-]|\$(?!\{)|-(?![-&lt;&gt;*]))+(?:[ \t]+(?:[^\s#;\[\]{}|$'&#34;:.&lt;&gt;*&amp;()\\-]|\$(?!\{)|-(?![-&lt;&gt;*]))+)*">
+        <token type="NameTag"/>
+      </rule>
+    </state>
+    <state name="value">
+      <rule pattern="\n">
+        <token type="Text"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="(?=[}\]])">
+        <token type="Text"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern=";">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[ \t]+">
+        <token type="Text"/>
+      </rule>
+      <rule pattern="#.*">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="Punctuation"/>
+        <push state="map"/>
+      </rule>
+      <rule>
+        <include state="value-items"/>
+      </rule>
+    </state>
+    <state name="array">
+      <rule pattern="\]">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\s+">
+        <token type="Text"/>
+      </rule>
+      <rule pattern=";">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="#.*">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="Punctuation"/>
+        <push state="map"/>
+      </rule>
+      <rule>
+        <include state="value-items"/>
+      </rule>
+    </state>
+    <state name="value-items">
+      <rule pattern="\[">
+        <token type="Punctuation"/>
+        <push state="array"/>
+      </rule>
+      <rule pattern="(\|)([^\w\s]*)(\w[^\s|]*)(\s)([\s\S]*?)(\2\|)">
+        <usingbygroup>
+          <sublexer_name_group>3</sublexer_name_group>
+          <code_group>5</code_group>
+          <emitters>
+            <token type="LiteralStringDelimiter"/>
+            <token type="LiteralStringDelimiter"/>
+            <token type="LiteralStringDelimiter"/>
+            <token type="Text"/>
+            <token type="LiteralString"/>
+            <token type="LiteralStringDelimiter"/>
+          </emitters>
+        </usingbygroup>
+      </rule>
+      <rule pattern="(\|)([^\w\s]*)(\s)([\s\S]*?)(\2\|)">
+        <bygroups>
+          <token type="LiteralStringDelimiter"/>
+          <token type="LiteralStringDelimiter"/>
+          <token type="Text"/>
+          <using lexer="markdown"/>
+          <token type="LiteralStringDelimiter"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(\.\.\.@|@)([^\s#;\[\]{}|$'&#34;]+)">
+        <bygroups>
+          <token type="KeywordNamespace"/>
+          <token type="NameNamespace"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(?:\.\.\.)?\$\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="substitution"/>
+      </rule>
+      <rule pattern="&#34;">
+        <token type="LiteralStringDouble"/>
+        <push state="double-string"/>
+      </rule>
+      <rule pattern="'">
+        <token type="LiteralStringSingle"/>
+        <push state="single-string"/>
+      </rule>
+      <rule pattern="(?:true|false|null)(?=[ \t]*(?:$|[;#}\]]))">
+        <token type="KeywordConstant"/>
+      </rule>
+      <rule pattern="[+-]?0[xX][0-9a-fA-F_]+(?=[ \t]*(?:$|[;#}\]]))">
+        <token type="LiteralNumberHex"/>
+      </rule>
+      <rule pattern="[+-]?0[bB][01_]+(?=[ \t]*(?:$|[;#}\]]))">
+        <token type="LiteralNumberBin"/>
+      </rule>
+      <rule pattern="[+-]?0[oO][0-7_]+(?=[ \t]*(?:$|[;#}\]]))">
+        <token type="LiteralNumberOct"/>
+      </rule>
+      <rule pattern="[+-]?(?:[0-9][0-9_]*)?\.[0-9][0-9_]*(?:[eE][+-]?[0-9]+)?(?=[ \t]*(?:$|[;#}\]]))|[+-]?[0-9][0-9_]*[eE][+-]?[0-9]+(?=[ \t]*(?:$|[;#}\]]))">
+        <token type="LiteralNumberFloat"/>
+      </rule>
+      <rule pattern="[+-]?[0-9][0-9_]*(?=[ \t]*(?:$|[;#}\]]))">
+        <token type="LiteralNumberInteger"/>
+      </rule>
+      <rule pattern="(?=[^\s#;\[\]{}|'&#34;])">
+        <token type="Text"/>
+        <push state="unquoted"/>
+      </rule>
+    </state>
+    <state name="unquoted">
+      <rule pattern="(?=[ \t]*(?:$|[#;\[\]{}]))">
+        <token type="Text"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\$\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="substitution"/>
+      </rule>
+      <rule pattern="\\.">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="[^\s#;\[\]{}$\\]+|[ \t]+|[$\\]">
+        <token type="LiteralString"/>
+      </rule>
+    </state>
+    <state name="double-string">
+      <rule pattern="&#34;">
+        <token type="LiteralStringDouble"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\\.">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="\$\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="substitution"/>
+      </rule>
+      <rule pattern="(?=\n)">
+        <token type="Text"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^&#34;\\$\n]+|[$\\]">
+        <token type="LiteralStringDouble"/>
+      </rule>
+    </state>
+    <state name="single-string">
+      <rule pattern="'">
+        <token type="LiteralStringSingle"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\\.">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="(?=\n)">
+        <token type="Text"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^'\\\n]+|\\">
+        <token type="LiteralStringSingle"/>
+      </rule>
+    </state>
+    <state name="substitution">
+      <rule pattern="\}">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\.">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="[^\s.{}]+">
+        <token type="NameVariable"/>
+      </rule>
+      <rule pattern="[ \t]+">
+        <token type="Text"/>
+      </rule>
+      <rule pattern="(?=\n)">
+        <token type="Text"/>
+        <pop depth="1"/>
+      </rule>
+    </state>
+    <state name="block-comment">
+      <rule pattern="&#34;&#34;&#34;">
+        <token type="CommentMultiline"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^&#34;]+|&#34;">
+        <token type="CommentMultiline"/>
+      </rule>
+    </state>
+  </rules>
+</lexer>
