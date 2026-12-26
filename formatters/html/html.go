@@ -584,7 +584,7 @@ func (f *Formatter) styleToCSS(style *chroma.Style) map[chroma.TokenType]string 
 				classes[t] = css
 			}
 		}
-		if tokenCategory != tokenSubCategory {
+		if tokenCategory != tokenSubCategory && tokenSubCategory != t {
 			if css, ok := f.customCSS[tokenSubCategory]; ok {
 				classes[t] += css
 			}
