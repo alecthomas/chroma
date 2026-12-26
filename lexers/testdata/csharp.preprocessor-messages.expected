@@ -1,0 +1,10 @@
+[
+  {"type":"CommentPreproc","value":"#region Issue #919: it's \"broken"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentPreproc","value":"#error Can't build"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentPreproc","value":"#warning Don't use $this"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentPreproc","value":"#endregion"},
+  {"type":"Text","value":"\n"}
+]

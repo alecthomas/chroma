@@ -209,6 +209,9 @@
         </bygroups>
         <push state="value-start"/>
       </rule>
+      <rule pattern="\*(?=[a-zA-Z_-])">
+        <token type="Operator"/>
+      </rule>
       <rule pattern="(--(?:[a-zA-Z_]|\\[^\n])(?:[\w-]|\\[^\n])*)(\s*)(\:)">
         <bygroups>
           <token type="NameVariable"/>
@@ -217,7 +220,7 @@
         </bygroups>
         <push state="value-start"/>
       </rule>
-      <rule pattern="((?:[a-zA-Z_]|\\[^\n])(?:[\w-]|\\[^\n])*)(\s*)(\:)">
+      <rule pattern="(-?(?:[a-zA-Z_]|\\[^\n])(?:[\w-]|\\[^\n])*)(\s*)(\:)">
         <bygroups>
           <token type="Name"/>
           <token type="Text"/>
@@ -279,7 +282,7 @@
       <rule>
         <include state="numeric-values"/>
       </rule>
-      <rule pattern="[*+/-]">
+      <rule pattern="[*+/=-]">
         <token type="Operator"/>
       </rule>
       <rule pattern="[,]">

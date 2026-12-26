@@ -1,0 +1,4 @@
+#region Issue #919: it's "broken
+#error Can't build
+#warning Don't use $this
+#endregion

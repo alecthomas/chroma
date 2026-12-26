@@ -1,0 +1,10 @@
+[RegularExpression("^[a-z]+[a-z\\.]*$")]
+public string Name { get; set; }
+
+[InlineData(new[] { "a]" }, ']')]
+[InlineData(@"C:\", new int[] { 1, 2 })]
+[
+    Fact, // don't skip
+    Trait("Issue", "[919]")
+]
+public void Test() { }
