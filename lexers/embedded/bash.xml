@@ -159,7 +159,7 @@
       </rule>
     </state>
     <state name="basic">
-      <rule pattern="\b(if|fi|else|while|do|done|for|then|return|function|case|select|continue|until|esac|elif)(\s*)\b">
+      <rule pattern="\b(if|fi|else|while|do|done|for|then|return|function|case|select|continue|until|esac|elif|in)(\s*)\b">
         <bygroups>
           <token type="Keyword"/>
           <token type="Text"/>
