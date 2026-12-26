@@ -89,7 +89,8 @@ func (c Colour) Brighten(factor float64) Colour {
 		g = (255-g)*factor + g
 		b = (255-b)*factor + b
 	}
-	return NewColour(uint8(r), uint8(g), uint8(b))
+	// Clamp so factors beyond [-1, 1] saturate instead of wrapping.
+	return NewColour(uint8(min(max(r, 0), 255)), uint8(min(max(g, 0), 255)), uint8(min(max(b, 0), 255)))
 }
 
 // BrightenOrDarken brightens a colour if it is < 0.5 brightness or darkens if > 0.5 brightness.
