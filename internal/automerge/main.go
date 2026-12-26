@@ -196,7 +196,7 @@ func (pr *pullRequest) fetchContent(ctx context.Context, path, ref string) (stri
 		segments[i] = url.PathEscape(segment)
 	}
 	endpoint := fmt.Sprintf("repos/%s/contents/%s?ref=%s", pr.repo, strings.Join(segments, "/"), url.QueryEscape(ref))
-	return gh(ctx, "api", "-H", "Accept: application/vnd.github.raw", endpoint)
+	return gh(ctx, "api", "--allow-escape-sequences", "-H", "Accept: application/vnd.github.raw", endpoint)
 }
 
 func (pr *pullRequest) ineligibleReasons(ctx context.Context) ([]string, error) {
