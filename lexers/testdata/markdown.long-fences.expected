@@ -1,0 +1,21 @@
+[
+  {"type":"LiteralString","value":"````\n"},
+  {"type":"Text","value":"```go\n# example\n```\n# still inside\n"},
+  {"type":"LiteralString","value":"`````"},
+  {"type":"Text","value":"\n\n"},
+  {"type":"LiteralString","value":"```` go title=\"example.go\"\n"},
+  {"type":"KeywordDeclaration","value":"var"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"NameOther","value":"n"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Operator","value":"="},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralNumberInteger","value":"1"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"LiteralString","value":"````"},
+  {"type":"Text","value":"\n\n"},
+  {"type":"GenericHeading","value":"# Outside\n"},
+  {"type":"Text","value":"\nUse "},
+  {"type":"LiteralStringBacktick","value":"`n`"},
+  {"type":"Text","value":" here.\n"}
+]
