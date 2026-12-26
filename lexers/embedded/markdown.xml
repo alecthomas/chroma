@@ -57,18 +57,20 @@
           <usingself state="inline"/>
         </bygroups>
       </rule>
-      <rule pattern="^(```\n)([\w\W]*?)(^```$)">
+      <rule pattern="^(`{3,}+)(\n)([\w\W]*?)(^\1`*+[ \t]*+$)">
         <bygroups>
+          <token type="LiteralString"/>
           <token type="LiteralString"/>
           <token type="Text"/>
           <token type="LiteralString"/>
         </bygroups>
       </rule>
-      <rule pattern="^(```[ \t]*+)([\w#+.-]*+)([^`\n]*+\n)([\w\W]*?)(^```$)">
+      <rule pattern="^(`{3,}+)([ \t]*+)([\w#+.-]*+)([^`\n]*+\n)([\w\W]*?)(^\1`*+[ \t]*+$)">
         <usingbygroup>
-          <sublexer_name_group>2</sublexer_name_group>
-          <code_group>4</code_group>
+          <sublexer_name_group>3</sublexer_name_group>
+          <code_group>5</code_group>
           <emitters>
+            <token type="LiteralString"/>
             <token type="LiteralString"/>
             <token type="LiteralString"/>
             <token type="LiteralString"/>
