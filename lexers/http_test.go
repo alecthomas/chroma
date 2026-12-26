@@ -43,3 +43,13 @@ func TestHTTPBodyEnsureLF(t *testing.T) {
 	assert.NoError(t, err)
 	assert.Equal(t, strings.ReplaceAll(source, "\r\n", "\n"), chroma.Stringify(slices.Collect(it)...))
 }
+
+func TestHTTPBodyTrace(t *testing.T) {
+	traced := map[string]bool{}
+	it, err := Get("http").Tokenise("HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"a\": 1}\n", chroma.WithTrace(func(trace chroma.Trace) {
+		traced[trace.Lexer] = true
+	}))
+	assert.NoError(t, err)
+	_ = slices.Collect(it)
+	assert.Equal(t, map[string]bool{"HTTP": true, "JSON": true}, traced)
+}
