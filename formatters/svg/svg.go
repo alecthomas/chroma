@@ -88,7 +88,15 @@ var svgEscaper = strings.NewReplacer(
 
 // EscapeString escapes special characters.
 func escapeString(s string) string {
-	return svgEscaper.Replace(s)
+	return svgEscaper.Replace(strings.Map(replaceInvalidXML, s))
+}
+
+// XML 1.0 doesn't allow these characters, not even escaped.
+func replaceInvalidXML(r rune) rune {
+	if r < ' ' && r != '\t' && r != '\n' && r != '\r' || r == '\uFFFE' || r == '\uFFFF' {
+		return '\uFFFD'
+	}
+	return r
 }
 
 // cssStringEscaper escapes a value for a single-quoted CSS string.
