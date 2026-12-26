@@ -601,11 +601,11 @@ var embeddedLexers = []struct {
 		Analyse: &chroma.AnalyseConfig{
 			Regexes: []chroma.RegexConfig{
 				{
-					Pattern: "(?m)^\\s*#include <",
+					Pattern: "(?m)^[^\\S\\n]*#include <",
 					Score:   0.1,
 				},
 				{
-					Pattern: "(?m)^\\s*#ifn?def ",
+					Pattern: "(?m)^[^\\S\\n]*#ifn?def ",
 					Score:   0.1,
 				},
 			},
@@ -1315,7 +1315,7 @@ var embeddedLexers = []struct {
 		Analyse: &chroma.AnalyseConfig{
 			Regexes: []chroma.RegexConfig{
 				{
-					Pattern: "(?m)^\\s*(let rec|let|module|open)\\b",
+					Pattern: "(?m)^[^\\S\\n]*(let rec|let|module|open)\\b",
 					Score:   0.4,
 				},
 				{
@@ -1841,15 +1841,15 @@ var embeddedLexers = []struct {
 		Analyse: &chroma.AnalyseConfig{
 			Regexes: []chroma.RegexConfig{
 				{
-					Pattern: "(?m)^\\s*(bind|bindm|monitor|workspace|windowrulev2?|exec(?:-once|-shutdown)?|execr(?:-once)?|source)\\s*=",
+					Pattern: "(?m)^[^\\S\\n]*(bind|bindm|monitor|workspace|windowrulev2?|exec(?:-once|-shutdown)?|execr(?:-once)?|source)\\s*=",
 					Score:   0.6,
 				},
 				{
-					Pattern: "(?m)^\\s*\\$[A-Za-z_]\\w*\\s*=",
+					Pattern: "(?m)^[^\\S\\n]*\\$[A-Za-z_]\\w*\\s*=",
 					Score:   0.4,
 				},
 				{
-					Pattern: "(?m)^\\s*(general|decoration|animations|input|device|binds|gestures|misc|master|dwindle|xwayland|opengl|render|ecosystem)\\s*(?::[^\\s{]+)?\\s*\\{",
+					Pattern: "(?m)^[^\\S\\n]*(general|decoration|animations|input|device|binds|gestures|misc|master|dwindle|xwayland|opengl|render|ecosystem)\\s*(?::[^\\s{]+)?\\s*\\{",
 					Score:   0.4,
 				},
 			},
@@ -4059,11 +4059,11 @@ var embeddedLexers = []struct {
 		Analyse: &chroma.AnalyseConfig{
 			Regexes: []chroma.RegexConfig{
 				{
-					Pattern: "(?m)^\\s*templ\\s+[A-Za-z_]\\w*\\s*\\(",
+					Pattern: "(?m)^[^\\S\\n]*templ\\s+[A-Za-z_]\\w*\\s*\\(",
 					Score:   0.7,
 				},
 				{
-					Pattern: "(?m)^\\s*package\\s+\\w+[\\s\\S]*^\\s*templ\\s+",
+					Pattern: "(?m)^[^\\S\\n]*package\\s+\\w+[\\s\\S]*^[^\\S\\n]*templ\\s+",
 					Score:   0.5,
 				},
 			},
