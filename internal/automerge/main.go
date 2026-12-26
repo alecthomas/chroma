@@ -30,6 +30,8 @@ const (
 	queuedComment = "This PR is eligible to be merged automatically once CI passes. " +
 		"PRs like this are merged once a day. " +
 		"Each user is limited to one open PR at a time, so combine similar changes into a single PR."
+	conflictComment = "This PR conflicts with `master`, so it can't be merged automatically. " +
+		"Resolve the conflicts and push, and it will be merged once CI passes."
 )
 
 var (
@@ -165,11 +167,41 @@ func (pr *pullRequest) merge(ctx context.Context) error {
 	if len(reasons) > 0 {
 		return fmt.Errorf("not eligible: %s", strings.Join(reasons, "; "))
 	}
+	conflicts, err := pr.hasConflicts(ctx)
+	if err != nil {
+		return err
+	}
+	if conflicts {
+		// Keyed on the head so that a push which still conflicts is flagged again.
+		marker := fmt.Sprintf("<!-- auto-merge:conflict:%s -->", pr.head)
+		if err := pr.commentOnce(ctx, marker, conflictComment); err != nil {
+			return err
+		}
+		return errors.New("conflicts with master")
+	}
 	if _, err := gh(ctx, "pr", "checks", pr.number, "--repo", pr.repo, "--required"); err != nil {
 		return fmt.Errorf("CI has not passed: %w", err)
 	}
 	_, err = gh(ctx, "pr", "merge", pr.number, "--repo", pr.repo, "--squash", "--match-head-commit", pr.head)
 	return err
+}
+
+func (pr *pullRequest) hasConflicts(ctx context.Context) (bool, error) {
+	// GitHub recomputes mergeability in the background after each push to master, and reports null until it is done.
+	for range 12 {
+		mergeable, err := gh(ctx, "api", fmt.Sprintf("repos/%s/pulls/%s", pr.repo, pr.number), "--jq", ".mergeable")
+		if err != nil {
+			return false, err
+		}
+		switch strings.TrimSpace(mergeable) {
+		case "true":
+			return false, nil
+		case "false":
+			return true, nil
+		}
+		time.Sleep(5 * time.Second)
+	}
+	return false, errors.New("GitHub has not determined whether it conflicts")
 }
 
 func mustEnv(name string) string {
