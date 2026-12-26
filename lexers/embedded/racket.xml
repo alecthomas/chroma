@@ -29,7 +29,7 @@
       <rule>
         <include state="list"/>
       </rule>
-      <rule pattern="(?!\Z)">
+      <rule pattern="(?!\z)">
         <token type="Text"/>
         <push state="quoted-datum"/>
       </rule>
@@ -38,7 +38,7 @@
       <rule>
         <include state="list"/>
       </rule>
-      <rule pattern="(?!\Z)">
+      <rule pattern="(?!\z)">
         <token type="Text"/>
         <push state="quasiquoted-datum"/>
       </rule>
@@ -180,7 +180,7 @@
       <rule pattern="[)\]}]">
         <token type="Error"/>
       </rule>
-      <rule pattern="(?!\Z)">
+      <rule pattern="(?!\z)">
         <token type="Text"/>
         <push state="unquoted-datum"/>
       </rule>
@@ -231,7 +231,7 @@
       <rule>
         <include state="list"/>
       </rule>
-      <rule pattern="(?!\Z)">
+      <rule pattern="(?!\z)">
         <token type="Text"/>
         <push state="unquoted-datum"/>
       </rule>

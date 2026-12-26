@@ -1,0 +1,6 @@
+#lang racket
+
+(define (greet name #:greeting [greeting "Hello"])
+  (string-append greeting ", " name "!"))
+
+(displayln (greet "world"))
