@@ -646,7 +646,7 @@
       <rule pattern="\:@{0,2}(\[\]\?|&lt;=&gt;|===|\[\]=|&gt;&gt;|&amp;&amp;|\*\*|\[\]|\|\||&gt;=|=~|!~|&lt;&lt;|&lt;=|!=|==|&lt;|/|=|-|\+|&gt;|\*|&amp;|%|\^|!|\||~)">
         <token type="LiteralStringSymbol"/>
       </rule>
-      <rule pattern=":&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
+      <rule pattern=":&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;">
         <token type="LiteralStringSymbol"/>
       </rule>
       <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;]|\\[^&#39;\\]+)&#39;">

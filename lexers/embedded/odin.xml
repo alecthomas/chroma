@@ -126,7 +126,7 @@
         <rule pattern = "(`)([^`]*)(`)" >
             <token type = "LiteralString"/>
         </rule>
-        <rule pattern = "&quot;(\\\\|\\&quot;|[^&quot;])*&quot;" >
+        <rule pattern = "&quot;(\\[\s\S]|[^&quot;\\])*\\?&quot;" >
             <token type = "LiteralString"/>
         </rule>
         <rule pattern = "(&lt;&lt;=|&gt;&gt;=|&lt;&lt;|&gt;&gt;|&lt;=|&gt;=|&amp;=|&amp;|\+=|-=|\*=|/=|%=|\||\^|=|&amp;&amp;|\|\||--|-&gt;|=|==|!=|:=|:|::|\.\.\&lt;|\.\.=|[&lt;&gt;+\-*/%&amp;$?!~])" >

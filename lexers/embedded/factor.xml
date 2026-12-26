@@ -235,10 +235,10 @@
       <rule pattern="&#34;&#34;&#34;\s+(?:.|\n)*?\s+&#34;&#34;&#34;">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="&#34;(?:\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(?:\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="\S+&#34;\s+(?:\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="\S+&#34;\s+(?:\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralString"/>
       </rule>
       <rule pattern="CHAR:\s+(?:\\[\\abfnrstv]|[^\\]\S*)\s">

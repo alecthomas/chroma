@@ -26,7 +26,7 @@
       <rule pattern="0x-?[abcdef\d]+">
         <token type="LiteralNumberHex"/>
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralString"/>
       </rule>
       <rule pattern="&#39;(?!#)[\w!$%*+&lt;=&gt;?/.#-]+">

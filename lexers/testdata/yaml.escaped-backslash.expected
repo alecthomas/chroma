@@ -1,0 +1,9 @@
+[
+  {"type":"Punctuation","value":"["},
+  {"type":"LiteralStringDouble","value":"\"C:\\\\\""},
+  {"type":"Punctuation","value":","},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralStringDouble","value":"\": \""},
+  {"type":"Punctuation","value":"]"},
+  {"type":"TextWhitespace","value":"\n"}
+]

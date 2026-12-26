@@ -50,7 +50,7 @@
     <state name="data">
       <rule pattern="(?s)\$?&quot;(\\.|[^&quot;\\$])*&quot;"><token type="LiteralStringDouble"/></rule>
       <rule pattern="&quot;"><token type="LiteralStringDouble"/><push state="string"/></rule>
-      <rule pattern="(?s)\$&#x27;(\\\\|\\[0-7]+|\\.|[^&#x27;\\])*&#x27;"><token type="LiteralStringSingle"/></rule>
+      <rule pattern="(?s)\$&#x27;(\\.|[^&#x27;\\])*&#x27;"><token type="LiteralStringSingle"/></rule>
       <rule pattern="(?s)&#x27;.*?&#x27;"><token type="LiteralStringSingle"/></rule>
       <rule pattern=";"><token type="Punctuation"/></rule>
       <rule pattern="&amp;"><token type="Punctuation"/></rule>
@@ -62,7 +62,7 @@
     </state>
     <state name="string">
       <rule pattern="&quot;"><token type="LiteralStringDouble"/><pop depth="1"/></rule>
-      <rule pattern="(?s)(\\\\|\\[0-7]+|\\.|[^&quot;\\$])+"><token type="LiteralStringDouble"/></rule>
+      <rule pattern="(?s)(\\.|[^&quot;\\$])+"><token type="LiteralStringDouble"/></rule>
       <rule><include state="interp"/></rule>
     </state>
     <state name="curly">

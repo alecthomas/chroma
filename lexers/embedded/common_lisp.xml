@@ -109,7 +109,7 @@
         </bygroups>
         <push state="body"/>
       </rule>
-      <rule pattern="#p?&#34;(\\.|[^&#34;])*&#34;">
+      <rule pattern="#p?&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralOther"/>
       </rule>
       <rule pattern="#\d+=">

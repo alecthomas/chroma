@@ -169,10 +169,10 @@
       <rule pattern="(?:\\u[a-fA-F0-9]{4}|[$_]|[\p{L}\p{Nl}\p{Other_ID_Start}-[\p{Pattern_Syntax}]])(?:\\u[a-fA-F0-9]{4}|\$|[\w\p{Nl}\p{Mc}\p{Other_ID_Start}\p{Other_ID_Continue}\u30fb\uff65-[\p{Pattern_Syntax}]])*">
         <token type="NameOther"/>
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
-      <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
+      <rule pattern="&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule pattern="`">

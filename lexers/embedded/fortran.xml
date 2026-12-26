@@ -54,10 +54,10 @@
       </rule>
     </state>
     <state name="strings">
-      <rule pattern="(?s)&#34;(\\\\|\\[0-7]+|\\.|[^&#34;\\])*&#34;">
+      <rule pattern="(?s)&#34;(\\.|[^&#34;\\])*&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
-      <rule pattern="(?s)&#39;(\\\\|\\[0-7]+|\\.|[^&#39;\\])*&#39;">
+      <rule pattern="(?s)&#39;(\\.|[^&#39;\\])*&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
     </state>
