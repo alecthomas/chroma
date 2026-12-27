@@ -1,6 +1,7 @@
 BEGIN
   PERFORM 42, 1.5, .5, 1., 1e-5, 1.E+2
   FROM schema_name.table_name;
+  PERFORM -0X_FF, 0O7_55, 0b_10, 1_2.3_4E-5_6;
   FOR n IN 1..10 LOOP
     NULL;
   END LOOP;
