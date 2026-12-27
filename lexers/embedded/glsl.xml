@@ -30,25 +30,25 @@
       <rule pattern="[;{}(),\[\]]">
         <token type="Punctuation"/>
       </rule>
-      <rule pattern="[+-]?\d*\.\d+([eE][-+]?\d+)?">
+      <rule pattern="[+-]?\d*\.\d+([eE][-+]?\d+)?(lf|LF|[fF])?">
         <token type="LiteralNumberFloat"/>
       </rule>
-      <rule pattern="[+-]?\d+\.\d*([eE][-+]?\d+)?">
+      <rule pattern="[+-]?\d+(\.\d*([eE][-+]?\d+)?|[eE][-+]?\d+)(lf|LF|[fF])?">
         <token type="LiteralNumberFloat"/>
       </rule>
-      <rule pattern="0[xX][0-9a-fA-F]*">
+      <rule pattern="0[xX][0-9a-fA-F]*[uU]?">
         <token type="LiteralNumberHex"/>
       </rule>
-      <rule pattern="0[0-7]*">
+      <rule pattern="0[0-7]*[uU]?">
         <token type="LiteralNumberOct"/>
       </rule>
-      <rule pattern="[1-9][0-9]*">
+      <rule pattern="[1-9][0-9]*[uU]?">
         <token type="LiteralNumberInteger"/>
       </rule>
-      <rule words="sampler3DsamplerCube sampler2DShadow sampler1DShadow invariant sampler1D sampler2D attribute mat3mat4 centroid continue varying uniform discard mat4x4 mat3x3 mat2x3 mat4x2 mat3x2 mat2x2 mat2x4 mat3x4 struct return mat4x3 bvec4 false ivec4 ivec3 const float inout ivec2 break while bvec3 bvec2 vec3 else true void bool vec2 vec4 mat2 for out int in do if" prefix="\b" suffix="\b">
+      <rule words="sampler3D samplerCube sampler2DShadow sampler1DShadow invariant sampler1D sampler2D attribute mat3 mat4 centroid continue varying uniform discard mat4x4 mat3x3 mat2x3 mat4x2 mat3x2 mat2x2 mat2x4 mat3x4 struct return mat4x3 bvec4 false ivec4 ivec3 const float inout ivec2 break while bvec3 bvec2 vec3 else true void bool vec2 vec4 mat2 for out int in do if samplerCubeArrayShadow sampler1DArrayShadow sampler2DArrayShadow isampler2DMSArray isamplerCubeArray samplerCubeShadow usampler2DMSArray usamplerCubeArray sampler2DMSArray samplerCubeArray iimage2DMSArray iimageCubeArray isampler1DArray isampler2DArray uimage2DMSArray uimageCubeArray usampler1DArray usampler2DArray image2DMSArray imageCubeArray isampler2DRect isamplerBuffer sampler1DArray sampler2DArray usampler2DRect usamplerBuffer iimage1DArray iimage2DArray noperspective samplerBuffer uimage1DArray uimage2DArray iimage2DRect iimageBuffer image1DArray image2DArray isampler2DMS isamplerCube uimage2DRect uimageBuffer usampler2DMS usamplerCube atomic_uint image2DRect imageBuffer sampler2DMS iimage2DMS iimageCube isampler1D isampler2D isampler3D subroutine uimage2DMS uimageCube usampler1D usampler2D usampler3D image2DMS imageCube writeonly coherent iimage1D iimage2D iimage3D readonly restrict uimage1D uimage2D uimage3D dmat2x2 dmat2x3 dmat2x4 dmat3x2 dmat3x3 dmat3x4 dmat4x2 dmat4x3 dmat4x4 image1D image2D image3D precise buffer layout sample shared smooth dmat2 dmat3 dmat4 patch uvec2 uvec3 uvec4 case flat uint" prefix="\b" suffix="\b">
         <token type="Keyword"/>
       </rule>
-      <rule words="sampler2DRectShadow sampler2DRect sampler3DRect namespace precision interface volatile template unsigned external noinline mediump typedef default switch static extern inline sizeof output packed double public fvec3 class union short highp fixed input fvec4 hvec2 hvec3 hvec4 dvec2 dvec3 dvec4 fvec2 using long this enum lowp cast goto half asm" prefix="\b" suffix="\b">
+      <rule words="sampler2DRectShadow sampler2DRect sampler3DRect namespace precision interface volatile template unsigned external noinline mediump typedef default switch static extern inline sizeof output packed double public fvec3 class union short highp fixed input fvec4 hvec2 hvec3 hvec4 dvec2 dvec3 dvec4 fvec2 using long this enum lowp cast goto half asm partition resource active common filter superp" prefix="\b" suffix="\b">
         <token type="Keyword"/>
       </rule>
       <rule pattern="[a-zA-Z_]\w*">

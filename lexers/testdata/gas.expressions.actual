@@ -1,0 +1,11 @@
+SHIFT = 1 << 4
+.Lsize = . - start
+1:
+    cmpb $'#', %al
+    cmpb $'\'', %al
+    leaq table+4(%rip), %rax
+    push {r0, lr}
+    .byte 'a, 'b', '\101', '\x41'
+    .long ~3 & 7
+    .ascii "a\\"
+    .ascii "b"
