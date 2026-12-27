@@ -27,12 +27,30 @@ func (c *configLexer) SetRegistry(*chroma.LexerRegistry) chroma.Lexer { return c
 
 var backupSuffixes = []string{"~", ".bak", ".old", ".orig", ".dpkg-dist", ".dpkg-old", ".ucf-dist", ".ucf-new", ".ucf-old", ".rpmnew", ".rpmorig", ".rpmsave", ".in"}
 
-// linearMatch is the original unindexed implementation of LexerRegistry.Match.
+// linearMatch is the original unindexed implementation of LexerRegistry.Match,
+// including its case-insensitive "*.ext" retry after exact matches.
 func linearMatch(registered []chroma.Lexer, filename string) chroma.Lexer {
 	filename = filepath.Base(filename)
-	matches := func(globs []string) bool {
+	matches := func(globs []string, lower bool) bool {
 		for _, glob := range globs {
 			for _, suffix := range append([]string{""}, backupSuffixes...) {
+				if lower {
+					ext, ok := strings.CutPrefix(glob, "*")
+					if !ok || !strings.HasPrefix(ext, ".") || strings.ContainsAny(ext, `*?[\`) {
+						continue
+					}
+					name := filename
+					if suffix != "" {
+						if !strings.HasSuffix(strings.ToLower(name), suffix) {
+							continue
+						}
+						name = name[:len(name)-len(suffix)]
+					}
+					if strings.HasSuffix(strings.ToLower(name), strings.ToLower(ext)) {
+						return true
+					}
+					continue
+				}
 				if ok, _ := filepath.Match(glob+suffix, filename); ok {
 					return true
 				}
@@ -40,19 +58,21 @@ func linearMatch(registered []chroma.Lexer, filename string) chroma.Lexer {
 		}
 		return false
 	}
-	for _, aliases := range []bool{false, true} {
-		var best chroma.Lexer
-		for _, lexer := range registered {
-			globs := lexer.Config().Filenames
-			if aliases {
-				globs = lexer.Config().AliasFilenames
+	for _, lower := range []bool{false, true} {
+		for _, aliases := range []bool{false, true} {
+			var best chroma.Lexer
+			for _, lexer := range registered {
+				globs := lexer.Config().Filenames
+				if aliases {
+					globs = lexer.Config().AliasFilenames
+				}
+				if matches(globs, lower) && (best == nil || priority(lexer) > priority(best)) {
+					best = lexer
+				}
 			}
-			if matches(globs) && (best == nil || priority(lexer) > priority(best)) {
-				best = lexer
+			if best != nil {
+				return best
 			}
-		}
-		if best != nil {
-			return best
 		}
 	}
 	return nil
