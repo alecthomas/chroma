@@ -172,6 +172,18 @@ func TestGoModuleMatch(t *testing.T) {
 	}
 }
 
+func TestFSharpMatch(t *testing.T) {
+	for filename, expected := range map[string]string{
+		"Program.fs": "FSharp",
+		"core.fth":   "Forth",
+		"core.frt":   "Forth",
+	} {
+		lexer := lexers.Match(filename)
+		assert.NotZero(t, lexer, filename)
+		assert.Equal(t, expected, lexer.Config().Name, filename)
+	}
+}
+
 func TestJustfileMatch(t *testing.T) {
 	justfile := lexers.Get("just")
 	assert.Equal(t, "Justfile", justfile.Config().Name)
