@@ -319,11 +319,6 @@ func assertAt(re *regexp2.Regexp, text []rune, pos int) (bool, error) {
 	if re == nil {
 		return true, nil
 	}
-	matched := false
-	err := re.FindRunesMatches(text, pos, func(match regexp2.MatchView) bool {
-		start, _, _ := match.GroupRange(0)
-		matched = start == pos
-		return false
-	})
-	return matched, err
+	match, err := re.FindRunesMatchStartingAt(text, pos)
+	return match != nil && match.RuneIndex == pos, err
 }

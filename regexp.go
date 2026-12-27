@@ -108,9 +108,6 @@ type CompiledRule struct {
 	flags  string
 	// words, if set, matches this rule instead of Regexp.
 	words *wordMatcher
-	// first and captures avoid running Regexp, and copying groups, needlessly.
-	first    *firstCharFilter
-	captures captures
 }
 
 // CompiledRules is a map of rule name to sequence of compiled rules in that rule.
@@ -263,8 +260,7 @@ func (l *LexerState) Iterator() iter.Seq[Token] { // nolint: gocognit
 				progressed = progressed || len(l.Stack) != depth || len(l.Stack) == 0 || l.Stack[len(l.Stack)-1] != top
 			}
 			var seq iter.Seq[Token]
-			tokenType, single := rule.Type.(TokenType)
-			if !single && rule.Type != nil {
+			if rule.Type != nil {
 				seq = rule.Type.Emit(l.Groups, l)
 			}
 			if !progressed {
@@ -274,11 +270,7 @@ func (l *LexerState) Iterator() iter.Seq[Token] { // nolint: gocognit
 					return
 				}
 			}
-			if single {
-				if tokenType != Ignore && !yield(Token{tokenType, l.Groups[0]}) {
-					return
-				}
-			} else if seq != nil && !yieldTokens(seq, yield) {
+			if seq != nil && !yieldTokens(seq, yield) {
 				return
 			}
 		}
@@ -371,7 +363,6 @@ func (r *RegexLexer) maybeCompile() (err error) {
 					return fmt.Errorf("failed to compile rule %s.%d: %s", state, i, err)
 				}
 				rule.Regexp.MatchTimeout = MatchTimeout
-				rule.first = &firstCharFilter{re: rule.Regexp}
 			}
 		}
 	}
@@ -410,7 +401,6 @@ restart:
 					return fmt.Errorf("%s: %s: %s: %w", r.config.Name, state, rule.Pattern, err)
 				}
 			}
-			rule.captures = ruleCaptures(rule)
 		}
 	}
 	r.compiled = true
@@ -511,28 +501,7 @@ func matchRules(text []rune, pos int, rules []*CompiledRule) (int, *CompiledRule
 				continue
 			}
 			word := string(text[pos:end])
-			switch rule.captures {
-			case captureWhole:
-				return i, rule, []string{word}, nil, nil
-			case captureGroups:
-				return i, rule, []string{word, word}, nil, nil
-			default:
-				return i, rule, []string{word, word}, map[string]string{"0": word, "1": word}, nil
-			}
-		}
-		if pos < len(text) && rule.first.rejects(rule.Regexp, text[pos]) {
-			continue
-		}
-		if rule.captures != captureNamed {
-			groups, err := matchGroups(rule, text, pos)
-			if err != nil {
-				return 0, nil, nil, nil, fmt.Errorf("matching %q: %w", rule.Pattern, err)
-			}
-			if groups != nil {
-				return i, rule, groups, nil, nil
-			}
-			rule.first.missed()
-			continue
+			return i, rule, []string{word, word}, map[string]string{"0": word, "1": word}, nil
 		}
 		match, err := rule.Regexp.FindRunesMatchStartingAt(text, pos)
 		if err != nil {
@@ -548,42 +517,13 @@ func matchRules(text []rune, pos int, rules []*CompiledRule) (int, *CompiledRule
 			}
 			return i, rule, groups, namedGroups, nil
 		}
-		rule.first.missed()
 	}
 	return 0, &CompiledRule{}, nil, nil, nil
-}
-
-// matchGroups returns the groups of rule's match at pos, limited to the whole
-// match if that is all the rule needs, or nil if there is no match.
-func matchGroups(rule *CompiledRule, text []rune, pos int) ([]string, error) {
-	var groups []string
-	err := rule.Regexp.FindRunesMatches(text, pos, func(match regexp2.MatchView) bool {
-		start, length, _ := match.GroupRange(0)
-		if start != pos {
-			return false
-		}
-		count := 1
-		if rule.captures == captureGroups {
-			count = match.GroupCount()
-		}
-		groups = make([]string, count)
-		groups[0] = string(text[pos : pos+length])
-		for i := 1; i < count; i++ {
-			if start, length, ok := match.GroupRange(i); ok {
-				groups[i] = string(text[start : start+length])
-			}
-		}
-		return false
-	})
-	return groups, err
 }
 
 // replace \r and \r\n with \n
 // same as strings.ReplaceAll but more efficient
 func ensureLF(text string) string {
-	if strings.IndexByte(text, '\r') < 0 {
-		return text
-	}
 	buf := make([]byte, len(text))
 	var j int
 	for i := range len(text) {

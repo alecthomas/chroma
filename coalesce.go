@@ -31,34 +31,50 @@ func (d *coalescer) Tokenise(text string, options ...TokeniseOption) (iter.Seq[T
 		return nil, err
 	}
 	return func(yield func(Token) bool) {
-		var prev Token
-		// merged holds the value of prev once it spans several tokens.
-		var merged []byte
+		var run *tokenRun
 		for token := range it {
-			if len(token.Value) == 0 {
+			if token.Value == "" {
 				continue
 			}
-			if prev.Value != "" && prev.Type == token.Type && max(len(prev.Value), len(merged)) < 8192 {
-				if len(merged) == 0 {
-					merged = append(merged, prev.Value...)
+			if run == nil {
+				run = &tokenRun{Token: token}
+			} else if run.Type == token.Type && run.size() < 8192 {
+				run.append(token.Value)
+			} else {
+				if !yield(run.flush()) {
+					return
 				}
-				merged = append(merged, token.Value...)
-				continue
+				run.Token = token
 			}
-			if len(merged) > 0 {
-				prev.Value = string(merged)
-				merged = merged[:0]
-			}
-			if prev.Value != "" && !yield(prev) {
-				return
-			}
-			prev = token
 		}
-		if len(merged) > 0 {
-			prev.Value = string(merged)
-		}
-		if prev.Value != "" {
-			yield(prev)
+		if run != nil {
+			yield(run.flush())
 		}
 	}, nil
+}
+
+// A run lives in Value until the second token moves it into buf.
+type tokenRun struct {
+	Token
+	buf []byte
+}
+
+func (r *tokenRun) size() int {
+	return len(r.Value) + len(r.buf)
+}
+
+func (r *tokenRun) append(value string) {
+	if r.Value != "" {
+		r.buf = append(r.buf, r.Value...)
+		r.Value = ""
+	}
+	r.buf = append(r.buf, value...)
+}
+
+func (r *tokenRun) flush() Token {
+	if len(r.buf) > 0 {
+		r.Value = string(r.buf)
+		r.buf = r.buf[:0]
+	}
+	return r.Token
 }
