@@ -1,0 +1,4 @@
+set(log.attributes["env"], String(log.body)) where log.body != nil and not IsMatch(log.body, "a\"b")
+set(metric.description, "ready") where metric.type == METRIC_DATA_TYPE_GAUGE
+set(log.cache["sample"], {"count": [2, .5e+1, 0xA1]})
+set(log.cache["flags"], Filter([true, false], (x, _) => x == true))
