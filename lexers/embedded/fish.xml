@@ -108,17 +108,17 @@
       </rule>
     </state>
     <state name="data">
-      <rule pattern="(?s)\$?&#34;(\\\\|\\[0-7]+|\\.|[^&#34;\\$])*&#34;">
+      <rule pattern="(?s)\$?&#34;(?:\\.|[^&#34;\\$])*&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
       <rule pattern="&#34;">
         <token type="LiteralStringDouble"/>
         <push state="string"/>
       </rule>
-      <rule pattern="(?s)\$&#39;(\\\\|\\[0-7]+|\\.|[^&#39;\\])*&#39;">
+      <rule pattern="(?s)\$&#39;(?:\\.|[^&#39;\\])*&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
-      <rule pattern="(?s)&#39;(?:\\[\\&#39;]|[^&#39;\\]+|\\)*&#39;">
+      <rule pattern="(?s)&#39;(?:\\.|[^&#39;\\])*&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule pattern=";">
@@ -145,7 +145,7 @@
         <token type="LiteralStringDouble"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="(?s)(\\\\|\\[0-7]+|\\.|[^&#34;\\$])+">
+      <rule pattern="(?s)(?:\\.|[^&#34;\\$])+">
         <token type="LiteralStringDouble"/>
       </rule>
       <rule>
