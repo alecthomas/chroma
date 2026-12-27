@@ -337,7 +337,7 @@
       <rule pattern="&amp;">
         <token type="Keyword"/>
       </rule>
-      <rule pattern="[~^*!&amp;\[\]()&lt;&gt;|+=@:,./?-]">
+      <rule pattern="[~^*!&amp;$\[\]()&lt;&gt;|+=@:,./?-]">
         <token type="Operator"/>
       </rule>
       <rule pattern="(%)([\w-]+)">
