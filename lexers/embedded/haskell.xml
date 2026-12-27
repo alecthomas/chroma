@@ -138,6 +138,10 @@
       <rule pattern="\s+">
         <token type="Text"/>
       </rule>
+      <rule pattern="\{-">
+        <token type="CommentMultiline"/>
+        <push state="comment"/>
+      </rule>
       <rule pattern="&#34;">
         <token type="LiteralString"/>
         <push state="string"/>
