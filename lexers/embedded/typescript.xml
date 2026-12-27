@@ -436,7 +436,7 @@
       <rule pattern="[a-zA-Z_?.$][\w?.$]*(?=\(\) \{)">
         <token type="NameOther" />
       </rule>
-      <rule pattern="((?![0-9])[\w?.$][\w?.$]*)(\s*:\s*)((?![0-9]|(?:true|false|null|undefined|NaN|Infinity)\b)[\w?.$][\w?.$]*)">
+      <rule pattern="((?![0-9])[\w?.$][\w?.$]*)(\s*:\s*)((?![0-9]|(?:true|false|null|undefined|NaN|Infinity)\b)(?!(?:break|case|class|const|continue|default|delete|do|for|function|if|let|new|return|switch|throw|try|var|while|yield)(?![\w$]))[\w?.$][\w?.$]*)">
         <bygroups>
           <token type="NameOther" />
           <token type="Text" />
