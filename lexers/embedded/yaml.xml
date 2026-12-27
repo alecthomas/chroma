@@ -63,7 +63,7 @@
       <rule words="false False FALSE true True TRUE null Off off yes Yes YES OFF On ON no No on NO n N Y y" suffix="\b">
         <token type="KeywordConstant"/>
       </rule>
-      <rule pattern="&#34;(?:\\.|[^&#34;])*&#34;">
+      <rule pattern="&#34;(?:\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
       <rule pattern="&#39;(?:&#39;&#39;|[^&#39;])*&#39;">
@@ -135,14 +135,14 @@
       <rule pattern="[&amp;*][^\s,\[\]{}]+">
         <token type="CommentPreproc"/>
       </rule>
-      <rule pattern="(&#34;(?:\\.|[^&#34;])*&#34;|&#39;(?:&#39;&#39;|[^&#39;])*&#39;)([ \t]*)(:)">
+      <rule pattern="(&#34;(?:\\[\s\S]|[^&#34;\\])*\\?&#34;|&#39;(?:&#39;&#39;|[^&#39;])*&#39;)([ \t]*)(:)">
         <bygroups>
           <token type="NameTag"/>
           <token type="TextWhitespace"/>
           <token type="Punctuation"/>
         </bygroups>
       </rule>
-      <rule pattern="&#34;(?:\\.|[^&#34;])*&#34;">
+      <rule pattern="&#34;(?:\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
       <rule pattern="&#39;(?:&#39;&#39;|[^&#39;])*&#39;">

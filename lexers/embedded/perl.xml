@@ -47,7 +47,7 @@
       <rule pattern="s/(\\\\|\\[^\\]|[^\\/])*/(\\\\|\\[^\\]|[^\\/])*/[egimosx]*">
         <token type="LiteralStringRegex"/>
       </rule>
-      <rule pattern="s!(\\\\|\\!|[^!])*!(\\\\|\\!|[^!])*![egimosx]*">
+      <rule pattern="s!(\\[\s\S]|[^!\\])*\\?!(\\[\s\S]|[^!\\])*\\?![egimosx]*">
         <token type="LiteralStringRegex"/>
       </rule>
       <rule pattern="s\\(\\\\|[^\\])*\\(\\\\|[^\\])*\\[egimosx]*">

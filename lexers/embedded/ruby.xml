@@ -55,10 +55,10 @@
       <rule pattern="\:@{0,2}(===|\[\]=|&lt;=&gt;|\*\*|==|&gt;=|\+@|&lt;&gt;|&gt;&gt;|&lt;&lt;|-@|\[\]|~|`|\^|\||&amp;|&lt;|%|/|&gt;|\+|-|\*)">
         <token type="LiteralStringSymbol"/>
       </rule>
-      <rule pattern=":&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
+      <rule pattern=":&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;">
         <token type="LiteralStringSymbol"/>
       </rule>
-      <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
+      <rule pattern="&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule pattern=":&#34;">

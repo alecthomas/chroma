@@ -28,7 +28,7 @@
       <rule pattern="=">
         <token type="KeywordPseudo"/>
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;\n])*[&#34;\n]">
+      <rule pattern="&#34;(\\[^\n]|[^&#34;\n\\])*\\?[&#34;\n]">
         <token type="LiteralString"/>
       </rule>
       <rule pattern="&#39;\\.&#39;|&#39;[^\\]&#39;">

@@ -43,7 +43,7 @@
       <rule pattern="&quot;"><token type="LiteralStringDouble" /><push
           state="string"
         /></rule>
-      <rule pattern="(?s)\$&#x27;(\\\\|\\[0-7]+|\\.|[^&#x27;\\])*&#x27;"><token
+      <rule pattern="(?s)\$&#x27;(\\.|[^&#x27;\\])*&#x27;"><token
           type="LiteralStringSingle"
         /></rule>
       <rule pattern="(?s)&#x27;.*?&#x27;"><token
@@ -64,7 +64,7 @@
       <rule pattern="&quot;"><token type="LiteralStringDouble" /><pop
           depth="1"
         /></rule>
-      <rule pattern="(?s)(\\\\|\\[0-7]+|\\.|[^&quot;\\$])+"><token
+      <rule pattern="(?s)(\\.|[^&quot;\\$])+"><token
           type="LiteralStringDouble"
         /></rule>
     </state>
@@ -75,7 +75,7 @@
       <rule pattern="\("><token type="LiteralStringInterpol" /><push
           state="interpolation"
         /></rule>
-      <rule pattern="(?s)(\\\\|\\[0-7]+|\\.|[^&quot;\\(])+"><token
+      <rule pattern="(?s)(\\.|[^&quot;\\(])+"><token
           type="LiteralStringDouble"
         /></rule>
     </state>

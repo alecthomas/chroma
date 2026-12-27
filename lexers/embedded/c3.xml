@@ -13,13 +13,13 @@
         <token type="Punctuation" />
         <pop depth="1" />
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralStringDouble" />
       </rule>
-      <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
+      <rule pattern="&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;">
         <token type="LiteralStringChar" />
       </rule>
-      <rule pattern="`(\\\\|\\`|[^`])*`">
+      <rule pattern="`(\\[\s\S]|[^`\\])*\\?`">
         <token type="LiteralStringDouble" />
       </rule>
       <rule pattern="[+-]?(?:0(?:[xX][0-9a-fA-F](?:_*[0-9a-fA-F])*|[oO][0-7](?:_*[0-7])*|[bB][10](?:_*[10])*)|[0-9](?:_*[0-9])*(?:\.[0-9](?:_*[0-9])*)?(?:_*[eE][+-]?[0-9]+)?)(?:[iIuU](?:8|16|32|64|128)?|[fF](?:32|64)?|[uU][lL])?">
@@ -70,13 +70,13 @@
         <token type="Punctuation" />
         <pop depth="1" />
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralStringDouble" />
       </rule>
-      <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
+      <rule pattern="&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;">
         <token type="LiteralStringChar" />
       </rule>
-      <rule pattern="`(\\\\|\\`|[^`])*`">
+      <rule pattern="`(\\[\s\S]|[^`\\])*\\?`">
         <token type="LiteralStringDouble" />
       </rule>
       <rule pattern="[+-]?(?:0(?:[xX][0-9a-fA-F](?:_*[0-9a-fA-F])*|[oO][0-7](?:_*[0-7])*|[bB][10](?:_*[10])*)|[0-9](?:_*[0-9])*(?:\.[0-9](?:_*[0-9])*)?(?:_*[eE][+-]?[0-9]+)?)(?:[iIuU](?:8|16|32|64|128)?|[fF](?:32|64)?|[uU][lL])?">
@@ -212,13 +212,13 @@
       <rule words=":: ,">
         <token type="Punctuation" />
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralStringDouble" />
       </rule>
-      <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
+      <rule pattern="&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;">
         <token type="LiteralStringChar" />
       </rule>
-      <rule pattern="`(\\\\|\\`|[^`])*`">
+      <rule pattern="`(\\[\s\S]|[^`\\])*\\?`">
         <token type="LiteralStringDouble" />
       </rule>
       <rule pattern="(\s*)(\{)(?=\s*[$@]?(?:_)?[A-Z][a-zA-Z_0-9]*(?:\s*,\s*[$@]?(?:_)?[A-Z][a-zA-Z_0-9]*)*\s*\})">
@@ -316,13 +316,13 @@
       <rule pattern="\A#! ?/.*?\n">
         <token type="CommentHashbang" />
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralStringDouble" />
       </rule>
-      <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
+      <rule pattern="&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;">
         <token type="LiteralStringChar" />
       </rule>
-      <rule pattern="`(\\\\|\\`|[^`])*`">
+      <rule pattern="`(\\[\s\S]|[^`\\])*\\?`">
         <token type="LiteralStringDouble" />
       </rule>
       <rule pattern="([_a-z][a-z0-9_]*)(::)">

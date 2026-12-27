@@ -21,13 +21,13 @@
       <rule pattern="'''(?:\\.|[^\\])*?'''">
         <token type="LiteralStringDoc"/>
       </rule>
-      <rule pattern="'(\\\\|\\'|[^'])*'">
+      <rule pattern="'(\\[\s\S]|[^'\\])*\\?'">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule pattern="`[^`]*`">
         <token type="LiteralStringBacktick"/>
       </rule>
-      <rule pattern="&quot;(\\\\|\\&quot;|[^&quot;])*&quot;">
+      <rule pattern="&quot;(\\[\s\S]|[^&quot;\\])*\\?&quot;">
         <token type="NameVariable"/>
       </rule>
       <rule words="true false null" prefix="\b" suffix="\b">

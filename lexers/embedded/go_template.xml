@@ -20,7 +20,7 @@
         <token type="Operator"/>
         <push state="subexpression"/>
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralString"/>
       </rule>
       <rule>
@@ -56,7 +56,7 @@
       <rule pattern="\$|[$]?\.(?:[^\W\d]\w*)?">
         <token type="NameAttribute"/>
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralString"/>
       </rule>
       <rule pattern="-?\d+i">

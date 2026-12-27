@@ -1,0 +1,14 @@
+[
+  {"type":"NameBuiltin","value":"echo"},
+  {"type":"Text","value":" -e "},
+  {"type":"LiteralStringDouble","value":"\"\\033[1mx\\033[1mx\\033[1mx\\033[1mx\\033[1mx\\033[1mx\\033[1mx\\033[1mx\\033[1mx\\033[1mx\\033[1mx\\033[1mx\\033[1mx\\033[1mx\\033[1mx\\033[1mx\\033[1mx\\033[1mx\\033[1mx\\033[1mx"},
+  {"type":"NameVariable","value":"$1"},
+  {"type":"LiteralStringDouble","value":"\""},
+  {"type":"Text","value":"\n"},
+  {"type":"NameBuiltin","value":"echo"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringDouble","value":"\"\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d"},
+  {"type":"NameVariable","value":"$x"},
+  {"type":"LiteralStringDouble","value":"\""},
+  {"type":"Text","value":"\n"}
+]

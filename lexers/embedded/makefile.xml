@@ -64,10 +64,10 @@
           <using lexer="Bash"/>
         </bygroups>
       </rule>
-      <rule pattern="(?s)&#34;(\\\\|\\.|[^&#34;\\])*&#34;">
+      <rule pattern="(?s)&#34;(\\.|[^&#34;\\])*&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
-      <rule pattern="(?s)&#39;(\\\\|\\.|[^&#39;\\])*&#39;">
+      <rule pattern="(?s)&#39;(\\.|[^&#39;\\])*&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule pattern="(?&lt;!\w)([^\n:]+)(:+)([ \t]*)">

@@ -206,10 +206,10 @@
       <rule pattern=",">
         <token type="Punctuation" />
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralStringDouble" />
       </rule>
-      <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
+      <rule pattern="&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;">
         <token type="LiteralStringSingle" />
       </rule>
       <rule pattern="`">
@@ -461,10 +461,10 @@
       <rule pattern="[0-9][0-9_]*n?">
         <token type="LiteralNumberInteger" />
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralStringDouble" />
       </rule>
-      <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
+      <rule pattern="&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;">
         <token type="LiteralStringSingle" />
       </rule>
       <rule pattern="`">

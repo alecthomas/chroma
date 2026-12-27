@@ -24,7 +24,7 @@
           <token type="Keyword"/>
         </bygroups>
       </rule>
-      <rule pattern="(&#34;(?:\\&#34;|\\\\|[^&#34;])+&#34;)([ \t]*)(=)([ \t]*)">
+      <rule pattern="(&#34;(?:\\[\s\S]|[^&#34;\\])+\\?&#34;)([ \t]*)(=)([ \t]*)">
         <bygroups>
           <token type="NameAttribute"/>
           <token type="Text"/>
