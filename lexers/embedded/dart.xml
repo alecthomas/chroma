@@ -182,7 +182,7 @@
       <rule pattern="0[xX][0-9a-fA-F](?:_*[0-9a-fA-F])*">
         <token type="LiteralNumberHex"/>
       </rule>
-      <rule pattern="\d(?:_*\d)*(\.(?:\d(?:_*\d)*)?)?([eE][+-]?\d(?:_*\d)*)?">
+      <rule pattern="\d(?:_*\d)*(\.\d(?:_*\d)*)?([eE][+-]?\d(?:_*\d)*)?">
         <token type="LiteralNumber"/>
       </rule>
       <rule pattern="\n">
