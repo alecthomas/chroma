@@ -1,0 +1,8 @@
+:8080 {
+	respond <<HTML
+		line
+		line
+		line
+		line
+		line
+}

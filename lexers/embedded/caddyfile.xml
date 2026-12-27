@@ -458,11 +458,10 @@
       </rule>
     </state>
     <state name="heredoc">
-      <rule pattern="(&lt;&lt;([a-zA-Z0-9_-]+))(\n(.*|\n)*)(\s*)(\2)">
+      <rule pattern="(?s)(&lt;&lt;([a-zA-Z0-9_-]+))(\n.*)(\s*)(\2)">
         <bygroups>
           <token type="LiteralStringHeredoc"/>
           <token type="Ignore"/>
-          <token type="LiteralString"/>
           <token type="LiteralString"/>
           <token type="LiteralString"/>
           <token type="LiteralStringHeredoc"/>
