@@ -297,6 +297,7 @@ type RegexLexer struct {
 
 	mu             sync.Mutex
 	compiled       bool
+	mutableRules   bool
 	rawRules       Rules
 	rawWords       ruleWords
 	rules          map[string][]*CompiledRule
@@ -403,8 +404,53 @@ restart:
 			}
 		}
 	}
+	// Custom callbacks may mutate state.Rules; built-in XML actions never do.
+	r.mutableRules = hasCustomCallbacks(r.rules)
 	r.compiled = true
 	return nil
+}
+
+func hasCustomCallbacks(rules CompiledRules) bool {
+	for _, stateRules := range rules {
+		for _, rule := range stateRules {
+			if isCustomMutator(rule.Mutator) || isCustomEmitter(rule.Type) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func isCustomMutator(m Mutator) bool {
+	switch m := m.(type) {
+	case nil, *pushMutator, *popMutator:
+		return false
+	case *multiMutator:
+		return m != nil && slices.ContainsFunc(m.Mutators, isCustomMutator)
+	default:
+		return true
+	}
+}
+
+func isCustomEmitter(e Emitter) bool {
+	switch e := e.(type) {
+	case nil, TokenType, *usingEmitter, *usingSelfEmitter:
+		return false
+	case *byGroupsEmitter:
+		return e != nil && slices.ContainsFunc(e.emitterList, isCustomEmitter)
+	case *usingByGroup:
+		return e != nil && slices.ContainsFunc(e.Emitters, isCustomEmitter)
+	default:
+		return true
+	}
+}
+
+func cloneCompiledRules(src CompiledRules) CompiledRules {
+	dst := make(CompiledRules, len(src))
+	for state, rules := range src {
+		dst[state] = slices.Clone(rules)
+	}
+	return dst
 }
 
 func (r *RegexLexer) fetchRules() error {
@@ -477,6 +523,10 @@ func (r *RegexLexer) Tokenise(text string, opts ...TokeniseOption) (iter.Seq[Tok
 		text += "\n"
 		newlineAdded = true
 	}
+	rules := r.rules
+	if r.mutableRules {
+		rules = cloneCompiledRules(r.rules)
+	}
 	state := &LexerState{
 		Registry:       r.registry,
 		newlineAdded:   newlineAdded,
@@ -484,7 +534,7 @@ func (r *RegexLexer) Tokenise(text string, opts ...TokeniseOption) (iter.Seq[Tok
 		Lexer:          r,
 		Text:           []rune(text),
 		Stack:          []string{options.State},
-		Rules:          r.rules,
+		Rules:          rules,
 		mutatorContext: map[any]any{},
 	}
 	return state.Iterator(), nil
