@@ -266,6 +266,9 @@
         </bygroups>
         <push state="value"/>
       </rule>
+      <rule pattern="(?&lt;=\})(?=[ \t]*:(?&gt;#\{[^{}]*\}|[^{};])+[;}])">
+        <push state="attr"/>
+      </rule>
       <rule pattern="#\{">
         <token type="LiteralStringInterpol"/>
         <push state="interpolation"/>

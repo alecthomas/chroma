@@ -8,7 +8,7 @@
   </config>
   <rules>
     <state name="root">
-      <rule pattern="(^\s*)((?:(?:public|private|protected|static|strictfp)(?:\s+))*)(record)\b">
+      <rule pattern="(^\s*)((?:(?:public|private|protected|static|strictfp)(?:\s+))*)(record)\b(?=\s+[\w$]+\s*[&lt;(])">
         <bygroups>
           <token type="TextWhitespace" />
           <usingself state="root" />
