@@ -190,8 +190,19 @@
       <rule pattern="&lt;&lt;&lt;">
         <token type="Operator"/>
       </rule>
-      <rule pattern="&lt;&lt;(-)?[ \t]*(?:([&#39;&#34;])(.+?)\2|\\?([^\s&#39;&#34;\\;&amp;|&lt;&gt;()]+))(?=[\s;&amp;|&lt;&gt;()]).*\n(?:.*\n)*?(?(1)\t*)(?:\3|\4)(?=\r?$)">
-        <token type="LiteralString"/>
+      <rule pattern="(&lt;&lt;)(-)?([ \t]*)(?:([&#39;&#34;])(.+?)(\4)|(\\?)([^\s&#39;&#34;\\;&amp;|&lt;&gt;()]+))(?=[\s;&amp;|&lt;&gt;()])(.*\n)((?:.*\n)*?(?(2)\t*)(?:\5|\8)(?=\r?$))">
+        <bygroups>
+          <token type="LiteralString"/>
+          <token type="LiteralString"/>
+          <token type="LiteralString"/>
+          <token type="LiteralString"/>
+          <token type="LiteralString"/>
+          <token type="LiteralString"/>
+          <token type="LiteralString"/>
+          <token type="LiteralString"/>
+          <usingself state="root"/>
+          <token type="LiteralString"/>
+        </bygroups>
       </rule>
       <rule words="&amp;&amp; ||">
         <token type="Operator"/>
