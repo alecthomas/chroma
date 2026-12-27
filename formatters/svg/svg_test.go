@@ -59,6 +59,24 @@ func TestUnsetColoursAreOmitted(t *testing.T) {
 	assert.NotContains(t, w.String(), "<rect")
 }
 
+func TestTokenBackgroundPositionCountsRunes(t *testing.T) {
+	style, err := chroma.NewStyle("test", chroma.StyleEntries{
+		chroma.Background: "bg:#ffffff",
+		chroma.Keyword:    "bg:#ff0000",
+	})
+	assert.NoError(t, err)
+	w := &strings.Builder{}
+	assert.NoError(t, New().Format(w, style, chroma.Literator(
+		chroma.Token{Type: chroma.Text, Value: "éé"},
+		chroma.Token{Type: chroma.Keyword, Value: "x\n"},
+	)))
+	// "éé" is two cells wide, so the highlighted "x" starts at 2ch, is 1ch
+	// wide, and the canvas is 3 cells (24px) wide.
+	assert.Contains(t, w.String(), `x="2ch"`)
+	assert.Contains(t, w.String(), `width="1ch"`)
+	assert.Contains(t, w.String(), `<svg width="24px"`)
+}
+
 func decodeSVG(t *testing.T, doc string) (fontFamily, style string) {
 	t.Helper()
 	dec := xml.NewDecoder(strings.NewReader(doc))
