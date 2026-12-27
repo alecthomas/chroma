@@ -1,0 +1,2 @@
+#let ratio = 16 / 9
+#let half = calc.floor(x / 2) // comment

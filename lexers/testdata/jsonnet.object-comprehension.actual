@@ -1,0 +1,7 @@
+{
+  modules: {
+    [name]: std.length(name),
+    for name in ["a", "bc"]
+  },
+  evens: { [std.toString(x)]: x for x in [2, 4] if x > 2 },
+}

@@ -1,0 +1,12 @@
+[
+  {"type":"Keyword","value":"[Desktop Entry]"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"NameAttribute","value":"Name"},
+  {"type":"Operator","value":"="},
+  {"type":"LiteralString","value":"App"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"NameAttribute","value":"Categories"},
+  {"type":"Operator","value":"="},
+  {"type":"LiteralString","value":"Game;"},
+  {"type":"TextWhitespace","value":"\n"}
+]

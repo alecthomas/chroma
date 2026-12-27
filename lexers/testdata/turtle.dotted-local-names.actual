@@ -1,0 +1,4 @@
+@prefix bacnet: <http://example.org/bacnet#> .
+#
+<a> bacnet:object-type bacnet:ObjectType.device ;
+    bacnet:x bacnet:v1.2.3 .
