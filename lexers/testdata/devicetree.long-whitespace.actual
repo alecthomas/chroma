@@ -1,0 +1,6 @@
+/ {
+	model                                        = "a";
+	compatible /* one */ , /* two */ other                                        ;
+	foo
+																																								bar
+};
