@@ -614,3 +614,23 @@ func TestStyleCache(t *testing.T) {
 
 	assert.Equal(t, styleCacheLimit, len(f.styleCache.cache))
 }
+
+func TestWithCustomCSSSubCategoryNotDuplicated(t *testing.T) {
+	// LiteralString and NameFunction are sub-category token types, so their
+	// custom CSS must be applied once, not once as the sub-category and
+	// again as the token type itself.
+	f := New(WithClasses(false), WithCustomCSS(map[chroma.TokenType]string{
+		chroma.Name:          `font-variant: small-caps;`,
+		chroma.NameFunction:  `text-decoration: underline;`,
+		chroma.LiteralString: `background: blue;`,
+	}))
+	var buf bytes.Buffer
+	err := f.Format(&buf, styles.Fallback, chroma.Literator(
+		chroma.Token{Type: chroma.NameFunction, Value: "main"},
+		chroma.Token{Type: chroma.LiteralString, Value: `"FOO"`},
+	))
+	assert.NoError(t, err)
+	assert.Equal(t, 1, strings.Count(buf.String(), "font-variant:small-caps"))
+	assert.Equal(t, 1, strings.Count(buf.String(), "text-decoration:underline"))
+	assert.Equal(t, 1, strings.Count(buf.String(), "background:blue"))
+}
