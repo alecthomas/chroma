@@ -1,0 +1,2 @@
+input[name$="-title"] { color: red; }
+a[href^="https"], a[class*="btn"], a[lang|="en"], a[rel~="tag"] { color: blue; }
