@@ -1,0 +1,17 @@
+/* one */ local a = 1; /* two
+/* */ local b = 2; /**/
+/** doc */
+{
+  local /* name */ c = a,
+  first: |||
+    one ||| two
+      |||
+
+    three
+  |||,
+  between: b,
+  second: |||-
+      four
+    ||| % c,
+  last: a,
+}
