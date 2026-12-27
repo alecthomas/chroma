@@ -1,0 +1,14 @@
+````
+```go
+# example
+```
+# still inside
+`````
+
+```` go title="example.go"
+var n = 1
+````
+
+# Outside
+
+Use `n` here.
