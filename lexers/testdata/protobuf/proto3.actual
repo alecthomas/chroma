@@ -33,7 +33,7 @@ message SearchRequest {
 }
 
 message SearchResponse {
-  repeated Result results = 1;
+  repeated .com.example.foo.Result results = 1;
 }
 
 message Result {
@@ -45,12 +45,12 @@ message Result {
 enum Status {
   STATUS_UNSPECIFIED = 0;
   STATUS_ACTIVE = 1;
-  STATUS_INACTIVE = 2 [(custom_option) = "hello"];
+  STATUS_INACTIVE = 2 [(custom_option).name = "hello"];
 }
 
 service SearchService {
   rpc Search(SearchRequest) returns (SearchResponse);
-  rpc StreamResults(SearchRequest) returns (stream SearchResponse);
+  rpc StreamResults(.com.example.foo.SearchRequest) returns (stream .com.example.foo.SearchResponse);
   rpc BidiStream(stream SearchRequest) returns (stream SearchResponse);
   rpc WithOption(SearchRequest) returns (SearchResponse) {
     option (google.api.http) = {post: "/v1/search"};

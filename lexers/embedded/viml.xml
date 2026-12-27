@@ -41,10 +41,10 @@
       <rule pattern="[ \t]+">
         <token type="Text"/>
       </rule>
-      <rule pattern="/(\\\\|\\/|[^\n/])*/">
+      <rule pattern="/(\\[^\n]|[^\n/\\])*\\?/">
         <token type="LiteralStringRegex"/>
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^\n&#34;])*&#34;">
+      <rule pattern="&#34;(\\[^\n]|[^\n&#34;\\])*\\?&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
       <rule pattern="&#39;(&#39;&#39;|[^\n&#39;])*&#39;">

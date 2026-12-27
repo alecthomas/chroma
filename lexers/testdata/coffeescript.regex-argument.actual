@@ -1,0 +1,6 @@
+words = line.match /\w+/g
+return if name.match /^[a-z\/]+$/i
+parts = path.replace(/\\/g, '/').split /,\s*/
+half = total / 2 / count
+half = total/2/count
+total /= 2

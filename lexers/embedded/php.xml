@@ -147,15 +147,13 @@
           <token type="LiteralStringDelimiter"/>
         </bygroups>
       </rule>
-      <rule pattern="(&lt;&lt;&lt;)(&#34;?)((?:[_a-z]|[^\x00-\x7f])(?:\w|[^\x00-\x7f])*)(\2\n.*?\n\s*)(\3)(;?)(\n)">
+      <rule pattern="(&lt;&lt;&lt;)(&#34;?)((?:[_a-z]|[^\x00-\x7f])(?:\w|[^\x00-\x7f])*)(\2\n(?&gt;\{\$[^{}]*\}|.)*?^[ \t]*)(?-i:(\3))(?!\w|[^\x00-\x7f])">
         <bygroups>
           <token type="LiteralString"/>
           <token type="LiteralString"/>
           <token type="LiteralStringDelimiter"/>
           <token type="LiteralString"/>
           <token type="LiteralStringDelimiter"/>
-          <token type="Punctuation"/>
-          <token type="Text"/>
         </bygroups>
       </rule>
       <rule pattern="\s+">

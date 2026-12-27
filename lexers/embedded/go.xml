@@ -105,7 +105,7 @@
       <rule pattern="&#34;(\\[^\n]|[^\\&#34;\n])*&#34;">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="(&lt;&lt;=|&gt;&gt;=|&lt;&lt;|&gt;&gt;|&lt;=|&gt;=|&amp;\^=|&amp;\^|\+=|-=|\*=|/=|%=|&amp;=|\|=|\^=|&amp;&amp;|\|\||&lt;-|\+\+|--|==|!=|:=|=|\.\.\.|[+\-*/%&amp;])">
+      <rule pattern="(&lt;&lt;=|&gt;&gt;=|&lt;&lt;|&gt;&gt;|&lt;=|&gt;=|&amp;\^=|&amp;\^|\+=|-=|\*=|/=|%=|&amp;=|\|=|\^=|&amp;&amp;|\|\||&lt;-|\+\+|--|==|!=|:=|\.\.\.|[+\-*/%&amp;|^&lt;&gt;=!])">
         <token type="Operator"/>
       </rule>
       <rule pattern="([_\p{L}]\w*)(\s*)(\()">
@@ -115,7 +115,7 @@
           <token type="Punctuation"/>
         </bygroups>
       </rule>
-      <rule pattern="[|^&lt;&gt;=!()\[\]{}.,;:~]">
+      <rule pattern="[()\[\]{}.,;:~]">
         <token type="Punctuation"/>
       </rule>
       <rule pattern="[^\W\d]\w*">

@@ -19,7 +19,7 @@
       <rule pattern="/\*.*?\*/">
         <token type="CommentMultiline"/>
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralString"/>
       </rule>
       <rule words="and as each else error false if in is let meta not null or otherwise section shared then true try type" suffix="\b">

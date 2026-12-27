@@ -1,0 +1,10 @@
+[
+  {"type":"CommentSingle","value":"# Snippet\n"},
+  {"type":"Text","value":"\n  "},
+  {"type":"Punctuation","value":"{"},
+  {"type":"Text","value":"\n\n\t"},
+  {"type":"Keyword","value":"debug"},
+  {"type":"Text","value":"\n"},
+  {"type":"Punctuation","value":"}"},
+  {"type":"Text","value":"\n"}
+]

@@ -1,0 +1,8 @@
+[
+  {"type":"LiteralStringSingle","value":"'it\\'s'"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"\u0026"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringSingle","value":"'x'"},
+  {"type":"Text","value":"\n"}
+]

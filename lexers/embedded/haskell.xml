@@ -65,6 +65,9 @@
       <rule pattern="&#39;[^\\]&#39;">
         <token type="LiteralStringChar"/>
       </rule>
+      <rule pattern="&#39;\\.&#39;">
+        <token type="LiteralStringChar"/>
+      </rule>
       <rule pattern="^[_\p{Ll}][\w\&#39;]*">
         <token type="NameFunction"/>
       </rule>
@@ -134,6 +137,10 @@
     <state name="import">
       <rule pattern="\s+">
         <token type="Text"/>
+      </rule>
+      <rule pattern="\{-">
+        <token type="CommentMultiline"/>
+        <push state="comment"/>
       </rule>
       <rule pattern="&#34;">
         <token type="LiteralString"/>

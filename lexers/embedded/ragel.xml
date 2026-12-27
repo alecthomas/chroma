@@ -5,7 +5,7 @@
   </config>
   <rules>
     <state name="host">
-      <rule pattern="([^{}\&#39;&#34;/#]+|[^\\]\\[{}]|&#34;(\\\\|\\&#34;|[^&#34;])*&#34;|&#39;(\\\\|\\&#39;|[^&#39;])*&#39;|//.*$\n?|/\*(.|\n)*?\*/|\#.*$\n?|/(?!\*)(\\\\|\\/|[^/])*/|/)+">
+      <rule pattern="([^{}\&#39;&#34;/#]+|[^\\]\\[{}]|&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;|&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;|//.*$\n?|/\*(.|\n)*?\*/|\#.*$\n?|/(?!\*)(\\[\s\S]|[^/\\])*\\?/|/)+">
         <token type="Other"/>
       </rule>
       <rule pattern="\{">
@@ -31,16 +31,16 @@
       </rule>
     </state>
     <state name="literals">
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
+      <rule pattern="&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="\[(\\\\|\\\]|[^\]])*\]">
+      <rule pattern="\[(\\[\s\S]|[^\]\\])*\\?\]">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="/(?!\*)(\\\\|\\/|[^/])*/">
+      <rule pattern="/(?!\*)(\\[\s\S]|[^/\\])*\\?/">
         <token type="LiteralStringRegex"/>
       </rule>
     </state>

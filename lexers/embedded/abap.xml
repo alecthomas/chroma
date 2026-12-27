@@ -26,13 +26,25 @@
       <rule pattern="&lt;\S+&gt;">
         <token type="NameVariable"/>
       </rule>
-      <rule pattern="\w[\w~]*(?:(\[\])|-&gt;\*)?">
+      <rule pattern="%?\w[\w~]*(?:(\[\])|-&gt;\*)?">
         <token type="NameVariable"/>
       </rule>
     </state>
     <state name="root">
       <rule>
         <include state="common"/>
+      </rule>
+      <rule pattern="(@)(DATA)(?=\()">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="Keyword"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(@)(\w[\w~]*(?:\[\]|-&gt;\*)?)">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="NameVariable"/>
+        </bygroups>
       </rule>
       <rule pattern="CALL\s+(?:BADI|CUSTOMER-FUNCTION|FUNCTION)">
         <token type="Keyword"/>
@@ -124,7 +136,7 @@
       <rule>
         <include state="variable-names"/>
       </rule>
-      <rule pattern="[?*&lt;&gt;=\-+&amp;]">
+      <rule pattern="[?*&lt;&gt;=\-+&amp;@#]">
         <token type="Operator"/>
       </rule>
       <rule pattern="&#39;(&#39;&#39;|[^&#39;])*&#39;">

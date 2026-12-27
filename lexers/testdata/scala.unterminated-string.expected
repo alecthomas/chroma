@@ -1,0 +1,11 @@
+[
+  {"type":"Keyword","value":"val"},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"path"},
+  {"type":"Text","value":" "},
+  {"type":"Keyword","value":"="},
+  {"type":"Text","value":" "},
+  {"type":"Error","value":"\""},
+  {"type":"NameClass","value":"\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d"},
+  {"type":"Text","value":"\n"}
+]

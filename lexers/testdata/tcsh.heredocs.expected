@@ -1,0 +1,15 @@
+[
+  {"type":"Text","value":"cat "},
+  {"type":"LiteralString","value":"\u003c\u003cEOF | sort\nit's not EOF yet\n\tEOF\nEOF"},
+  {"type":"Text","value":"\ncat "},
+  {"type":"LiteralString","value":"\u003c\u003c 'EOF'\nit's $HOME\nEOF\n'EOF'"},
+  {"type":"Text","value":"\ncat "},
+  {"type":"LiteralString","value":"\u003c\u003c\\EOF\nit's $HOME\nEOF\n\\EOF"},
+  {"type":"Text","value":"\ncat "},
+  {"type":"LiteralString","value":"\u003c\u003c'END OF; FILE'\nit's\nEND OF; FILE\n'END OF; FILE'"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameBuiltin","value":"echo"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringSingle","value":"'done'"},
+  {"type":"Text","value":"\n"}
+]

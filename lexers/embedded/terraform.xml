@@ -133,7 +133,7 @@
       </rule>
     </state>
     <state name="declaration">
-      <rule pattern="(\s*)(&#34;(?:\\\\|\\&#34;|[^&#34;])*&#34;)(\s*)">
+      <rule pattern="(\s*)(&#34;(?:\\[\s\S]|[^&#34;\\])*\\?&#34;)(\s*)">
         <bygroups>
           <token type="Text" />
           <token type="NameAttribute" />

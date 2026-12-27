@@ -1,0 +1,9 @@
+@mixin set($property, $value) {
+  #{$property}: $value;
+  #{$property}-top: $value;
+  #{$property}: #{$value}
+}
+
+#{$selector}:hover {
+  #{$parent}:nth-child(2) #{$child} { color: red; }
+}

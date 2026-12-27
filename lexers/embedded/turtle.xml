@@ -68,10 +68,9 @@
       </rule>
     </state>
     <state name="end-of-string">
-      <rule pattern="(@)([a-z]+(:?-[a-z0-9]+)*)">
+      <rule pattern="(@)([a-z]+(?:-[a-z0-9]+)*)">
         <bygroups>
           <token type="Operator"/>
-          <token type="GenericEmph"/>
           <token type="GenericEmph"/>
         </bygroups>
         <pop depth="2"/>

@@ -117,6 +117,9 @@
       <rule pattern="[\w-]+">
         <token type="NameTag"/>
       </rule>
+      <rule pattern="\$[\w-]+">
+        <token type="NameVariable"/>
+      </rule>
       <rule pattern="&amp;">
         <token type="Keyword"/>
       </rule>
@@ -365,7 +368,7 @@
         <token type="NameAttribute"/>
         <push state="old-style-attr"/>
       </rule>
-      <rule pattern="(?=.+?[=:]([^a-z]|$))">
+      <rule pattern="(?=[^\n\[]+?[=:]([^a-z]|$))">
         <token type="NameAttribute"/>
         <push state="new-style-attr"/>
       </rule>

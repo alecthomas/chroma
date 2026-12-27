@@ -1,0 +1,67 @@
+<lexer>
+  <config>
+    <name>Go Module</name>
+    <alias>go-mod</alias>
+    <alias>gomod</alias>
+    <alias>go-work</alias>
+    <filename>go.mod</filename>
+    <filename>go.work</filename>
+    <priority>2</priority>
+  </config>
+  <rules>
+    <state name="root">
+      <rule pattern="^([ \t]*)(exclude|go|godebug|ignore|module|replace|require|retract|tool|toolchain|use)(?=[ \t(]|$)">
+        <bygroups>
+          <token type="Text"/>
+          <token type="Keyword"/>
+        </bygroups>
+      </rule>
+      <rule pattern="\(">
+        <token type="Punctuation"/>
+        <push state="block"/>
+      </rule>
+      <rule>
+        <include state="line"/>
+      </rule>
+    </state>
+    <state name="block">
+      <rule pattern="\)">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="line"/>
+      </rule>
+    </state>
+    <state name="line">
+      <rule pattern="\n|[^\S\n]+">
+        <token type="Text"/>
+      </rule>
+      <rule pattern="//.*">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule pattern="=&gt;(?=\s)">
+        <token type="Operator"/>
+      </rule>
+      <rule pattern="[\[\](){},]">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="&#34;(?:\\.|[^&#34;\\\n])*&#34;?|`[^`\n]*`?">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="(?:go|v)?\d+(?:\.\d+)*(?:rc\d+|beta\d+)?(?:[-+][\w.+-]*)?(?=[\s\[\](){},]|//|$)">
+        <token type="LiteralNumber"/>
+      </rule>
+      <rule pattern="([a-z]\w*)(=)([^\s\[\](){},]+)">
+        <bygroups>
+          <token type="NameAttribute"/>
+          <token type="Operator"/>
+          <token type="LiteralString"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(?:(?!//)[^\s\[\](){},])+">
+        <token type="NameNamespace"/>
+      </rule>
+    </state>
+  </rules>
+</lexer>

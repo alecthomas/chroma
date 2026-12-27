@@ -1,0 +1,6 @@
+Section "Screen"
+	Identifier "Screen0"
+	SubSection "Display"
+		Depth 24
+	EndSubSection
+EndSection

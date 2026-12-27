@@ -1,0 +1,4 @@
+root: 'C:\'
+name: 'O''Brien'
+paths: ['D:\', 'E:\']
+labels: {'user''s name': 'Ada'}

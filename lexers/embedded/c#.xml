@@ -10,7 +10,7 @@
   </config>
   <rules>
     <state name="root">
-      <rule pattern="^\s*\[.*?\]">
+      <rule pattern="^\s*\[(?&gt;@&#34;(?:&#34;&#34;|[^&#34;])*&#34;|&#34;(?:\\.|[^&#34;\\\n])*&#34;|&#39;(?:\\.|[^&#39;\\\n])+&#39;|\[[^\[\]&#34;&#39;]*\]|[^\[\]&#34;])*\]">
         <token type="NameAttribute"/>
       </rule>
       <rule pattern="[^\S\n]+">
@@ -49,7 +49,7 @@
       <rule pattern="\$&#34;(?&gt;\\.|\{\{|\{(?:[^{}&#34;]|&#34;(?:\\.|[^\\&#34;{}\n])*&#34;|\{(?:[^{}&#34;]|&#34;(?:\\.|[^\\&#34;{}\n])*&#34;)*\})*\}|[^\\&#34;])*&#34;">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;\n])*(&#34;(u8)?|\n)">
+      <rule pattern="&#34;(\\[^\n]|[^&#34;\n\\])*\\?(&#34;(u8)?|\n)">
         <token type="LiteralString"/>
       </rule>
       <rule pattern="&#39;\\(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|x[0-9a-fA-F]{1,4}|.)&#39;|&#39;[^\\]&#39;">
@@ -58,7 +58,10 @@
       <rule pattern="(0[xX][0-9a-fA-F_]+|0[bB][01_]+)([uU][lL]?|[lL][uU]?)?|\d[_\d]*(\.\d[_\d]*)?([eE][+-]?\d[_\d]*)?([fFdDmM]|[uU][lL]?|[lL][uU]?)?">
         <token type="LiteralNumber"/>
       </rule>
-      <rule pattern="#[ \t]*(if|endif|else|elif|define|undef|line|error|warning|region|endregion|pragma|nullable)\b">
+      <rule pattern="#[ \t]*(error|warning|region|endregion)\b[^\n]*">
+        <token type="CommentPreproc"/>
+      </rule>
+      <rule pattern="#[ \t]*(if|endif|else|elif|define|undef|line|pragma|nullable)\b">
         <token type="CommentPreproc"/>
       </rule>
       <rule pattern="\b(extern)(\s+)(alias)\b">

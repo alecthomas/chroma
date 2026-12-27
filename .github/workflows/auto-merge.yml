@@ -7,14 +7,14 @@ on:
     branches: [master]
 permissions:
   actions: write
-  contents: write
+  contents: read
   pull-requests: write
 concurrency:
   group: auto-merge-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 jobs:
   auto-merge:
-    name: Auto-merge lexer and style changes
+    name: Approve CI for lexer and style changes
     if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: cashapp/activate-hermit@8b06fc4d5d6244e2dda86b9fedcfd10510f03483 # ratchet:cashapp/activate-hermit@v1.1.6
-      - name: Approve CI and enable auto-merge for eligible changes
+      - name: Approve CI and queue eligible changes for the daily merge
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -32,4 +32,4 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           CHANGED_FILES: ${{ github.event.pull_request.changed_files }}
-        run: go run ./internal/automerge
+        run: go run ./internal/automerge approve

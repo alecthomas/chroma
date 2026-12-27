@@ -216,6 +216,9 @@
       </rule>
     </state>
     <state name="generics-specification">
+      <rule pattern="-&gt;">
+        <token type="Operator"/>
+      </rule>
       <rule pattern="&lt;">
         <token type="Punctuation"/>
         <push state="generics-specification"/>
@@ -224,8 +227,15 @@
         <token type="Punctuation"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="[,:*?]">
+      <rule pattern="[,:*?.()]">
         <token type="Punctuation"/>
+      </rule>
+      <rule pattern="@(?:[_\p{L}][_\p{L}\p{N}]*|`@?[_\p{L}][_\p{L}\p{N}]+`)">
+        <token type="NameDecorator"/>
+      </rule>
+      <rule pattern="&#34;">
+        <token type="LiteralStringDouble"/>
+        <push state="string"/>
       </rule>
       <rule words="in out reified" suffix="\b">
         <token type="Keyword"/>

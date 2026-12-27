@@ -266,6 +266,9 @@
         </bygroups>
         <push state="value"/>
       </rule>
+      <rule pattern="(?&lt;=\})(?=[ \t]*:(?&gt;#\{[^{}]*\}|[^{};])+[;}])">
+        <push state="attr"/>
+      </rule>
       <rule pattern="#\{">
         <token type="LiteralStringInterpol"/>
         <push state="interpolation"/>
@@ -337,7 +340,7 @@
       <rule pattern="&amp;">
         <token type="Keyword"/>
       </rule>
-      <rule pattern="[~^*!&amp;\[\]()&lt;&gt;|+=@:,./?-]">
+      <rule pattern="[~^*!&amp;$\[\]()&lt;&gt;|+=@:,./?-]">
         <token type="Operator"/>
       </rule>
       <rule pattern="(%)([\w-]+)">

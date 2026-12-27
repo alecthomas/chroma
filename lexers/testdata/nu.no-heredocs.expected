@@ -1,0 +1,14 @@
+[
+  {"type":"Keyword","value":"echo"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Text","value":"a"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Text","value":"\u003c\u003cb"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"Keyword","value":"echo"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Text","value":"b"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralStringSingle","value":"'c'"},
+  {"type":"TextWhitespace","value":"\n"}
+]

@@ -1,0 +1,11 @@
+public record Point<T>(int x, int y) implements Shape { }
+
+record Name (String first) { }
+
+class Sheet {
+    void write(Record record) {
+        record = next();
+        record.setUnits((short) 0);
+        record(record);
+    }
+}

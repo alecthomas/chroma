@@ -1,2 +1,3 @@
 SELECT 42, 1.5, .5, 1., 1e-5, 1.E+2
 FROM schema_name.table_name;
+SELECT 1_000_000, 0xFF_FF, 0o_1_755, 0B10_01, 1_2.3_4e-5_6, .1_2, 1_0e+1_0;

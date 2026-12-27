@@ -1,0 +1,15 @@
+layout(std430) readonly buffer Data { uint count; };
+uniform sampler3D volume;
+uniform samplerCube sky;
+flat in uvec2 cell;
+
+mat3 rotation;
+mat4 view;
+
+void main() {
+    switch (count) {
+    case 0x1Fu:
+        discard;
+    }
+    float x = 1.5f + 1e5 + 2u + 0u;
+}

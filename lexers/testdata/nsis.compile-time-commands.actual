@@ -1,0 +1,12 @@
+!tempfile UNLIST
+!delfile "${UNLIST}"
+!pragma warning disable 6010
+!assert 1 == 1 "math works"
+!finalize 'sign.bat "%1"'
+!uninstfinalize 'sign.bat "%1"'
+!getdllversion "app.exe" ver_
+!gettlbversion "lib.tlb" tlb_
+!makensis "other.nsi"
+!macro M
+!macroend
+!macroundef M

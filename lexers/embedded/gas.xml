@@ -10,16 +10,23 @@
   </config>
   <rules>
     <state name="punctuation">
-      <rule pattern="[-*,.()\[\]!:]+">
+      <rule pattern="[-*,.()\[\]!:{}]+">
         <token type="Punctuation"/>
+      </rule>
+      <rule pattern="&lt;[&lt;&gt;=]?|&gt;[&gt;=]?|==?|&amp;&amp;?|[+~^/%]">
+        <token type="Operator"/>
       </rule>
     </state>
     <state name="root">
       <rule>
         <include state="whitespace"/>
       </rule>
-      <rule pattern="(?:[a-zA-Z$_][\w$.@-]*|\.[\w$.@-]+):">
+      <rule pattern="(?:[a-zA-Z$_][\w$.@-]*|\.[\w$.@-]+|(?&lt;!\d)\d+):">
         <token type="NameLabel"/>
+      </rule>
+      <rule pattern="(?:[a-zA-Z$_][\w$.@-]*|\.[\w$.@-]*)(?=[ \t]*=)">
+        <token type="NameConstant"/>
+        <push state="directive-args"/>
       </rule>
       <rule pattern="\.(?:[a-zA-Z$_][\w$.@-]*|\.[\w$.@-]+)">
         <token type="NameAttribute"/>
@@ -37,10 +44,13 @@
       </rule>
     </state>
     <state name="directive-args">
+      <rule pattern="\$?&#39;(\\(?:[0-7]{1,3}|[xX][0-9a-fA-F]+|.)|[^\\\r\n])&#39;?">
+        <token type="LiteralStringChar"/>
+      </rule>
       <rule pattern="(?:[a-zA-Z$_][\w$.@-]*|\.[\w$.@-]+)">
         <token type="NameConstant"/>
       </rule>
-      <rule pattern="&#34;(\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\w\W]|[^&#34;\\])*(?:&#34;|\z)">
         <token type="LiteralString"/>
       </rule>
       <rule pattern="@(?:[a-zA-Z$_][\w$.@-]*|\.[\w$.@-]+)">
@@ -75,6 +85,9 @@
       </rule>
     </state>
     <state name="instruction-args">
+      <rule pattern="\$?&#39;(\\(?:[0-7]{1,3}|[xX][0-9a-fA-F]+|.)|[^\\\r\n])&#39;?">
+        <token type="LiteralStringChar"/>
+      </rule>
       <rule pattern="([a-z0-9]+)( )(&lt;)((?:[a-zA-Z$_][\w$.@-]*|\.[\w$.@-]+))(&gt;)">
         <bygroups>
           <token type="LiteralNumberHex"/>
@@ -106,9 +119,6 @@
       </rule>
       <rule pattern="$(?:0[xX][a-zA-Z0-9]+|\d+)">
         <token type="LiteralNumberInteger"/>
-      </rule>
-      <rule pattern="$&#39;(.|\\&#39;)&#39;">
-        <token type="LiteralStringChar"/>
       </rule>
       <rule pattern="[\r\n]+">
         <token type="Text"/>

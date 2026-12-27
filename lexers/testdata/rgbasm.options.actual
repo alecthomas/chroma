@@ -1,0 +1,3 @@
+	opt b.X, g.oOX, p0 ; comment
+	pusho b.X,g.oOX,p0
+	popo

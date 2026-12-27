@@ -126,6 +126,9 @@
         <token type="Text"/>
         <push state="slashstartsregex"/>
       </rule>
+      <rule pattern="(?=/)(?&lt;=(?:(?&lt;![\w$])[a-zA-Z_$][\w$]*|[)\]])[ \t]+)/(?!=?\s)(\\.|[^[/\\\n]|\[(\\.|[^\]\\\n])*])+/([gimuy]+\b|\B)">
+        <token type="LiteralStringRegex"/>
+      </rule>
       <rule pattern="\+\+|~|&amp;&amp;|\band\b|\bor\b|\bis\b|\bisnt\b|\bnot\b|\?|:|\|\||\\(?=\n)|(&lt;&lt;|&gt;&gt;&gt;?|==?(?!&gt;)|!=?|=(?!&gt;)|-(?!&gt;)|[&lt;&gt;+*`%&amp;\|\^/])=?">
         <token type="Operator"/>
         <push state="slashstartsregex"/>

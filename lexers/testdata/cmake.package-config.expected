@@ -1,0 +1,23 @@
+[
+  {"type":"Operator","value":"@"},
+  {"type":"NameVariable","value":"PACKAGE_INIT"},
+  {"type":"Operator","value":"@"},
+  {"type":"Text","value":"\n\n"},
+  {"type":"NameBuiltin","value":"set"},
+  {"type":"Punctuation","value":"("},
+  {"type":"LiteralString","value":"EXAMPLE_VERSION"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralString","value":"@PROJECT_VERSION@"},
+  {"type":"Punctuation","value":")"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameBuiltin","value":"include"},
+  {"type":"Punctuation","value":"("},
+  {"type":"LiteralStringDouble","value":"\"${CMAKE_CURRENT_LIST_DIR}/@PROJECT_NAME@Targets.cmake\""},
+  {"type":"Punctuation","value":")"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameBuiltin","value":"check_required_components"},
+  {"type":"Punctuation","value":"("},
+  {"type":"LiteralString","value":"@PROJECT_NAME@"},
+  {"type":"Punctuation","value":")"},
+  {"type":"Text","value":"\n"}
+]

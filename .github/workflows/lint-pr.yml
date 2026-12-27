@@ -1,7 +1,7 @@
 name: Lint PR
 
 on:
-  # Safe under pull_request_target: the action only reads the title, and no PR code is checked out.
+  # Safe under pull_request_target: only the title is read, and no PR code is checked out.
   pull_request_target:
     types:
       - opened
@@ -14,8 +14,28 @@ jobs:
     name: Validate PR title
     runs-on: ubuntu-latest
     permissions:
-      pull-requests: read
+      pull-requests: write
     steps:
-      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # ratchet:amannn/action-semantic-pull-request@v6.1.4
+      - id: lint
+        uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # ratchet:amannn/action-semantic-pull-request@v6.1.4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Explain the failure
+        if: ${{ failure() && steps.lint.outputs.error_message != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          MARKER: "<!-- lint-pr:title -->"
+          MESSAGE: |
+            The title of this PR needs to follow [Conventional Commits](https://www.conventionalcommits.org/), for example:
+
+            - `fix(lexers): lex raw strings in Kotlin`
+            - `feat(lexers): add a JSON5 lexer`
+
+            The prefix must be one of `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` or `revert`. Edit the title and this check will run again.
+        run: |
+          comments=$(gh api --paginate "repos/$REPO/issues/$PR/comments" --jq '.[] | select(.user.login == "github-actions[bot]") | .body')
+          if [[ "$comments" != *"$MARKER"* ]]; then
+            gh pr comment "$PR" --repo "$REPO" --body "$MARKER"$'\n'"$MESSAGE"
+          fi

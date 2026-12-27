@@ -93,7 +93,7 @@
       <rule pattern="(?s)q&#34;(?:([^\W\d]\w*)\n(?:.*?\n)??\1|([^\s\w(\[{&lt;]).*?\2)&#34;[cwd]?">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;[cwd]?">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;[cwd]?">
         <token type="LiteralString"/>
       </rule>
       <rule pattern="(`)([^`]*)(`)[cwd]?">

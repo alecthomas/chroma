@@ -162,6 +162,16 @@ func TestNDJSON(t *testing.T) {
 	}
 }
 
+func TestGoModuleMatch(t *testing.T) {
+	for filename, name := range map[string]string{
+		"go.mod":    "Go Module",
+		"go.work":   "Go Module",
+		"model.mod": "AMPL",
+	} {
+		assert.Equal(t, name, lexers.Match(filename).Config().Name, "%s", filename)
+	}
+}
+
 func TestJustfileMatch(t *testing.T) {
 	justfile := lexers.Get("just")
 	assert.Equal(t, "Justfile", justfile.Config().Name)

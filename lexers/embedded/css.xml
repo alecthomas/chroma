@@ -107,10 +107,10 @@
       <rule pattern="[,]">
         <token type="Punctuation"/>
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
-      <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
+      <rule pattern="&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule pattern="[a-zA-Z_-]\w*">
@@ -167,10 +167,10 @@
       <rule pattern="[~^*!%&amp;$\[\]()&lt;&gt;|+=@:;,./?-]">
         <token type="Operator"/>
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
-      <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
+      <rule pattern="&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
     </state>
@@ -209,6 +209,9 @@
         </bygroups>
         <push state="value-start"/>
       </rule>
+      <rule pattern="\*(?=[a-zA-Z_-])">
+        <token type="Operator"/>
+      </rule>
       <rule pattern="(--(?:[a-zA-Z_]|\\[^\n])(?:[\w-]|\\[^\n])*)(\s*)(\:)">
         <bygroups>
           <token type="NameVariable"/>
@@ -217,7 +220,7 @@
         </bygroups>
         <push state="value-start"/>
       </rule>
-      <rule pattern="((?:[a-zA-Z_]|\\[^\n])(?:[\w-]|\\[^\n])*)(\s*)(\:)">
+      <rule pattern="(-?(?:[a-zA-Z_]|\\[^\n])(?:[\w-]|\\[^\n])*)(\s*)(\:)">
         <bygroups>
           <token type="Name"/>
           <token type="Text"/>
@@ -251,10 +254,10 @@
       <rule pattern="[\[\](),]+">
         <token type="Punctuation"/>
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
-      <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
+      <rule pattern="&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule pattern="[a-zA-Z_][\w-]*">
@@ -279,16 +282,16 @@
       <rule>
         <include state="numeric-values"/>
       </rule>
-      <rule pattern="[*+/-]">
+      <rule pattern="[*+/=-]">
         <token type="Operator"/>
       </rule>
       <rule pattern="[,]">
         <token type="Punctuation"/>
       </rule>
-      <rule pattern="&#34;(\\\\|\\&#34;|[^&#34;])*&#34;">
+      <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
-      <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
+      <rule pattern="&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule pattern="[a-zA-Z_-]\w*">

@@ -1,0 +1,2 @@
+echo a <<b
+echo b 'c'

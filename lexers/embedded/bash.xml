@@ -34,14 +34,14 @@
   </config>
   <rules>
     <state name="data">
-      <rule pattern="(?s)\$?&#34;(\\\\|\\[0-7]+|\\.|[^&#34;\\$])*&#34;">
+      <rule pattern="(?s)\$?&#34;(\\.|[^&#34;\\$])*&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
       <rule pattern="&#34;">
         <token type="LiteralStringDouble"/>
         <push state="string"/>
       </rule>
-      <rule pattern="(?s)\$&#39;(\\\\|\\[0-7]+|\\.|[^&#39;\\])*&#39;">
+      <rule pattern="(?s)\$&#39;(\\.|[^&#39;\\])*&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule pattern="(?s)&#39;.*?&#39;">
@@ -74,7 +74,7 @@
         <token type="LiteralStringDouble"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="(?s)(\\\\|\\[0-7]+|\\.|[^&#34;\\$])+">
+      <rule pattern="(?s)(\\.|[^&#34;\\$])+">
         <token type="LiteralStringDouble"/>
       </rule>
       <rule>
@@ -118,7 +118,7 @@
         <token type="Keyword"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="[-+*/%^|&amp;]|\*\*|\|\|">
+      <rule pattern="\*\*|\|\||&lt;&lt;(?=.*\)\))|&gt;&gt;|[-+*/%^|&amp;&gt;]|&lt;(?!&lt;)">
         <token type="Operator"/>
       </rule>
       <rule pattern="\d+#\d+">
@@ -159,7 +159,7 @@
       </rule>
     </state>
     <state name="basic">
-      <rule pattern="\b(if|fi|else|while|do|done|for|then|return|function|case|select|continue|until|esac|elif)(\s*)\b">
+      <rule pattern="\b(if|fi|else|while|do|done|for|then|return|function|case|select|continue|until|esac|elif|in)(\s*)\b">
         <bygroups>
           <token type="Keyword"/>
           <token type="Text"/>
@@ -190,7 +190,7 @@
       <rule pattern="&lt;&lt;&lt;">
         <token type="Operator"/>
       </rule>
-      <rule pattern="&lt;&lt;-?\s*([&#39;&#34;]?)\\?(\w+)\1[\w\W]*?\n\t*\2(?=\r?$)">
+      <rule pattern="&lt;&lt;(-)?[ \t]*(?:([&#39;&#34;])(.+?)\2|\\?([^\s&#39;&#34;\\;&amp;|&lt;&gt;()]+))(?=[\s;&amp;|&lt;&gt;()]).*\n(?:.*\n)*?(?(1)\t*)(?:\3|\4)(?=\r?$)">
         <token type="LiteralString"/>
       </rule>
       <rule words="&amp;&amp; ||">

@@ -44,6 +44,15 @@ func TestColourBrighten(t *testing.T) {
 	assert.True(t, distance(65, actual.Green()) <= 2)
 }
 
+func TestColourBrightenSaturates(t *testing.T) {
+	// Factors beyond [-1, 1] saturate at white/black rather than wrapping
+	// around through the uint8 conversion.
+	assert.Equal(t, "#ffffff", NewColour(128, 128, 128).Brighten(1.5).String())
+	assert.Equal(t, "#000000", NewColour(128, 128, 128).Brighten(-1.5).String())
+	assert.Equal(t, "#ffffff", NewColour(200, 10, 10).Brighten(2).String())
+	assert.Equal(t, "#000000", NewColour(200, 10, 10).Brighten(-2).String())
+}
+
 func TestColourBrightess(t *testing.T) {
 	actual := NewColour(128, 128, 128).Brightness()
 	assert.True(t, distance(128, uint8(actual*255.0)) <= 2)

@@ -1,0 +1,18 @@
+[
+  {"type":"Keyword","value":"echo"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringSingle","value":"'testing \\' quotes'"},
+  {"type":"Text","value":"\n"},
+  {"type":"Keyword","value":"echo"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringSingle","value":"'back\\\\slash'"},
+  {"type":"Text","value":"\n"},
+  {"type":"Keyword","value":"echo"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringSingle","value":"'\\''"},
+  {"type":"Text","value":"\n"},
+  {"type":"Keyword","value":"echo"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringSingle","value":"'plain'"},
+  {"type":"Text","value":"\n"}
+]

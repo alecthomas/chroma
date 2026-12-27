@@ -1,0 +1,8 @@
+run(<<-CRYSTAL).to_i.should eq(12)
+  it's #{name}\n
+  CRYSTALS
+  CRYSTAL
+raw = <<-'RAW'
+  "#{name}\n
+  RAW
+count = 1 << 2

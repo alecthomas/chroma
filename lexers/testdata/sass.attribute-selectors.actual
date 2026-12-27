@@ -1,0 +1,16 @@
+.menu
+  &[aria-haspopup="menu"]
+    color: red
+
+  a[href^="http"]:hover
+    color: $link
+
+input[type=text]
+  width: 10px
+
+.grid
+  grid-template-columns: [full-start] 1fr [full-end]
+
+@media (max-width: $small)
+  .menu
+    display: none

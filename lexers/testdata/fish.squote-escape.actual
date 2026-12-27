@@ -1,0 +1,4 @@
+echo 'testing \' quotes'
+echo 'back\\slash'
+echo '\''
+echo 'plain'

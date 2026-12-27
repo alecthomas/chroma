@@ -1,0 +1,45 @@
+// Deprecated: use example.com/new instead.
+module example.com/old/v2
+
+go 1.26.0
+
+toolchain go1.27rc1
+
+godebug default=go1.21
+godebug (
+	panicnil=1
+	asynctimerchan=0 // see go.dev/issue/1
+)
+
+require "gopkg.in/yaml.v3" v3.0.1
+
+require (
+	github.com/Masterminds/semver/v3 v3.4.0
+	github.com/docker/docker v28.5.2+incompatible // indirect
+	golang.org/x/sync v0.0.0-20201130134442-10cb98267c6c//indirect
+	v2ray.com/core v4.19.1+incompatible
+	4d63.com/gochecknoglobals v0.2.2
+)
+
+  exclude example.com/thismodule v1.3.0
+
+replace (
+	example.com/a => ./a
+	example.com/b v1.0.0 => ../b
+	example.com/c v1.0.0 => example.com/fork v1.0.1-rc.1
+)
+
+retract v1.0.0 // published by accident
+retract [v1.1.0, v1.1.9]
+
+tool golang.org/x/tools/cmd/stringer
+ignore (
+	./node_modules
+	tool
+	`static files`
+)
+
+use (
+	.
+	./tools
+)

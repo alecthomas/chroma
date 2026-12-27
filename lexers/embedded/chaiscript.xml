@@ -126,7 +126,7 @@
         <token type="LiteralStringDouble"/>
         <push state="dqstring"/>
       </rule>
-      <rule pattern="&#39;(\\\\|\\&#39;|[^&#39;])*&#39;">
+      <rule pattern="&#39;(\\[\s\S]|[^&#39;\\])*\\?&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
     </state>

@@ -1,0 +1,8 @@
+$func =~ tr/"'//d;
+$name =~ tr/ /_/;
+my $count = ($line =~ tr/a-z\///c);
+($upper = $line) =~ tr{a-z}
+                      {A-Z};
+$path =~ y|\\|/|;
+tr/"/'/ for @lines;
+my %point = (y => 1, tr => $point{y} / $tr / 2);

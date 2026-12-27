@@ -31,7 +31,7 @@
       <rule pattern="[\[\]{}()=]+">
         <token type="Operator"/>
       </rule>
-      <rule pattern="&lt;&lt;\s*(\&#39;?)\\?(\w+)[\w\W]+?\2">
+      <rule pattern="&lt;&lt;[ \t]*(&#39;[^&#39;\n]*&#39;|&#34;[^&#34;\n]*&#34;|[^\s;&amp;|&lt;&gt;()]+)(?=[\s;&amp;|&lt;&gt;()]).*\n(?:.*\n)*?\1(?=\r?$)">
         <token type="LiteralString"/>
       </rule>
       <rule pattern=";">
@@ -39,10 +39,10 @@
       </rule>
     </state>
     <state name="data">
-      <rule pattern="(?s)&#34;(\\\\|\\[0-7]+|\\.|[^&#34;\\])*&#34;">
+      <rule pattern="(?s)&#34;(\\.|[^&#34;\\])*&#34;">
         <token type="LiteralStringDouble"/>
       </rule>
-      <rule pattern="(?s)&#39;(\\\\|\\[0-7]+|\\.|[^&#39;\\])*&#39;">
+      <rule pattern="(?s)&#39;(\\.|[^&#39;\\])*&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule pattern="\s+">
