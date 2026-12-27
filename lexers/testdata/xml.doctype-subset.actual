@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!DOCTYPE note SYSTEM "a[b].dtd" [
+  <!ELEMENT note (to, body)>
+  <!ATTLIST note id CDATA "1">
+  <!-- a comment with ]> inside -->
+  <!ENTITY arrow "->">
+  %common;
+] >
+<note id="1">&arrow;</note>
