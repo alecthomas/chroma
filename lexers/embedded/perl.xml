@@ -154,7 +154,7 @@
       <rule pattern="`(\\\\|\\[^\\]|[^`\\])*`">
         <token type="LiteralStringBacktick"/>
       </rule>
-      <rule pattern="&lt;([^\s&gt;]+)&gt;">
+      <rule pattern="&lt;(?!=&gt;)([^\s&gt;]+)&gt;">
         <token type="LiteralStringRegex"/>
       </rule>
       <rule pattern="(q|qq|qw|qr|qx)\{">
