@@ -85,6 +85,13 @@
         </bygroups>
         <push state="escape-string"/>
       </rule>
+      <rule pattern="([BX])(&#39;)">
+        <bygroups>
+          <token type="LiteralStringAffix"/>
+          <token type="LiteralStringSingle"/>
+        </bygroups>
+        <push state="string"/>
+      </rule>
       <rule pattern="((?:U&amp;)?)(&#39;)">
         <bygroups>
           <token type="LiteralStringAffix"/>
