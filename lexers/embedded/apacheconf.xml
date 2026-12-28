@@ -18,7 +18,7 @@
       <rule pattern="(#.*?)$">
         <token type="Comment"/>
       </rule>
-      <rule pattern="(&lt;[^\s&gt;]+)(?:(\s+)(.*?))?(&gt;)">
+      <rule pattern="(&lt;[^\s&gt;]+)(?:(\s+)(.*))?(&gt;)">
         <bygroups>
           <token type="NameTag"/>
           <token type="Text"/>

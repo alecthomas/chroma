@@ -1,0 +1,12 @@
+<IfVersion >= 2.4>
+    ErrorLogFormat "[%{cu}t] [%-m:%l] %M"
+</IfVersion>
+<IfVersion < 2.4>
+    LogLevel warn
+</IfVersion>
+<If "%{HTTP_HOST} == 'example.com'">
+    Require all granted
+</If>
+<Directory "/var/www/html">
+    Options -Indexes
+</Directory>
