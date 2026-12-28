@@ -132,17 +132,24 @@ func (l *LexerRegistry) MatchMimeType(mimeType string) Lexer {
 
 // Match returns the highest priority lexer whose Filenames match the base name
 // of filename, falling back to its AliasFilenames. Globs also match with one
-// of the ignored backup suffixes, such as ".bak", appended.
+// of the ignored backup suffixes, such as ".bak", appended. If nothing
+// matches exactly, "*.ext" globs are retried case-insensitively.
 func (l *LexerRegistry) Match(filename string) Lexer {
 	l.globsOnce.Do(func() {
 		l.filenames = newGlobIndex(l.lexers, func(c *Config) []string { return c.Filenames })
 		l.aliasFilenames = newGlobIndex(l.lexers, func(c *Config) []string { return c.AliasFilenames })
 	})
 	filename = filepath.Base(filename)
-	if lexer := l.filenames.best(l.lexers, filename); lexer != nil {
+	if lexer := l.filenames.best(l.lexers, filename, false); lexer != nil {
 		return lexer
 	}
-	return l.aliasFilenames.best(l.lexers, filename)
+	if lexer := l.aliasFilenames.best(l.lexers, filename, false); lexer != nil {
+		return lexer
+	}
+	if lexer := l.filenames.best(l.lexers, filename, true); lexer != nil {
+		return lexer
+	}
+	return l.aliasFilenames.best(l.lexers, filename, true)
 }
 
 // globIndex finds the lexers, by position in LexerRegistry.lexers, whose
@@ -150,6 +157,9 @@ func (l *LexerRegistry) Match(filename string) Lexer {
 type globIndex struct {
 	// exts holds globs of the form "*.ext", keyed by ".ext" and sorted.
 	exts []globEntry
+	// lowerExts is exts keyed by the lowercased ".ext", for the
+	// case-insensitive retry in best.
+	lowerExts []globEntry
 	// names holds globs without metacharacters, sorted.
 	names    []globEntry
 	patterns []globEntry
@@ -206,7 +216,12 @@ func newGlobIndex(lexers []Lexer, globs func(*Config) []string) globIndex {
 	byGlob := func(a, b globEntry) int { return cmp.Compare(a.glob, b.glob) }
 	slices.SortFunc(entries[globName], byGlob)
 	slices.SortFunc(entries[globExt], byGlob)
-	return globIndex{names: entries[globName], exts: entries[globExt], patterns: entries[globPattern]}
+	lowerExts := make([]globEntry, len(entries[globExt]))
+	for i, entry := range entries[globExt] {
+		lowerExts[i] = globEntry{strings.ToLower(entry.glob), entry.lexer}
+	}
+	slices.SortFunc(lowerExts, byGlob)
+	return globIndex{names: entries[globName], exts: entries[globExt], lowerExts: lowerExts, patterns: entries[globPattern]}
 }
 
 // lookup returns the entries in sorted whose glob is key, without
@@ -228,8 +243,9 @@ func lookup(sorted []globEntry, key string) []globEntry {
 }
 
 // best returns the highest priority lexer matching filename, preferring the
-// earliest registered on a tie.
-func (g *globIndex) best(lexers []Lexer, filename string) Lexer {
+// earliest registered on a tie. With lower set, only "*.ext" globs match,
+// case-insensitively.
+func (g *globIndex) best(lexers []Lexer, filename string, lower bool) Lexer {
 	best := -1
 	consider := func(i int) {
 		if best < 0 {
@@ -241,6 +257,18 @@ func (g *globIndex) best(lexers []Lexer, filename string) Lexer {
 		}
 	}
 	match := func(name string) {
+		// Extensions are routinely uppercased (".GO", ".HTML"), but exact
+		// matches run first, keeping "*.C" and "*.c" apart.
+		if lower {
+			for dot := range len(name) {
+				if name[dot] == '.' {
+					for _, entry := range lookup(g.lowerExts, strings.ToLower(name[dot:])) {
+						consider(entry.lexer)
+					}
+				}
+			}
+			return
+		}
 		for _, entry := range lookup(g.names, name) {
 			consider(entry.lexer)
 		}
@@ -265,7 +293,11 @@ func (g *globIndex) best(lexers []Lexer, filename string) Lexer {
 	// A glob followed by a literal suffix matches exactly the names with that
 	// suffix whose remainder matches the glob.
 	for _, suffix := range &ignoredSuffixes {
-		if name, ok := strings.CutSuffix(filename, suffix); ok {
+		if lower {
+			if strings.HasSuffix(strings.ToLower(filename), suffix) {
+				match(filename[:len(filename)-len(suffix)])
+			}
+		} else if name, ok := strings.CutSuffix(filename, suffix); ok {
 			match(name)
 		}
 	}

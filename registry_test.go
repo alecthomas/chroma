@@ -17,6 +17,7 @@ func TestLexerRegistryMatch(t *testing.T) {
 	register(&Config{Name: "pattern", Filenames: []string{"*.[ab]z", "pre*"}})
 	register(&Config{Name: "alias", Filenames: []string{"*.p"}, AliasFilenames: []string{"*.x", "*.q"}})
 	register(&Config{Name: "dotted", Filenames: []string{"*.d.ts"}})
+	register(&Config{Name: "upper", Filenames: []string{"*.X"}})
 	tests := []struct {
 		filename, want string
 	}{
@@ -37,6 +38,12 @@ func TestLexerRegistryMatch(t *testing.T) {
 		{"a.bz.in", "pattern"},
 		{"a.x.y", "preferred"},
 		{"a.xx", ""},
+		{"a.X", "upper"},
+		{"a.Y", "preferred"},
+		{"a.D.TS", "dotted"},
+		{"a.Q", "alias"},
+		{"a.y.BAK", "preferred"},
+		{"a.BZ", ""},
 		{"a", ""},
 	}
 	for _, test := range tests {
