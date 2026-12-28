@@ -86,6 +86,7 @@
       <rule pattern="local\b"><token type="Keyword"/><push state="object_local_name"/></rule>
       <rule pattern="assert\b"><token type="Keyword"/><push state="object_assert"/></rule>
       <rule pattern="\["><token type="Operator"/><push state="field_name_expr"/></rule>
+      <rule pattern="for\b"><token type="Keyword"/><push state="object_comprehension"/></rule>
       <rule pattern="(?=[^\W\d]\w*)"><token type="Text"/><push state="field_name"/></rule>
       <rule pattern="\}"><token type="Punctuation"/><pop depth="1"/></rule>
       <rule pattern="&quot;"><token type="NameVariable"/><push state="double_field_name"/></rule>
@@ -103,6 +104,10 @@
     </state>
     <state name="single_field_name">
       <rule pattern="([^&#x27;\\]|\\.)*&#x27;"><token type="NameVariable"/><push state="field_separator"/></rule>
+    </state>
+    <state name="object_comprehension">
+      <rule pattern="\}"><token type="Punctuation"/><pop depth="2"/></rule>
+      <rule><include state="root"/></rule>
     </state>
     <state name="field_name_expr">
       <rule pattern="\]"><token type="Operator"/><push state="field_separator"/></rule>

@@ -5,6 +5,7 @@
     <alias>desktop_entry</alias>
     <filename>*.desktop</filename>
     <mime_type>application/x-desktop</mime_type>
+    <ensure_nl>true</ensure_nl>
   </config>
   <rules>
     <state name="root">

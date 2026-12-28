@@ -983,6 +983,7 @@ var embeddedLexers = []struct {
 		MimeTypes: []string{
 			"application/x-desktop",
 		},
+		EnsureNL: true,
 	}},
 	{"embedded/devicetree.xml", chroma.Config{
 		Name: "Devicetree",
