@@ -1,0 +1,10 @@
+using static System.Math;
+
+record class Person(string Name);
+public readonly record struct Point(int X, int Y);
+
+void Read(string path)
+{
+    using var stream = File.OpenRead(path);
+    using (var reader = new StreamReader(stream)) { }
+}
