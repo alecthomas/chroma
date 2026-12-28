@@ -1,0 +1,22 @@
+[
+  {"type":"NameFunction","value":"a"},
+  {"type":"Punctuation","value":"("},
+  {"type":"LiteralStringDouble","value":"\"it\\'s \\\"a\\\"\""},
+  {"type":"Punctuation","value":")."},
+  {"type":"Text","value":"\n"},
+  {"type":"NameFunction","value":"b"},
+  {"type":"Punctuation","value":"("},
+  {"type":"LiteralStringDouble","value":"\"a\\\nb\""},
+  {"type":"Punctuation","value":")."},
+  {"type":"Text","value":"\n"},
+  {"type":"NameFunction","value":"c"},
+  {"type":"Punctuation","value":"("},
+  {"type":"LiteralStringDouble","value":"\"a\"\"b\""},
+  {"type":"Punctuation","value":")."},
+  {"type":"Text","value":"\n"},
+  {"type":"NameFunction","value":"d"},
+  {"type":"Punctuation","value":"("},
+  {"type":"LiteralStringDouble","value":"\"\\x41\\\\101\\\\`\""},
+  {"type":"Punctuation","value":")."},
+  {"type":"Text","value":"\n"}
+]

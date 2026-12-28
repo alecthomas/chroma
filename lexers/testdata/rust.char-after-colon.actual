@@ -1,0 +1,3 @@
+let p = Punct { char: '\'', spacing: 'a' };
+let q = Foo { c: '\u{4_1}', d: '_', e: b'x' };
+fn f<'a>(x: &'a str, y: &'static str, z: &'_ str) {}

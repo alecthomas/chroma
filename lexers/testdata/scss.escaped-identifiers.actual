@@ -1,0 +1,8 @@
+.a\.b { color: red; }
+.sm\:p-1:hover { color: red; }
+.w-1\/2 { width: 50%; }
+#id\.c { color: red; }
+.\31 0 { color: red; }
+.a#{$i}\.b { color: red; }
+%p\:q { color: red; }
+.c { @extend %p\:q; }

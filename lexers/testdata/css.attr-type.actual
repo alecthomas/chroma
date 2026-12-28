@@ -1,0 +1,2 @@
+.a { position-anchor: attr(data-anchor type(<custom-ident>)); }
+.b { width: attr(data-w type(<length> | <percentage>), 10px); }

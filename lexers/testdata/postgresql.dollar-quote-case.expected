@@ -1,0 +1,19 @@
+[
+  {"type":"Keyword","value":"SELECT"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringHeredoc","value":"$Tag$alpha $tag$ beta$Tag$"},
+  {"type":"Punctuation","value":";"},
+  {"type":"Text","value":"\n"},
+  {"type":"Keyword","value":"SELECT"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringHeredoc","value":"$$a$$"},
+  {"type":"Punctuation","value":","},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringHeredoc","value":"$x$b$x$"},
+  {"type":"Text","value":" "},
+  {"type":"Keyword","value":"AS"},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"c"},
+  {"type":"Punctuation","value":";"},
+  {"type":"Text","value":"\n"}
+]

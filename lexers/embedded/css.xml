@@ -101,7 +101,7 @@
       <rule>
         <include state="numeric-values"/>
       </rule>
-      <rule pattern="[*+/-]">
+      <rule pattern="[*+/&lt;&gt;|-]">
         <token type="Operator"/>
       </rule>
       <rule pattern="[,]">
@@ -136,32 +136,32 @@
         <token type="Punctuation"/>
         <push state="content"/>
       </rule>
-      <rule pattern="(\:{1,2})((?:[\w-]|\\[^\n])+)">
+      <rule pattern="(\:{1,2})((?:[\w-]|\\(?:(?&gt;[0-9a-fA-F]{1,6}\s?)|[^\n0-9a-fA-F]))+)">
         <bygroups>
           <token type="Punctuation"/>
           <token type="NameDecorator"/>
         </bygroups>
       </rule>
-      <rule pattern="(\.)((?:[\w-]|\\[^\n])+)">
+      <rule pattern="(\.)((?:[\w-]|\\(?:(?&gt;[0-9a-fA-F]{1,6}\s?)|[^\n0-9a-fA-F]))+)">
         <bygroups>
           <token type="Punctuation"/>
           <token type="NameClass"/>
         </bygroups>
       </rule>
-      <rule pattern="(\#)((?:[\w-]|\\[^\n])+)">
+      <rule pattern="(\#)((?:[\w-]|\\(?:(?&gt;[0-9a-fA-F]{1,6}\s?)|[^\n0-9a-fA-F]))+)">
         <bygroups>
           <token type="Punctuation"/>
           <token type="NameNamespace"/>
         </bygroups>
       </rule>
-      <rule pattern="(@)((?:[\w-]|\\[^\n])+)">
+      <rule pattern="(@)((?:[\w-]|\\(?:(?&gt;[0-9a-fA-F]{1,6}\s?)|[^\n0-9a-fA-F]))+)">
         <bygroups>
           <token type="Punctuation"/>
           <token type="Keyword"/>
         </bygroups>
         <push state="atrule"/>
       </rule>
-      <rule pattern="(?:[\w-]|\\[^\n])+">
+      <rule pattern="(?:[\w-]|\\(?:(?&gt;[0-9a-fA-F]{1,6}\s?)|[^\n0-9a-fA-F]))+">
         <token type="NameTag"/>
       </rule>
       <rule pattern="[~^*!%&amp;$\[\]()&lt;&gt;|+=@:;,./?-]">
@@ -212,7 +212,7 @@
       <rule pattern="\*(?=[a-zA-Z_-])">
         <token type="Operator"/>
       </rule>
-      <rule pattern="(--(?:[a-zA-Z_]|\\[^\n])(?:[\w-]|\\[^\n])*)(\s*)(\:)">
+      <rule pattern="(--(?:[a-zA-Z_]|\\(?:(?&gt;[0-9a-fA-F]{1,6}\s?)|[^\n0-9a-fA-F]))(?:[\w-]|\\(?:(?&gt;[0-9a-fA-F]{1,6}\s?)|[^\n0-9a-fA-F]))*)(\s*)(\:)">
         <bygroups>
           <token type="NameVariable"/>
           <token type="Text"/>
@@ -220,7 +220,7 @@
         </bygroups>
         <push state="value-start"/>
       </rule>
-      <rule pattern="(-?(?:[a-zA-Z_]|\\[^\n])(?:[\w-]|\\[^\n])*)(\s*)(\:)">
+      <rule pattern="(-?(?:[a-zA-Z_]|\\(?:(?&gt;[0-9a-fA-F]{1,6}\s?)|[^\n0-9a-fA-F]))(?:[\w-]|\\(?:(?&gt;[0-9a-fA-F]{1,6}\s?)|[^\n0-9a-fA-F]))*)(\s*)(\:)">
         <bygroups>
           <token type="Name"/>
           <token type="Text"/>
@@ -282,7 +282,7 @@
       <rule>
         <include state="numeric-values"/>
       </rule>
-      <rule pattern="[*+/=-]">
+      <rule pattern="[*+/=&lt;&gt;|-]">
         <token type="Operator"/>
       </rule>
       <rule pattern="[,]">
