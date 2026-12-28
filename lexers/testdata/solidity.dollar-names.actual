@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: MIT
+pragma solidity >=0.8.24;
+
+contract Counter$V1 {
+    struct $Storage {
+        uint256 count;
+    }
+
+    function $_getStorage() private pure returns ($Storage storage $) {
+        assembly {
+            let $slot := 0x20
+            $.slot := $slot
+        }
+    }
+
+    function increment() external returns (uint256) {
+        $Storage storage $ = $_getStorage();
+        $.count += 1;
+        return $.count;
+    }
+}

@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: MIT
+pragma solidity >=0.8.24;
+
+library Slots {
+    function load(bytes32 slot) internal view returns (uint256 value) {
+        assembly ("memory-safe") {
+            value := sload(slot)
+        }
+        if (value == 0) {
+            value = 1;
+        }
+    }
+
+    function store(bytes32 slot, uint256 value) internal {
+        assembly "evmasm" ("memory-safe") {
+            sstore(slot, value)
+        }
+        assembly("memory-safe"){
+            let previous := sload(slot)
+        }
+        for (uint256 i = 0; i < 2; ++i) {
+            value += i;
+        }
+    }
+}
