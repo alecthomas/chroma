@@ -1,0 +1,3 @@
+{% if count != 42 and count % 2 != 0 %}
+{{ 1.5e-3 + 1_000 + 0xFF }} {{ row.0.name }}
+{% endif %}
