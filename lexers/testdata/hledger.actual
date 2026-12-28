@@ -1,0 +1,71 @@
+# Household journal
+; Lines like this one are comments, too.
+
+comment
+Anything in here is ignored:
+2026-01-01 not a transaction
+end comment
+
+account assets:bank:checking     ; type:A
+  ; the account number, number:1234
+account expenses:food & drinks
+account liabilities:credit card  ; type:L
+
+commodity $1,000.00
+commodity 1.000,00 EUR           ; continental style
+commodity INR
+  format INR 1,00,00,000.00
+
+decimal-mark .
+payee Whole Foods
+tag trip
+
+alias checking = assets:bank:checking
+alias /^cc:([^:]+)/ = liabilities:\1
+end aliases
+
+P 2026-01-01 EUR $1.10
+P 2026/1/2 "green apples" $0.50
+
+~ monthly from 2026-01 to 2027-01  rent budget
+    (expenses:rent)              $2,000.00
+
+= expenses:food
+    (budget:food)                 *-1
+
+2026-01-01 opening balances
+    assets:bank:checking         $10,000.00
+    assets:cash                     1 000.00 EUR
+    liabilities:credit card        $-500.00
+    equity:opening
+
+2026-01-03=2026-01-05 * (INV-12) Whole Foods | groceries  ; trip:, receipt: lost
+    ; paid by card, mood:good
+    expenses:food & drinks           $42.50
+    ! liabilities:credit card       $-42.50 = $-542.50  ; date:2026-01-05
+
+2026-01-04 ! exchange
+    assets:cash                    -100 EUR @ $1.10
+    assets:bank:checking           $110.00
+
+2026-01-05 three apples
+    assets:pantry                  3 "green apples" @@ $1.50
+    [assets:bank:budget]           $-1.50
+    [assets:bank:available]         $1.50
+    assets:bank:checking
+
+2026-01-06 split receipt
+    expenses:food & drinks         ($50.20 + $16.54) / 2
+    expenses:misc                  3 * $4.99 - $2
+    assets:bank:checking
+
+2026-01-15 buy a lot
+    assets:stocks                  10 AAPL {2026-01-15, "first", $50.00} @ $50.00
+    assets:bank:checking
+
+2026-01-31 check balances
+    assets:bank:checking           $0
+    assets:stocks                   = 10 AAPL
+
+assert none daily  checking balance:<0  ; never overdrawn
+  skip 2026-01-04..2026-01-05         ; bank holiday
