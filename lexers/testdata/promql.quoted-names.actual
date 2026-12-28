@@ -1,0 +1,4 @@
+{"http.requests", "service.name"="api", 'k8s.pod' !~ `web-\d+`, job="a"}
+sum by ("service.name") (rate({`http.requests`}[5m]))
+up{ # the scrape target
+  path=`C:\tmp\`, "a\"b"=~'c'}
