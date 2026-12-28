@@ -1,1 +1,1 @@
-SELECT 1.5, .25, 2e3, 1.5E-3, 7 FROM t;
+SELECT 1., 2.e3, 3.E-2, 1.5, .25, 2e3, 1.5E-3, 7 FROM t;
