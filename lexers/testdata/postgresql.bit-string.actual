@@ -1,0 +1,2 @@
+SELECT B'0101', X'1F', b'0', x'ff';
+SELECT b, x FROM t;
