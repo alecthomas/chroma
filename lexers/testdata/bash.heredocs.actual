@@ -23,3 +23,10 @@ cat <<EOF
 it's here
 EOF
 echo 'done'
+cat <<EOF > /etc/app.conf
+port=$PORT
+EOF
+cat <<"EOF" | grep -v '^#' && echo "$done" # filter
+it's
+EOF
+echo 'done'
