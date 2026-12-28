@@ -12,6 +12,9 @@
       <rule pattern="\n">
         <token type="Text"/>
       </rule>
+      <rule pattern="`[^\n]*">
+        <token type="CommentPreproc"/>
+      </rule>
       <rule pattern="\s+">
         <token type="Text"/>
       </rule>
@@ -132,6 +135,9 @@
       </rule>
     </state>
     <state name="endblock">
+      <rule pattern="`[^\n]*">
+        <token type="CommentPreproc"/>
+      </rule>
       <rule>
         <include state="keywords"/>
       </rule>
@@ -163,7 +169,10 @@
       </rule>
     </state>
     <state name="numbers">
-      <rule pattern="\d{1,2}#[0-9a-f_]+#?">
+      <rule pattern="\d[\d_]*#[0-9a-f_]+\.[0-9a-f_]+#(?:E[+-]?\d[\d_]*)?">
+        <token type="LiteralNumberFloat"/>
+      </rule>
+      <rule pattern="\d[\d_]*#[0-9a-f_]+(?:#(?:E\+?\d[\d_]*)?)?">
         <token type="LiteralNumberInteger"/>
       </rule>
       <rule pattern="\d[\d_]*\.\d[\d_]*(E[+-]?\d+)?|\d[\d_]*E[+-]?\d+">

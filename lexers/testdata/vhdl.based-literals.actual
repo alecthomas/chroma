@@ -1,0 +1,4 @@
+constant gain : real := 16#F.FF#E+2;
+constant step : real := 2#1.01_1#e-3;
+constant mask : integer := 016#0ff#;
+constant size : integer := 2#1_0#E+3;

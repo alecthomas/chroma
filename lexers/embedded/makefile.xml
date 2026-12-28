@@ -17,7 +17,7 @@
   </config>
   <rules>
     <state name="root">
-      <rule pattern="^ *define(?=\s).*\n">
+      <rule pattern="^ *(?:(?:override|export|unexport|private) +)*define(?=\s).*\n">
         <token type="CommentPreproc"/>
         <push state="define"/>
       </rule>
@@ -107,7 +107,11 @@
         <token type="CommentPreproc"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="(?:(?! *endef(?=\s)).*\n)+">
+      <rule pattern="^ *(?:(?:override|export|unexport|private) +)*define(?=\s).*\n">
+        <token type="CommentPreproc"/>
+        <push/>
+      </rule>
+      <rule pattern="(?:(?! *(?:endef|(?:(?:override|export|unexport|private) +)*define)(?=\s)).*\n)+">
         <using lexer="Bash"/>
       </rule>
     </state>

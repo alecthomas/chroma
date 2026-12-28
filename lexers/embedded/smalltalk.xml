@@ -271,7 +271,7 @@
           <token type="NameVariable"/>
         </bygroups>
       </rule>
-      <rule pattern="^(\b[a-zA-Z]+\w*\b)(\s*)$">
+      <rule pattern="^([a-zA-Z]\w*)\b(?!(?:\s|&#34;[^&#34;]*&#34;)*[a-zA-Z]\w*:(?!=))(\s*)$">
         <bygroups>
           <token type="NameFunction"/>
           <token type="Text"/>

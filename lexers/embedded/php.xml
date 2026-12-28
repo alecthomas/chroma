@@ -185,7 +185,7 @@
           <token type="NameAttribute"/>
         </bygroups>
       </rule>
-      <rule pattern="[~!%^&amp;*+=|:.&lt;&gt;/@-]+">
+      <rule pattern="(?:(?!&lt;&lt;&lt;[&#34;&#39;]?[_a-z])[~!%^&amp;*+=|:.&lt;&gt;/@-])+">
         <token type="Operator"/>
       </rule>
       <rule pattern="\?">

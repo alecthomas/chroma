@@ -1,0 +1,9 @@
+override define greeting =
+echo "it's"
+define inner
+echo inner
+endef
+endef
+
+all:
+	$(greeting)

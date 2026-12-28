@@ -19,7 +19,7 @@
       </rule>
     </state>
     <state name="deffunc">
-      <rule pattern="(\s*)(?:(.+)(\s*)(=)(\s*))?(.+)(\()(.*)(\))(\s*)">
+      <rule pattern="(\s*)(?:((?:.*\.\.\..*\n)*.+)(\s*)(=)(\s*))?(.+)(\()((?:.*\.\.\..*\n)*.*)(\))(\s*)">
         <bygroups>
           <token type="TextWhitespace"/>
           <token type="Text"/>
