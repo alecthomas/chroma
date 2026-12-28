@@ -17,7 +17,7 @@
       <rule>
         <include state="escapes"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="\}[a-zA-Z]*">
@@ -41,7 +41,7 @@
       <rule pattern="[^&#39;\\]+">
         <token type="LiteralStringOther"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="&#39;[a-zA-Z]*">
@@ -53,7 +53,7 @@
       <rule pattern="[^/\\]+">
         <token type="LiteralStringOther"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="/[a-zA-Z]*">
@@ -65,7 +65,7 @@
       <rule pattern="[^\|\\]+">
         <token type="LiteralStringOther"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="\|[a-zA-Z]*">
@@ -80,7 +80,7 @@
       <rule>
         <include state="escapes"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="&#39;[a-zA-Z]*">
@@ -95,7 +95,7 @@
       <rule pattern="[^\}\\]+">
         <token type="LiteralStringOther"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="\}[a-zA-Z]*">
@@ -149,7 +149,7 @@
       <rule pattern="[^\)\\]+">
         <token type="LiteralStringOther"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="\)[a-zA-Z]*">
@@ -181,7 +181,7 @@
       <rule>
         <include state="escapes"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="\)[a-zA-Z]*">
@@ -461,7 +461,7 @@
       <rule>
         <include state="escapes"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringSymbol"/>
       </rule>
       <rule pattern="(&#39;)">
@@ -481,7 +481,7 @@
       <rule>
         <include state="escapes"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="&#34;[a-zA-Z]*">
@@ -496,7 +496,7 @@
       <rule pattern="[^\]\\]+">
         <token type="LiteralStringOther"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="\][a-zA-Z]*">
@@ -511,7 +511,7 @@
       <rule>
         <include state="escapes"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="/[a-zA-Z]*">
@@ -529,7 +529,7 @@
       <rule>
         <include state="escapes"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="\][a-zA-Z]*">
@@ -544,7 +544,7 @@
       <rule pattern="[^\\\n]+">
         <token type="LiteralStringHeredoc"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringHeredoc"/>
       </rule>
       <rule pattern="\n+">
@@ -558,7 +558,7 @@
       <rule>
         <include state="escapes"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="\|[a-zA-Z]*">
@@ -598,7 +598,7 @@
       <rule>
         <include state="escapes"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringHeredoc"/>
       </rule>
       <rule pattern="\n+">
@@ -615,7 +615,7 @@
       <rule>
         <include state="escapes"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringSingle"/>
       </rule>
       <rule pattern="(&#39;)">
@@ -635,7 +635,7 @@
       <rule>
         <include state="escapes"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringSymbol"/>
       </rule>
       <rule pattern="(&#34;)">
@@ -652,7 +652,7 @@
       <rule pattern="[^&gt;\\]+">
         <token type="LiteralStringOther"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="&gt;[a-zA-Z]*">
@@ -667,7 +667,7 @@
       <rule>
         <include state="escapes"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="&gt;[a-zA-Z]*">
@@ -682,7 +682,7 @@
       <rule pattern="[^&#34;\\]+">
         <token type="LiteralStringOther"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="&#34;[a-zA-Z]*">
@@ -706,7 +706,7 @@
       <rule>
         <include state="escapes"/>
       </rule>
-      <rule pattern="\\.">
+      <rule pattern="\\[\s\S]">
         <token type="LiteralStringDouble"/>
       </rule>
       <rule pattern="(&#34;)">

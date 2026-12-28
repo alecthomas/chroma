@@ -1,0 +1,58 @@
+"""
+one #{two} \
+three
+"""
+"""
+last line\
+"""
+'''
+one \
+two
+'''
+~S"""
+one \
+two
+"""
+~s"""
+one \
+two
+"""
+"one \
+two"
+'one \
+two'
+:"one \
+two"
+~s(one \
+two)
+~s{one \
+two}
+~s[one \
+two]
+~s<one \
+two>
+~s|one \
+two|
+~s/one \
+two/
+~s"one \
+two"
+~s'one \
+two'
+~S(one \
+two)
+~S{one \
+two}
+~S[one \
+two]
+~S<one \
+two>
+~S|one \
+two|
+~S/one \
+two/
+~S"one \
+two"
+~S'one \
+two'
+"end" # comment
