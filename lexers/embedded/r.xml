@@ -97,6 +97,9 @@
       <rule pattern="\s+">
         <token type="Text"/>
       </rule>
+      <rule pattern="(?s)[rR](&#34;|&#39;)(-*)(?:\((?:(?!\)\2\1).)*\)|\[(?:(?!\]\2\1).)*\]|\{(?:(?!\}\2\1).)*\})\2\1">
+        <token type="LiteralString"/>
+      </rule>
       <rule pattern="\&#39;">
         <token type="LiteralString"/>
         <push state="string_squote"/>
