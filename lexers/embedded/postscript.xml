@@ -10,6 +10,7 @@
     <filename>*.pfa</filename>
     <filename>*.t42</filename>
     <mime_type>application/postscript</mime_type>
+    <ensure_nl>true</ensure_nl>
   </config>
   <rules>
     <state name="root">

@@ -1,0 +1,8 @@
+[
+  {"type":"NameBuiltin","value":"puts"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringDouble","value":"\"hello\""},
+  {"type":"Text","value":" "},
+  {"type":"Keyword","value":";"},
+  {"type":"Comment","value":"# comment\n"}
+]

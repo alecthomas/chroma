@@ -3,6 +3,7 @@
     <name>KDL</name>
     <alias>kdl</alias>
     <filename>*.kdl</filename>
+    <ensure_nl>true</ensure_nl>
   </config>
   <rules>
     <state name="root">

@@ -9,6 +9,7 @@
     <mime_type>text/x-nsis</mime_type>
     <case_insensitive>true</case_insensitive>
     <not_multiline>true</not_multiline>
+    <ensure_nl>true</ensure_nl>
   </config>
   <rules>
     <state name="root">

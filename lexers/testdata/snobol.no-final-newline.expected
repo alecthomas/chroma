@@ -1,0 +1,11 @@
+[
+  {"type":"Text","value":"        "},
+  {"type":"NameBuiltin","value":"OUTPUT"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"="},
+  {"type":"Text","value":" "},
+  {"type":"LiteralString","value":"\"hello\""},
+  {"type":"Text","value":"\n"},
+  {"type":"NameLabel","value":"END\n"},
+  {"type":"LiteralStringHeredoc","value":"* comment\n"}
+]

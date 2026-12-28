@@ -4,6 +4,7 @@
     <alias>snobol</alias>
     <filename>*.snobol</filename>
     <mime_type>text/x-snobol</mime_type>
+    <ensure_nl>true</ensure_nl>
   </config>
   <rules>
     <state name="heredoc">

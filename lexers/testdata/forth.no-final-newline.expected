@@ -1,0 +1,12 @@
+[
+  {"type":"KeywordNamespace","value":":"},
+  {"type":"Text","value":" "},
+  {"type":"NameClass","value":"squared"},
+  {"type":"Text","value":" "},
+  {"type":"Keyword","value":"dup * ;\n"},
+  {"type":"LiteralNumberInteger","value":"5"},
+  {"type":"Text","value":" "},
+  {"type":"NameFunction","value":"squared"},
+  {"type":"Text","value":" "},
+  {"type":"Keyword","value":".\nbye\n"}
+]
