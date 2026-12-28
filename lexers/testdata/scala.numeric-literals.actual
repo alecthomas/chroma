@@ -1,0 +1,7 @@
+val a = 0xFFL
+val b = 0xCAFE_BABE
+val c = 1_000_000
+val d = 1_000_000L
+val e = 10l
+val f = 3.141_592
+val g = 1e1_0
