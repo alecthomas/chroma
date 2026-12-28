@@ -5,6 +5,7 @@ import (
 	"iter"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -395,4 +396,124 @@ func TestEnsureNLEmptyStack(t *testing.T) {
 			assert.Equal(t, test.want, slices.Collect(it))
 		})
 	}
+}
+
+func TestMutableRulesDetection(t *testing.T) {
+	noopMutator := MutatorFunc(func(*LexerState) error { return nil })
+	noopEmitter := EmitterFunc(func(groups []string, _ *LexerState) iter.Seq[Token] {
+		return Literator(Token{Text, groups[0]})
+	})
+	tests := []struct {
+		name string
+		rule Rule
+		want bool
+	}{
+		{"BuiltinOnly", Rule{`a`, Text, Mutators(Push("root"), Pop(1))}, false},
+		{"BuiltinByGroups", Rule{`(a)(b)`, ByGroups(Keyword, UsingSelf("root")), nil}, false},
+		{"BuiltinUsing", Rule{`a`, Using("go"), nil}, false},
+		{"BuiltinUsingByGroup", Rule{`(a)(b)`, UsingByGroup(1, 2, Text, Text), nil}, false},
+		{"CustomMutator", Rule{`a`, Text, noopMutator}, true},
+		{"NestedCustomMutator", Rule{`a`, Text, Mutators(Pop(1), noopMutator)}, true},
+		{"CustomEmitter", Rule{`a`, noopEmitter, nil}, true},
+		{"NestedCustomEmitter", Rule{`(a)(b)`, ByGroups(Text, noopEmitter), nil}, true},
+		{"UsingByGroupCustomEmitter", Rule{`(a)(b)`, UsingByGroup(1, 2, Text, noopEmitter), nil}, true},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			l := mustNewLexer(t, &Config{Name: test.name}, Rules{"root": {test.rule}})
+			assert.NoError(t, l.needRules())
+			assert.Equal(t, test.want, l.mutableRules)
+		})
+	}
+}
+
+func TestCustomMutatorRulesIsolatedPerTokenise(t *testing.T) {
+	bangAsKeyword := &CompiledRule{Rule: Rule{Pattern: `!`, Type: Keyword}, Regexp: regexp2.MustCompile(`\G!`, regexp2.None)}
+	dynWord := &CompiledRule{Rule: Rule{Pattern: `\w+`, Type: String, Mutator: Pop(1)}, Regexp: regexp2.MustCompile(`\G\w+`, regexp2.None)}
+	lexer := mustNewLexer(t, &Config{Name: "custom-mutator"}, Rules{
+		"root": {
+			{`\A\z`, nil, nil},
+			{`<`, Punctuation, MutatorFunc(func(state *LexerState) error {
+				state.Rules["root"][0] = bangAsKeyword
+				return nil
+			})},
+			{`\[([^]]*)\]`, ByGroups(UsingSelf("root")), nil},
+			{`@`, Punctuation, MutatorFunc(func(state *LexerState) error {
+				state.Rules["dyn"] = []*CompiledRule{dynWord}
+				return Push("dyn").Mutate(state)
+			})},
+			{`!`, Operator, nil},
+			{`\w+`, Name, nil},
+			{`\s+`, Whitespace, nil},
+		},
+	})
+	collect := func(src string) ([]Token, error) {
+		it, err := lexer.Tokenise(src)
+		if err != nil {
+			return nil, err
+		}
+		return slices.Collect(it), nil
+	}
+	cases := []struct {
+		src  string
+		want []Token
+	}{
+		{"!", []Token{{Operator, "!"}}},
+		{"<!", []Token{{Punctuation, "<"}, {Keyword, "!"}}},
+		{"@foo", []Token{{Punctuation, "@"}, {String, "foo"}}},
+		{"<[!]!", []Token{{Punctuation, "<"}, {Operator, "!"}, {Keyword, "!"}}},
+	}
+	assertPristine := func(t *testing.T) {
+		t.Helper()
+		got, err := collect("!")
+		assert.NoError(t, err)
+		assert.Equal(t, cases[0].want, got)
+		_, hasDyn := lexer.rules["dyn"]
+		assert.False(t, hasDyn)
+	}
+
+	t.Run("SequentialAndNestedUsingSelf", func(t *testing.T) {
+		for _, tc := range cases {
+			got, err := collect(tc.src)
+			assert.NoError(t, err)
+			assert.Equal(t, tc.want, got, tc.src)
+			assertPristine(t)
+		}
+	})
+	t.Run("EarlyBreak", func(t *testing.T) {
+		for _, src := range []string{"<!", "@foo"} {
+			it, err := lexer.Tokenise(src)
+			assert.NoError(t, err)
+			for range it {
+				break
+			}
+			assertPristine(t)
+		}
+	})
+	t.Run("Concurrent", func(t *testing.T) {
+		const workers, iters = 8, 40
+		errs := make(chan error, workers)
+		var wg sync.WaitGroup
+		for g := range workers {
+			wg.Go(func() {
+				for i := range iters {
+					tc := cases[(g+i)%len(cases)]
+					got, err := collect(tc.src)
+					if err != nil {
+						errs <- fmt.Errorf("Tokenise(%q): %w", tc.src, err)
+						return
+					}
+					if !slices.Equal(tc.want, got) {
+						errs <- fmt.Errorf("Tokenise(%q) = %v, want %v", tc.src, got, tc.want)
+						return
+					}
+				}
+			})
+		}
+		wg.Wait()
+		close(errs)
+		for err := range errs {
+			t.Fatal(err)
+		}
+	})
 }
