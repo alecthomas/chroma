@@ -1,0 +1,14 @@
+[
+  {"type":"Keyword","value":"for"},
+  {"type":"Text","value":" "},
+  {"type":"Keyword","value":"/f"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringEscape","value":"%%"},
+  {"type":"Text","value":"a "},
+  {"type":"Keyword","value":"in"},
+  {"type":"Text","value":" "},
+  {"type":"Punctuation","value":"("},
+  {"type":"Text","value":"'"},
+  {"type":"NameVariable","value":"%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%%a%"},
+  {"type":"Text","value":"\n"}
+]
