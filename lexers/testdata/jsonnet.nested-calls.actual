@@ -1,0 +1,12 @@
+local a = 1, add(x, y=[1, 2]) = x + y, b = 2;
+{
+  local wrap(x, y) = { x: x, y: y },
+  local n = [1,2,3][0:2],
+  assert a > 0 : 'positive',
+  call: (import 'lib.libsonnet')(1, b=2),
+  nested: wrap((a), b),
+  rest: (if a > 0 then n else [])[1:],
+  'quoted'(x):: x,
+  @'it''s'+: { [k]: k for k in ['a'] },
+  last: function (x, y=1.25e-3) x + y + 1_000,
+}
