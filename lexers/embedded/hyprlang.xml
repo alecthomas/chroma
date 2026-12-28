@@ -7,9 +7,9 @@
     <filename>*.hypr</filename>
     <mime_type>text/x-hyprlang</mime_type>
     <analyse>
-      <regex pattern="(?m)^\s*(bind|bindm|monitor|workspace|windowrulev2?|exec(?:-once|-shutdown)?|execr(?:-once)?|source)\s*=" score="0.6"/>
-      <regex pattern="(?m)^\s*\$[A-Za-z_]\w*\s*=" score="0.4"/>
-      <regex pattern="(?m)^\s*(general|decoration|animations|input|device|binds|gestures|misc|master|dwindle|xwayland|opengl|render|ecosystem)\s*(?::[^\s{]+)?\s*\{" score="0.4"/>
+      <regex pattern="(?m)^[^\S\n]*(bind|bindm|monitor|workspace|windowrulev2?|exec(?:-once|-shutdown)?|execr(?:-once)?|source)\s*=" score="0.6"/>
+      <regex pattern="(?m)^[^\S\n]*\$[A-Za-z_]\w*\s*=" score="0.4"/>
+      <regex pattern="(?m)^[^\S\n]*(general|decoration|animations|input|device|binds|gestures|misc|master|dwindle|xwayland|opengl|render|ecosystem)\s*(?::[^\s{]+)?\s*\{" score="0.4"/>
     </analyse>
   </config>
   <rules>

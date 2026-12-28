@@ -6,8 +6,8 @@
     <mime_type>text/x-templ</mime_type>
     <dot_all>true</dot_all>
     <analyse>
-      <regex pattern="(?m)^\s*templ\s+[A-Za-z_]\w*\s*\(" score="0.7"/>
-      <regex pattern="(?m)^\s*package\s+\w+[\s\S]*^\s*templ\s+" score="0.5"/>
+      <regex pattern="(?m)^[^\S\n]*templ\s+[A-Za-z_]\w*\s*\(" score="0.7"/>
+      <regex pattern="(?m)^[^\S\n]*package\s+\w+[\s\S]*^[^\S\n]*templ\s+" score="0.5"/>
     </analyse>
   </config>
   <rules>

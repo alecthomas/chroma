@@ -176,6 +176,7 @@ func newXMLRegexLexer(config *Config, from fs.FS, path string) (*RegexLexer, err
 				if err != nil {
 					return nil
 				}
+				re.MatchTimeout = MatchTimeout
 
 				regexAnalysers = append(regexAnalysers, regexAnalyse{re, ra.Score})
 			}

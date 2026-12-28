@@ -284,7 +284,8 @@ func (l *LexerState) Iterator() iter.Seq[Token] { // nolint: gocognit
 	}
 }
 
-// MatchTimeout bounds each attempt to match a rule.
+// MatchTimeout bounds each attempt to match a rule or an analyser regex. An
+// analyser regex that times out scores zero.
 //
 // It is read when a lexer is first used, so set it before then.
 var MatchTimeout = 2 * time.Second
