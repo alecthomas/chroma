@@ -18,8 +18,9 @@
       <rule pattern="/\*[\s\S]*?\*/">
         <token type="CommentMultiline"/>
       </rule>
-      <rule pattern="/\+[\s\S]*?\+/">
+      <rule pattern="/\+">
         <token type="CommentMultiline"/>
+        <push state="nested-comment"/>
       </rule>
       <rule words="asm assert body break case cast catch continue default debug delete do else finally for foreach foreach_reverse goto if in invariant is macro mixin new out pragma return super switch this throw try typeid typeof version while with" suffix="\b">
         <token type="Keyword"/>
@@ -77,7 +78,19 @@
       <rule pattern="[rx]&#34;[^&#34;]*&#34;[cwd]?">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="(?s)q&#34;(?:([^\W\d]\w*)\n(?:.*?\n)??\1|\(.*?\)|\[.*?\]|\{.*?\}|&lt;.*?&gt;|([^\s\w]).*?\2)&#34;[cwd]?">
+      <rule pattern="q&#34;\((?&gt;[^\(\)]+|\((?&lt;n&gt;)|\)(?&lt;-n&gt;))*(?(n)(?!))\)&#34;[cwd]?">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="q&#34;\[(?&gt;[^\[\]]+|\[(?&lt;n&gt;)|\](?&lt;-n&gt;))*(?(n)(?!))\]&#34;[cwd]?">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="q&#34;\{(?&gt;[^\{\}]+|\{(?&lt;n&gt;)|\}(?&lt;-n&gt;))*(?(n)(?!))\}&#34;[cwd]?">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="q&#34;&lt;(?&gt;[^&lt;&gt;]+|&lt;(?&lt;n&gt;)|&gt;(?&lt;-n&gt;))*(?(n)(?!))&gt;&#34;[cwd]?">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="(?s)q&#34;(?:([^\W\d]\w*)\n(?:.*?\n)??\1|([^\s\w(\[{&lt;]).*?\2)&#34;[cwd]?">
         <token type="LiteralString"/>
       </rule>
       <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;[cwd]?">
@@ -121,6 +134,22 @@
       </rule>
       <rule pattern="\n">
         <token type="Text"/>
+      </rule>
+    </state>
+    <state name="nested-comment">
+      <rule pattern="[^+/]+">
+        <token type="CommentMultiline"/>
+      </rule>
+      <rule pattern="/\+">
+        <token type="CommentMultiline"/>
+        <push/>
+      </rule>
+      <rule pattern="\+/">
+        <token type="CommentMultiline"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[+/]">
+        <token type="CommentMultiline"/>
       </rule>
     </state>
     <state name="class">

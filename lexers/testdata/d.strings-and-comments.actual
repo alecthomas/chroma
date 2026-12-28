@@ -1,0 +1,25 @@
+/+ outer /+ inner +/ still a comment, isn't it? +/
+/++ doc /+ a /+ b +/ +/ +/
+/++/ /+/ slash +/
+int a;
+
+string root = r"C:\";
+string path = r"C:\dir\file"w;
+auto hex = x"0A 1B_ff";
+auto escaped = "say \"hi\"\\";
+
+auto parens = q"(say "hi" (or "(bye)"))";
+auto brackets = q"[a["b"] = 1;]"c;
+auto braces = q"{if (x) { puts("{}"); }}";
+auto angles = q"<a <b "c"> d>";
+auto slashes = q"/it's "fine"/";
+auto heredoc = q"EOS
+It's a "multi-line" EOS string.
+EOS"d;
+auto empty = q"EOS
+EOS";
+auto tokens = q{ int x = 1; };
+
+char[] chars = ['a', '"', '\'', '\\', '\n', '\0', '\x41', '\101'];
+dchar[] wide = ['é', '\u00e9', '\U0001F600', '&', '\&amp;'];
+int b;
