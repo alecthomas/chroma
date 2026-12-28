@@ -3,6 +3,7 @@ package svg
 import (
 	"encoding/xml"
 	"io"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -46,6 +47,18 @@ func TestFontFamilyIsEscaped(t *testing.T) {
 			attr, style := decodeSVG(t, w.String())
 			assert.Equal(t, test.fontFamily, attr)
 			assert.Contains(t, style, "font-family: '"+test.css+"';")
+		})
+	}
+}
+
+func TestInvalidXMLCharactersAreReplaced(t *testing.T) {
+	for _, text := range []string{"a\fb", "a\x1bb", "a\x00b", "a\xffb", "a\uFFFFb"} {
+		t.Run(strconv.QuoteToASCII(text), func(t *testing.T) {
+			w := &strings.Builder{}
+			assert.NoError(t, New().Format(w, styles.Get("monokai"),
+				chroma.Literator(chroma.Token{Type: chroma.Text, Value: text})))
+			decodeSVG(t, w.String())
+			assert.Contains(t, w.String(), "a\uFFFDb")
 		})
 	}
 }
