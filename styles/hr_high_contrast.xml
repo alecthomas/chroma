@@ -1,6 +1,6 @@
 <style name="hr_high_contrast">
   <entry type="Other" style="#d5d500"/>
-  <entry type="Background" style="#000000"/>
+  <entry type="Background" style="#ffffff bg:#000000"/>
   <entry type="Keyword" style="#467faf"/>
   <entry type="Name" style="#ffffff"/>
   <entry type="LiteralString" style="#a87662"/>
