@@ -79,11 +79,11 @@
         <token type="LiteralStringBacktick"/>
         <push state="simple-backtick"/>
       </rule>
-      <rule pattern="%[QWx]?\{">
+      <rule pattern="%[QWxI]?\{">
         <token type="LiteralStringOther"/>
         <push state="cb-intp-string"/>
       </rule>
-      <rule pattern="%[qsw]\{">
+      <rule pattern="%[qswi]\{">
         <token type="LiteralStringOther"/>
         <push state="cb-string"/>
       </rule>
@@ -91,11 +91,11 @@
         <token type="LiteralStringRegex"/>
         <push state="cb-regex"/>
       </rule>
-      <rule pattern="%[QWx]?\[">
+      <rule pattern="%[QWxI]?\[">
         <token type="LiteralStringOther"/>
         <push state="sb-intp-string"/>
       </rule>
-      <rule pattern="%[qsw]\[">
+      <rule pattern="%[qswi]\[">
         <token type="LiteralStringOther"/>
         <push state="sb-string"/>
       </rule>
@@ -103,11 +103,11 @@
         <token type="LiteralStringRegex"/>
         <push state="sb-regex"/>
       </rule>
-      <rule pattern="%[QWx]?\(">
+      <rule pattern="%[QWxI]?\(">
         <token type="LiteralStringOther"/>
         <push state="pa-intp-string"/>
       </rule>
-      <rule pattern="%[qsw]\(">
+      <rule pattern="%[qswi]\(">
         <token type="LiteralStringOther"/>
         <push state="pa-string"/>
       </rule>
@@ -115,11 +115,11 @@
         <token type="LiteralStringRegex"/>
         <push state="pa-regex"/>
       </rule>
-      <rule pattern="%[QWx]?&lt;">
+      <rule pattern="%[QWxI]?&lt;">
         <token type="LiteralStringOther"/>
         <push state="ab-intp-string"/>
       </rule>
-      <rule pattern="%[qsw]&lt;">
+      <rule pattern="%[qswi]&lt;">
         <token type="LiteralStringOther"/>
         <push state="ab-string"/>
       </rule>
@@ -130,10 +130,10 @@
       <rule pattern="(%r([\W_]))((?:\\\2|(?!\2).)*)(\2[mixounse]*)">
         <token type="LiteralString"/>
       </rule>
-      <rule pattern="%[qsw]([\W_])((?:\\\1|(?!\1).)*)\1">
+      <rule pattern="%[qswi]([\W_])((?:\\\1|(?!\1).)*)\1">
         <token type="LiteralStringOther"/>
       </rule>
-      <rule pattern="(%[QWx]([\W_]))((?:\\\2|(?!\2).)*)(\2)">
+      <rule pattern="(%[QWxI]([\W_]))((?:\\\2|(?!\2).)*)(\2)">
         <token type="LiteralString"/>
       </rule>
       <rule pattern="(?&lt;=[-+/*%=&lt;&gt;&amp;!^|~,(])(\s*)(%)([\t ])((?:\\\3|(?!\3).)*\3)">
