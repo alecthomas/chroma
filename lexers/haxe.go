@@ -304,7 +304,7 @@ func haxeRules() Rules {
 			{`[0-9]+`, LiteralNumberInteger, Push("#pop", "expr-chain")},
 			{`'`, LiteralStringSingle, Push("#pop", "expr-chain", "string-single-interpol")},
 			{`"`, LiteralStringDouble, Push("#pop", "expr-chain", "string-double")},
-			{`~/(\\\\|\\/|[^/\n])*/[gimsu]*`, LiteralStringRegex, Push("#pop", "expr-chain")},
+			{`~/(\\[^\n]|[^/\n\\])*\\?/[gimsu]*`, LiteralStringRegex, Push("#pop", "expr-chain")},
 			{`\[`, Punctuation, Push("#pop", "expr-chain", "array-decl")},
 		},
 		"expr-chain": {
@@ -508,7 +508,7 @@ func haxeRules() Rules {
 			{`[0-9]+`, LiteralNumberInteger, Pop(1)},
 			{`'`, LiteralStringSingle, Push("#pop", "string-single")},
 			{`"`, LiteralStringDouble, Push("#pop", "string-double")},
-			{`~/(\\\\|\\/|[^/\n])*/[gim]*`, LiteralStringRegex, Pop(1)},
+			{`~/(\\[^\n]|[^/\n\\])*\\?/[gim]*`, LiteralStringRegex, Pop(1)},
 			{`\[`, Operator, Push("#pop", "array-decl")},
 			Include("type"),
 		},
