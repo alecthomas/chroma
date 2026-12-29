@@ -1,0 +1,16 @@
+doctype html
+html
+  head
+    title Embedded engines
+    javascript:
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('ready');
+      });
+
+    css:
+      body { margin: 0; }
+  body
+    h1 Hello
+    ruby:
+      greeting = "hi"
+    p = greeting
