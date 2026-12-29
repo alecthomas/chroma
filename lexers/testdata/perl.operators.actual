@@ -6,3 +6,5 @@ my $version = $^V;
 my $compile_only = $^C;
 my $last_group = $^N;
 my $result = $^R;
+my @sorted = sort { $a <=> $b } @items;
+while (my $line = <STDIN>) { }
