@@ -68,6 +68,9 @@
       <rule pattern="&#39;\\.&#39;">
         <token type="LiteralStringChar"/>
       </rule>
+      <rule pattern="&#39;\\(?:\^[][\p{Lu}@^_\\]|NUL|SOH|[SE]TX|EOT|ENQ|ACK|BEL|BS|HT|LF|VT|FF|CR|S[OI]|DLE|DC[1-4]|NAK|SYN|ETB|CAN|EM|SUB|ESC|[FGRU]S|SP|DEL|o[0-7]+|x[\da-fA-F]+|\d+)&#39;">
+        <token type="LiteralStringChar"/>
+      </rule>
       <rule pattern="^[_\p{Ll}][\w\&#39;]*">
         <token type="NameFunction"/>
       </rule>
