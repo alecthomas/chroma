@@ -1,0 +1,3 @@
+clamp(histogram_avg(last_over_time(latency[5m])), 0, 1)
+sum:requests:rate5m atan2 on (pod) fill(0) or info(up)
+limitk(5, end) + pi()

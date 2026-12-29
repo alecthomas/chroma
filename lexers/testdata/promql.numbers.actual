@@ -1,0 +1,2 @@
+up > 0x1F + 1.5e3 + 1e-3 + .5 + 5. + 1_000 < Inf
+rate(up[300]) + max_over_time(up[ 1h30m : 500ms ]) offset 500ms
