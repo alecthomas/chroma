@@ -3887,6 +3887,27 @@ var embeddedLexers = []struct {
 		},
 		CaseInsensitive: true,
 	}},
+	{"embedded/st.xml", chroma.Config{
+		Name: "IEC 61131-3 Structured Text",
+		Aliases: []string{
+			"st",
+			"iecst",
+			"structuredtext",
+			"exst",
+		},
+		Filenames: []string{
+			"*.st",
+			"*.iecst",
+		},
+		MimeTypes: []string{
+			"text/x-st",
+			"text/x-exst",
+			"application/x-st",
+			"application/x-exst",
+		},
+		CaseInsensitive: true,
+		EnsureNL:        true,
+	}},
 	{"embedded/standard_ml.xml", chroma.Config{
 		Name: "Standard ML",
 		Aliases: []string{
@@ -4260,6 +4281,25 @@ var embeddedLexers = []struct {
 		},
 		MimeTypes: []string{
 			"application/x-twig",
+		},
+		DotAll: true,
+	}},
+	{"embedded/twincat.xml", chroma.Config{
+		Name: "TwinCAT",
+		Aliases: []string{
+			"twincat",
+		},
+		Filenames: []string{
+			"*.TcPOU",
+			"*.TcDUT",
+			"*.TcGVL",
+			"*.TcIO",
+			"*.TcTTO",
+			"*.TcTLEO",
+		},
+		MimeTypes: []string{
+			"text/x-twincat",
+			"application/x-twincat",
 		},
 		DotAll: true,
 	}},

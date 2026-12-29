@@ -1,0 +1,502 @@
+(*
+===== IEC 61131-3 Structured Text Test Suite =====
+	Comprehensive test file for ST lexer in Chroma
+	Tests all features: keywords, types, literals, comments, pragmas
+*)
+
+//===== SECTION 1: CONTROL FLOW =====
+PROGRAM ControlFlowTest
+  VAR
+    Counter : INT := 0;
+    Value : REAL := 10.5;
+    Flag : BOOL := TRUE;
+  END_VAR
+
+// IF-THEN-ELSIF-ELSE
+  IF Counter > 10 THEN
+    Counter := 10;
+  ELSIF Counter < 0 THEN
+    Counter := 0;
+  ELSE
+    Counter := Counter + 1;
+  END_IF;
+
+// CASE statement
+  CASE Counter OF
+    1, 2, 3:
+      Counter := 10;
+    10:
+      Counter := 0;
+    ELSE
+      Counter := 5;
+  END_CASE;
+
+// FOR loop
+  FOR Counter := 0 TO 100 BY 5 DO
+    Counter := Counter -1;
+  END_FOR;
+// WHILE loop
+  WHILE Counter > 0 DO
+    Counter := Counter - 1;
+  END_WHILE;
+
+// REPEAT-UNTIL
+  REPEAT
+    Counter := Counter + 1;
+  UNTIL Counter >= 100
+  END_REPEAT;
+
+// EXIT, CONTINUE, RETURN
+  EXIT;
+  CONTINUE;
+  RETURN;
+
+END_PROGRAM
+
+// ===== SECTION 2: DECLARATIONS =====
+PROGRAM DeclarationsTest
+  VAR
+    LocalVar : INT;
+  END_VAR
+END_PROGRAM
+
+FUNCTION TestFunction : REAL
+  VAR_INPUT
+    Input : REAL;
+  END_VAR
+  VAR_OUTPUT
+    Output : REAL;
+  END_VAR
+  Output := Input * 2.0;
+  TestFunction := Output;
+END_FUNCTION
+
+FUNCTION_BLOCK FB_TestBlock
+  VAR_INPUT
+    SetPoint : REAL;
+  END_VAR
+  VAR_OUTPUT
+    Result : REAL;
+  END_VAR
+  VAR_IN_OUT
+    State : INT;
+  END_VAR
+  VAR
+    LocalVar : REAL;
+  END_VAR
+END_FUNCTION_BLOCK
+
+METHOD ProcessData
+END_METHOD
+
+PROPERTY Value : REAL
+END_PROPERTY
+
+ACTION DoSomething
+END_ACTION
+
+INTERFACE I_TestInterface
+END_INTERFACE
+
+TYPE ST_TestType :
+  STRUCT
+    Field1 : INT;
+    Field2 : REAL;
+    Field3 : STRING;
+  END_STRUCT
+END_TYPE
+
+// ===== SECTION 3: VAR BLOCKS =====
+PROGRAM VarBlocksTest
+  VAR
+    PublicVar : INT;
+  END_VAR
+  VAR_INPUT
+    InputParam : REAL;
+  END_VAR
+  VAR_OUTPUT
+    OutputValue : BOOL;
+  END_VAR
+  VAR_IN_OUT
+    InOutVar : DINT;
+  END_VAR
+  VAR_EXTERNAL
+    ExternalVar : STRING;
+  END_VAR
+  VAR_GLOBAL
+    GlobalVar : DWORD;
+  END_VAR
+  VAR_TEMP
+    TempVar : BYTE;
+  END_VAR
+  VAR_STAT
+    StaticVar : INT := 0;
+  END_VAR
+  VAR_INST
+    InstanceVar : INT;
+  END_VAR
+  VAR_CONSTANT
+    ConstVar : INT := 42;
+  END_VAR
+END_PROGRAM
+
+// ===== SECTION 4: DATA TYPES =====
+PROGRAM DataTypesTest
+  VAR
+// Bit types
+    BoolVar : BOOL;
+    ByteVar : BYTE;
+    WordVar : WORD;
+    DWordVar : DWORD;
+    LWordVar : LWORD;
+
+// Integer types
+    SIntVar : SINT;
+    IntVar : INT;
+    DIntVar : DINT;
+    LIntVar : LINT;
+    USIntVar : USINT;
+    UIntVar : UINT;
+    UDIntVar : UDINT;
+    ULIntVar : ULINT;
+
+// Float types
+    RealVar : REAL;
+    LRealVar : LREAL;
+
+// String types
+    StringVar : STRING;
+    WStringVar : WSTRING;
+
+// Time types
+    TimeVar : TIME;
+    LTimeVar : LTIME;
+    DateVar : DATE;
+    LDateVar : LDATE;
+    TODVar : TIME_OF_DAY;
+    LTODVar : LTIME_OF_DAY;
+    DTVar : DATE_AND_TIME;
+    LDTVar : LDATE_AND_TIME;
+
+// Array
+    ArrayVar : ARRAY [0..99] OF REAL;
+
+// Generic types
+    AnyVar : ANY;
+    AnyIntVar : ANY_INT;
+    AnyRealVar : ANY_REAL;
+    AnyNumVar : ANY_NUM;
+    AnyBitVar : ANY_BIT;
+    AnyStringVar : ANY_STRING;
+    AnyDateVar : ANY_DATE;
+  END_VAR
+END_PROGRAM
+
+// ===== SECTION 5: OPERATORS =====
+PROGRAM OperatorsTest
+  VAR
+    IntA : INT := 10;
+    IntB : INT := 3;
+    RealA : REAL := 10.5;
+    BoolA : BOOL := TRUE;
+    BoolB : BOOL := FALSE;
+    Result : INT;
+    RealResult : REAL;
+    BoolResult : BOOL;
+  END_VAR
+
+// Arithmetic
+  Result := IntA + IntB;
+  Result := IntA - IntB;
+  Result := IntA * IntB;
+  RealResult := RealA / 2.5;
+  Result := IntA MOD IntB;
+  Result := IntA ** 2;
+
+// Power operator
+  RealResult := 2.0 ** 3.0;
+
+// Logical
+  BoolResult := BoolA AND BoolB;
+  BoolResult := BoolA OR BoolB;
+  BoolResult := NOT BoolA;
+  BoolResult := BoolA XOR BoolB;
+
+// Comparison
+  BoolResult := IntA = IntB;
+  BoolResult := IntA <> IntB;
+  BoolResult := IntA < IntB;
+  BoolResult := IntA <= IntB;
+  BoolResult := IntA > IntB;
+  BoolResult := IntA >= IntB;
+
+// Assignment
+  Result := 42;
+  RealResult := 3.14;
+
+END_PROGRAM
+
+(* ===== SECTION 6: LITERALS ===== *)
+PROGRAM LiteralsTest
+  VAR
+// Boolean
+    BoolTrue : BOOL := TRUE;
+    BoolFalse : BOOL := FALSE;
+
+// Time literals
+    T_Seconds : TIME := T#5s;
+    T_Decimal : TIME := T#5.5s;
+    T_MilliSec : TIME := T#500ms;
+    T_MicroSec : TIME := T#500us;
+    T_NanoSec : TIME := T#500ns;
+    T_Hours : TIME := T#1h;
+    T_Minutes : TIME := T#30m;
+    T_Days : TIME := T#5d;
+    T_Complex : TIME := T#1d2h30m45s500ms;
+
+// LTIME variants
+    LT_Seconds : LTIME := LT#5s;
+    LT_Decimal : LTIME := LT#5.5s;
+    LT_Complex : LTIME := LT#1d2h30m45s500ms;
+
+// DATE variants
+    D_Date : DATE := D#2024-02-15;
+    LD_Date : LDATE := LD#2024-02-15;
+
+// TIME_OF_DAY variants
+    TOD_Time : TIME_OF_DAY := TOD#14:30:00;
+    TOD_Decimal : TIME_OF_DAY := TOD#14:30:00.5;
+    LTOD_Time : LTIME_OF_DAY := LTOD#14:30:00.5;
+
+// DATE_AND_TIME variants
+    DT_DateTime : DATE_AND_TIME := DT#2024-02-15-14:30:00;
+    DT_Decimal : DATE_AND_TIME := DT#2024-02-15-14:30:00.5;
+    LDT_DateTime : LDATE_AND_TIME := LDT#2024-02-15-14:30:00.5;
+
+// Numeric base literals
+    HexValue : WORD := 16#ABCD;
+    HexValue2 : WORD := 16#1234;
+    OctalValue : INT := 8#755;
+    BinaryValue : BYTE := 2#11110000;
+
+// Float literals
+    FloatPlain : REAL := 123.456;
+    FloatTrailing : REAL := 123.;
+    FloatScientific : REAL := 1.23e-4;
+    FloatScientific2 : REAL := 2.5E+10;
+
+// Integer literals
+    IntValue : INT := 42;
+    IntLarge : DINT := 2147483647;
+
+// String literals
+    StringPlain : STRING := 'Hello World';
+    StringApostroph : STRING := 'it''s working';
+    StringEmpty : STRING := '';
+    StringDouble : STRING := "Double quoted";
+    StringDoubleEscape : STRING := "She said ""hello""";
+
+  END_VAR
+END_PROGRAM
+
+(* ===== SECTION 7: MEMORY ADDRESSING ===== *)
+PROGRAM MemoryAddressingTest
+  VAR
+    InputByte AT %IB10 : BYTE;
+    InputWord AT %IW20 : WORD;
+    InputBit AT %IX0.3 : BOOL;
+    OutputByte AT %QB30 : BYTE;
+    OutputWord AT %QW40 : WORD;
+    OutputBit AT %QX1.5 : BOOL;
+    MemoryByte AT %MB50 : BYTE;
+    MemoryBit AT %MX2.7 : BOOL;
+  END_VAR
+
+  InputByte := 0;
+  OutputByte := InputByte;
+  MemoryBit := NOT MemoryBit;
+
+END_PROGRAM
+
+(* ===== SECTION 8: COMMENTS ===== *)
+PROGRAM CommentsTest
+  VAR
+    (* Single level comment *)
+    Counter : INT;
+
+    (* Outer comment
+       (* Nested level 1
+          (* Even deeper level 2 *)
+       *)
+       Back to outer
+    *)
+    Value : INT;
+  END_VAR
+
+  // Single-line comment
+  Counter := 0;  // Inline comment
+
+  (* Comment with special chars: !@$%^&*()_+-= *)
+
+END_PROGRAM
+
+(* ===== SECTION 9: PRAGMAS ===== *)
+PROGRAM PragmasTest
+  VAR
+    {attribute 'pytmc' := '
+      pv: TEST:SimpleVariable
+      io: io
+      field: DESC Test variable
+    '}
+    SimpleVar : BOOL;
+
+    {attribute 'hide'}
+    HiddenVar : INT;
+
+    {analysis -33}
+    AnalysisVar : DINT;
+
+    {pragma 'standard'}
+    {asm 'inline'}
+    {packed}
+    {deprecated}
+
+  END_VAR
+END_PROGRAM
+
+(* ===== SECTION 10: OPERATORS AND FUNCTIONS ===== *)
+PROGRAM OperatorFunctionsTest
+  VAR
+    X : INT;
+    Y : REAL;
+  END_VAR
+
+  (* Operator functions *)
+  X := ABS(-5);
+  Y := SQRT(16.0);
+  Y := SIN(0.5);
+  Y := COS(0.0);
+  Y := EXP(1.0);
+  Y := LN(2.718);
+  Y := LOG(100.0);
+  Y := TRUNC(3.7);
+  Y := LIMIT(5.0, 0.0, 10.0);
+  X := MAX(10, 20);
+  X := MIN(10, 20);
+
+  (* Bitwise operations *)
+  X := AND(12, 10);
+  X := OR(12, 10);
+  X := XOR(12, 10);
+  X := NOT(5);
+
+END_PROGRAM
+
+(* ===== SECTION 11: REFERENCE ASSIGNMENT ===== *)
+PROGRAM ReferenceTest
+  VAR
+    RefVar : REFERENCE TO INT;
+    NormalVar : INT := 42;
+  END_VAR
+
+  (* TwinCAT reference assignment *)
+  RefVar REF= NormalVar;
+
+END_PROGRAM
+
+(* ===== SECTION 12: SPECIAL KEYWORDS ===== *)
+PROGRAM SpecialKeywordsTest
+  VAR
+    Var1 : INT AT %I0;
+    Var2 : INT;
+  END_VAR
+
+  (* TwinCAT/ST specific keywords *)
+  (* ST language identifier *)
+  (* AT memory address *)
+  (* Accessing super and this *)
+
+END_PROGRAM
+
+(* ===== SECTION 13: ARRAYS ===== *)
+PROGRAM ArrayTest
+  VAR
+    SimpleArray : ARRAY [0..9] OF INT;
+    MultiArray : ARRAY [0..10, 0..10] OF BOOL;
+    RangeArray : ARRAY [-50..50] OF DINT;
+  END_VAR
+
+  SimpleArray[0] := 42;
+  MultiArray[5, 5] := TRUE;
+  RangeArray[-10] := 100;
+
+END_PROGRAM
+
+(* ===== SECTION 14: COMPLEX EXAMPLE ===== *)
+FUNCTION_BLOCK FB_PIDController
+  VAR_INPUT
+    SetPoint : REAL;
+    ProcessValue : REAL;
+  END_VAR
+
+  VAR_OUTPUT
+    Output : REAL;
+  END_VAR
+
+  VAR
+    Error : REAL;
+    LastError : REAL;
+    Integral : LREAL;
+    Derivative : REAL;
+
+    Kp : REAL := 1.0;
+    Ki : REAL := 0.1;
+    Kd : REAL := 0.01;
+
+    Dt : TIME := T#10ms;
+  END_VAR
+
+  Error := SetPoint - ProcessValue;
+  Integral := Integral + Error * 0.01;
+
+  IF Integral > 100.0 THEN
+    Integral := 100.0;
+  ELSIF Integral < -100.0 THEN
+    Integral := -100.0;
+  END_IF;
+
+  Derivative := (Error - LastError) * 100.0;
+  Output := Kp * Error + Ki * Integral + Kd * Derivative;
+
+  IF Output > 100.0 THEN
+    Output := 100.0;
+  ELSIF Output < -100.0 THEN
+    Output := -100.0;
+  END_IF;
+
+  LastError := Error;
+
+END_FUNCTION_BLOCK
+
+(* ===== SECTION 15: EDGE CASES ===== *)
+PROGRAM EdgeCasesTest
+  VAR
+    (* Time with negative values *)
+    NegativeTime : TIME := T#-5s;
+    NegativeComplex : TIME := T#-1h30m;
+
+    (* Float edge cases *)
+    TrailingDot : REAL := 1.;
+    PlainScientific : REAL := 1e5;
+
+    (* Escaped strings *)
+    EscapedQuote : STRING := "He said ""Hello""";
+    NewlineString : STRING := 'Line1$NLine2';
+    UnicodeIdentifier : DINT; (* real-world TwinCAT allows umlauts *)
+    nAnzahlübergänge : DINT := 0;
+    Änderung : BOOL := TRUE;
+
+  END_VAR
+END_PROGRAM
+
+(* ===== END OF TEST FILE ===== *)

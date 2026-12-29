@@ -50,7 +50,7 @@ translators for Pygments lexers and styles.
 |   F    | Factor, Fennel, Fish, Forth, Fortran, FortranFixed, FSharp
 |   G    | G-code, Garden, GAS, GDScript, GDScript3, Gemfile.lock, Gemtext, Genshi, Genshi HTML, Genshi Text, Gettext, Gherkin, Git Config, Gleam, GLSL, Gnuplot, Go, Go HTML Template, Go Module, Go Template, Gooo, GraphQL, Groff, Groovy
 |   H    | Handlebars, Hare, Haskell, Haxe, Hemlock, Hexdump, HLB, HLSL, HolyC, HTML, HTTP, Hurl, Hy, Hyprlang
-|   I    | Idris, Igor, InfluxDB Line Protocol, INI, Io, Isabelle, ISCdhcpd
+|   I    | Idris, IEC 61131-3 Structured Text, Igor, InfluxDB Line Protocol, INI, Io, Isabelle, ISCdhcpd
 |   J    | J, Janet, Java, JavaScript, JQ, JSON, JSONata, Jsonnet, Julia, Jungle, Justfile
 |   K    | Kakoune, KDL, Kotlin
 |   L    | Lateralus, Lean4, Lighttpd configuration file, LilyPond, Lispex, LLVM, lox, Lua, Luau
@@ -61,7 +61,7 @@ translators for Pygments lexers and styles.
 |   Q    | QBasic, QML, Quint
 |   R    | R, Racket, Ragel, Raku, react, ReasonML, reg, Rego, reStructuredText, Rexx, RGBDS Assembly, Ring, RPGLE, RPMSpec, Ruby, Rust
 |   S    | SAS, Sass, Scala, scdoc, Scheme, Scilab, SCSS, Sed, Sieve, Slim, Smali, Smalltalk, Smarty, SNBT, Snobol, Solidity, SourcePawn, Spade, SPARQL, SQL, SquidConf, SSH config, Standard ML, stas, Stylus, Svelte, Swift, SYSTEMD, systemverilog
-|   T    | TableGen, Tal, TASM, Tcl, Tcsh, Templ, Termcap, Terminfo, Terraform, TeX, Thrift, TLA+, TOML, Topaz, TradingView, Transact-SQL, TSRX, Turing, Turtle, Twig, TypeScript, TypeSpec, TypoScript, TypoScriptCssData, TypoScriptHtmlData, Typst
+|   T    | TableGen, Tal, TASM, Tcl, Tcsh, Templ, Termcap, Terminfo, Terraform, TeX, Thrift, TLA+, TOML, Topaz, TradingView, Transact-SQL, TSRX, Turing, Turtle, Twig, TwinCAT, TypeScript, TypeSpec, TypoScript, TypoScriptCssData, TypoScriptHtmlData, Typst
 |   U    | ucode
 |   V    | V, V shell, Vala, VB.net, verilog, Verse, VHDL, VHS, VimL, vue
 |   W    | WDTE, WebAssembly Text Format, WebGPU Shading Language, WebVTT, Whiley
