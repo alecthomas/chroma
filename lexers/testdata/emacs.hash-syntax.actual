@@ -1,0 +1,2 @@
+(mapcar (##concat % "-mode") names)
+(list #s(hash-table) #[nil "" [] 0])

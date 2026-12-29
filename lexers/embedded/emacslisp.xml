@@ -85,6 +85,12 @@
       <rule pattern="#\&#39;">
         <token type="NameFunction"/>
       </rule>
+      <rule pattern="##">
+        <token type="NameFunction"/>
+      </rule>
+      <rule pattern="#(?=\[)">
+        <token type="Operator"/>
+      </rule>
       <rule pattern="#[bB][+-]?[01]+(/[01]+)?">
         <token type="LiteralNumberBin"/>
       </rule>
@@ -127,7 +133,7 @@
       <rule pattern="((?:\\.|[\w!$%&amp;*+-/&lt;=&gt;?@^{}~|])(?:\\.|[\w!$%&amp;*+-/&lt;=&gt;?@^{}~|]|[#.:])*)">
         <token type="NameVariable"/>
       </rule>
-      <rule pattern="#\(">
+      <rule pattern="#s?\(">
         <token type="Operator"/>
         <push state="body"/>
       </rule>
