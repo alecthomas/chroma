@@ -85,7 +85,7 @@
       <rule words="gasprice origin" prefix="(?!tx\.)" suffix="\b">
         <token type="NameBuiltin"/>
       </rule>
-      <rule pattern="(type)(\()([a-zA-Z_]\w*)(\))">
+      <rule pattern="(type)(\()([a-zA-Z_$][\w$]*)(\))">
         <bygroups>
           <token type="NameBuiltin"/>
           <token type="Punctuation"/>
@@ -120,7 +120,7 @@
       <rule words="addmod blockhash blobhash ecrecover keccak256 mulmod ripemd160 sha256 sha3" suffix="\b">
         <token type="NameBuiltin"/>
       </rule>
-      <rule pattern="[a-zA-Z_]\w*">
+      <rule pattern="[a-zA-Z_$][\w$]*">
         <token type="Name"/>
       </rule>
     </state>
@@ -180,7 +180,7 @@
         </bygroups>
         <push state="assembly"/>
       </rule>
-      <rule pattern="(assembly)(\s+\()(.+)(\)\s+{)">
+      <rule pattern="(assembly)(\s*\()([^)]*)(\)\s*{)">
         <bygroups>
           <token type="Keyword"/>
           <token type="Text"/>
@@ -189,21 +189,21 @@
         </bygroups>
         <push state="assembly"/>
       </rule>
-      <rule pattern="(assembly)(\s+{)">
+      <rule pattern="(assembly)(\s*{)">
         <bygroups>
           <token type="Keyword"/>
           <token type="Text"/>
         </bygroups>
         <push state="assembly"/>
       </rule>
-      <rule pattern="(contract|interface|enum|event|struct|error)(\s+)([a-zA-Z_]\w*)">
+      <rule pattern="(contract|interface|enum|event|struct|error)(\s+)([a-zA-Z_$][\w$]*)">
         <bygroups>
           <token type="KeywordDeclaration"/>
           <token type="Text"/>
           <token type="NameClass"/>
         </bygroups>
       </rule>
-      <rule pattern="(function|modifier)(\s+)([a-zA-Z_]\w*)">
+      <rule pattern="(function|modifier)(\s+)([a-zA-Z_$][\w$]*)">
         <bygroups>
           <token type="KeywordDeclaration"/>
           <token type="Text"/>
@@ -276,7 +276,7 @@
       <rule words=":= =:">
         <token type="Operator"/>
       </rule>
-      <rule pattern="(let)(\s*)(\w*\b)">
+      <rule pattern="(let)(\s+)([a-zA-Z_$][\w$]*)">
         <bygroups>
           <token type="OperatorWord"/>
           <token type="Text"/>
@@ -292,7 +292,7 @@
       <rule words="stop add mul sub div sdiv mod smod addmod mulmod exp signextend lt gt slt sgt eq iszero and or xor not byte keccak256 sha3 address balance origin caller callvalue calldataload calldatasize calldatacopy codesize codecopy gasprice extcodesize extcodecopy blockhash coinbase timestamp number difficulty gaslimit pop mload mstore mstore8 sload sstore for switch jump jumpi pc msize gas jumpdest push1 push2 push32 dup1 dup2 dup16 swap1 swap2 swap16 log0 log1 log4 create call callcode return delegatecall suicide returndatasize returndatacopy staticcall revert invalid" suffix="\b">
         <token type="NameFunction"/>
       </rule>
-      <rule pattern="[a-zA-Z_]\w*">
+      <rule pattern="[a-zA-Z_$][\w$]*">
         <token type="Name"/>
       </rule>
     </state>
