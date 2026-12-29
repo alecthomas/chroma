@@ -567,6 +567,26 @@ func TestModeClassWithPrefix(t *testing.T) {
 	assert.Contains(t, buf.String(), `class="c-chroma c-light"`)
 }
 
+func TestTableModeFollowsOuterWrapper(t *testing.T) {
+	f := New(WithClasses(true), WithModeClasses(true), ClassPrefix("c-"),
+		WithLineNumbers(true), LineNumbersInTable(true), WrapLongLines(true))
+	style := styles.Get("github-dark")
+	it, err := lexers.Get("go").Tokenise("package main")
+	assert.NoError(t, err)
+	var buf bytes.Buffer
+	assert.NoError(t, f.Format(&buf, style, it))
+	assert.Contains(t, buf.String(), `<div class="c-chroma c-dark">`)
+	assert.Equal(t, 1, strings.Count(buf.String(), "c-dark"))
+	assert.Equal(t, 2, strings.Count(buf.String(), `<pre class="c-chroma">`))
+
+	// Neither column should need its own mode to pick up the other
+	// theme's wrapper rules when the outer class changes.
+	buf.Reset()
+	assert.NoError(t, f.WriteCSS(&buf, styles.Get("github")))
+	wrapper := regexp.MustCompile(`\.c-chroma\.c-light \.c-lntd > \.c-chroma[^{]*\{[^}]*white-space: pre-wrap`)
+	assert.True(t, wrapper.Match(buf.Bytes()))
+}
+
 func TestModeClassAbsentInInlineMode(t *testing.T) {
 	f := New()
 	it, err := lexers.Get("bash").Tokenise("echo FOO")

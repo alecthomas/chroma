@@ -304,16 +304,19 @@ func (f *Formatter) writeHTML(w io.Writer, style *chroma.Style, lines iter.Seq[[
 	}
 
 	wrapInTable := f.lineNumbers && f.lineNumbersInTable
+	preAttr := f.styleAttrWithMode(css, chroma.PreWrapper, style)
 
 	lineDigits := len(strconv.Itoa(f.baseLineNumber + lineCount - 1))
 	highlightIndex := 0
 
 	if wrapInTable {
-		// List line numbers in its own <td>
-		fmt.Fprintf(w, "<div%s>\n", f.styleAttrWithMode(css, chroma.PreWrapper, style))
+		// Only the table's outer wrapper owns the mode. A mode on either
+		// inner pre would keep matching the old theme after a switch.
+		fmt.Fprintf(w, "<div%s>\n", preAttr)
+		preAttr = f.styleAttr(css, chroma.PreWrapper)
 		fmt.Fprintf(w, "<table%s><tr>", f.styleAttr(css, chroma.LineTable))
 		fmt.Fprintf(w, "<td%s>\n", f.styleAttr(css, chroma.LineTableTD))
-		fmt.Fprintf(w, "%s", f.preWrapper.Start(false, f.styleAttrWithMode(css, chroma.PreWrapper, style)))
+		fmt.Fprintf(w, "%s", f.preWrapper.Start(false, preAttr))
 		for index := range lineCount {
 			line := f.baseLineNumber + index
 			highlight, nextHighlightIndex := f.highlightRanges.match(highlightIndex, line)
@@ -333,7 +336,7 @@ func (f *Formatter) writeHTML(w io.Writer, style *chroma.Style, lines iter.Seq[[
 		fmt.Fprintf(w, "<td%s>\n", f.styleAttr(css, chroma.LineTableTD, "width:100%"))
 	}
 
-	fmt.Fprintf(w, "%s", f.preWrapper.Start(true, f.styleAttrWithMode(css, chroma.PreWrapper, style)))
+	fmt.Fprintf(w, "%s", f.preWrapper.Start(true, preAttr))
 
 	highlightIndex = 0
 	linePromptIndex := 0
@@ -525,8 +528,13 @@ func (f *Formatter) WriteCSS(w io.Writer, style *chroma.Style) error {
 	if err := f.writeCSSRule(w, chroma.Background.String(), bgSel, css[chroma.Background]); err != nil {
 		return err
 	}
-	// Special-case PreWrapper as it is the ".chroma" class.
-	if err := f.writeCSSRule(w, chroma.PreWrapper.String(), chromaSel, css[chroma.PreWrapper]); err != nil {
+	// In a line-number table both pre wrappers take their styles from
+	// the outer mode, including non-inherited rules such as display.
+	preSel := chromaSel
+	if f.modeClasses && f.lineNumbers && f.lineNumbersInTable {
+		preSel += fmt.Sprintf(", %s .%s > .%s", chromaSel, f.class(chroma.LineTableTD), f.class(chroma.PreWrapper))
+	}
+	if err := f.writeCSSRule(w, chroma.PreWrapper.String(), preSel, css[chroma.PreWrapper]); err != nil {
 		return err
 	}
 	// Special-case code column of table to expand width.
