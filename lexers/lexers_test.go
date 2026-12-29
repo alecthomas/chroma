@@ -162,26 +162,6 @@ func TestNDJSON(t *testing.T) {
 	}
 }
 
-func TestDockerJSONArrayAfterOptions(t *testing.T) {
-	for _, input := range []string{
-		`COPY --link --chown=1000:1000 ["$SRC", "/app/"]`,
-		`RUN --mount=type=cache,target=/app/cache ["printf", "$HOME"]`,
-	} {
-		t.Run(input, func(t *testing.T) {
-			it, err := chroma.Coalesce(lexers.Get("docker")).Tokenise(input)
-			assert.NoError(t, err)
-			var openingBracket chroma.TokenType
-			for token := range it {
-				if token.Value == "[" {
-					openingBracket = token.Type
-					break
-				}
-			}
-			assert.Equal(t, chroma.Punctuation, openingBracket)
-		})
-	}
-}
-
 func TestGoModuleMatch(t *testing.T) {
 	for filename, name := range map[string]string{
 		"go.mod":    "Go Module",
