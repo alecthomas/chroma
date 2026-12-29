@@ -89,12 +89,30 @@
       <rule words="true false null" suffix="\b">
         <token type="KeywordConstant"/>
       </rule>
+      <rule pattern="(record)(\s+)(class|struct)(\s+)">
+        <bygroups>
+          <token type="Keyword"/>
+          <token type="Text"/>
+          <token type="Keyword"/>
+          <token type="Text"/>
+        </bygroups>
+        <push state="class"/>
+      </rule>
       <rule pattern="(class|struct|record|interface)(\s+)">
         <bygroups>
           <token type="Keyword"/>
           <token type="Text"/>
         </bygroups>
         <push state="class"/>
+      </rule>
+      <rule pattern="(using)(\s+)(static)(\s+)">
+        <bygroups>
+          <token type="Keyword"/>
+          <token type="Text"/>
+          <token type="KeywordDeclaration"/>
+          <token type="Text"/>
+        </bygroups>
+        <push state="namespace"/>
       </rule>
       <rule pattern="(namespace|using)(\s+)">
         <bygroups>
@@ -117,7 +135,7 @@
       </rule>
     </state>
     <state name="namespace">
-      <rule pattern="(?=\()">
+      <rule pattern="(?=\(|var\b)">
         <token type="Text"/>
         <pop depth="1"/>
       </rule>
