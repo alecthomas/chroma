@@ -1,0 +1,5 @@
+a = %i[one two]
+b = %I(one #{two})
+c = %i{x y}
+d = %i<x y>
+e = %i|x y|

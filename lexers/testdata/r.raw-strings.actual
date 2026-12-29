@@ -1,0 +1,8 @@
+a <- r"(C:\path\file)"
+b <- R"---[say "hi" with ]- inside]---"
+c <- r'{it's}'
+d <- r"(
+multi
+line)"
+e <- r
+f <- "plain"
