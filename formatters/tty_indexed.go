@@ -5,6 +5,7 @@ import (
 	"iter"
 	"maps"
 	"math"
+	"sync"
 
 	"github.com/alecthomas/chroma/v3"
 )
@@ -247,9 +248,34 @@ func clearBackground(style *chroma.Style) *chroma.Style {
 	return style
 }
 
+const ttyThemeCacheLimit = 32
+
+// ttyThemeCache saves a palette search per style entry on every Format call. It is
+// bounded like the HTML style cache, as some callers build a new style per call.
+type ttyThemeCache struct {
+	mu     sync.Mutex
+	table  *ttyTable
+	themes map[*chroma.Style]map[chroma.TokenType]string
+}
+
+func (tc *ttyThemeCache) get(style *chroma.Style) map[chroma.TokenType]string {
+	tc.mu.Lock()
+	defer tc.mu.Unlock()
+	if theme, ok := tc.themes[style]; ok {
+		return theme
+	}
+	if len(tc.themes) >= ttyThemeCacheLimit {
+		clear(tc.themes)
+	}
+	theme := styleToEscapeSequence(tc.table, style)
+	tc.themes[style] = theme
+	return theme
+}
+
 func indexedTTYFormatter(table *ttyTable) chroma.Formatter {
+	themes := &ttyThemeCache{table: table, themes: map[*chroma.Style]map[chroma.TokenType]string{}}
 	return chroma.FormatterFunc(func(w io.Writer, style *chroma.Style, it iter.Seq[chroma.Token]) error {
-		theme := styleToEscapeSequence(table, style)
+		theme := themes.get(style)
 		for token := range it {
 			clr, ok := chroma.Lookup(theme, token.Type)
 			if !ok {
