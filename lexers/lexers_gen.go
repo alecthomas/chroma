@@ -1237,6 +1237,20 @@ var embeddedLexers = []struct {
 			"application/x-fennel",
 		},
 	}},
+	{"embedded/fid.xml", chroma.Config{
+		Name: "Fid",
+		Aliases: []string{
+			"fid",
+			"fides",
+		},
+		Filenames: []string{
+			"*.fd",
+		},
+		MimeTypes: []string{
+			"text/x-fid",
+			"text/x-fides",
+		},
+	}},
 	{"embedded/fish.xml", chroma.Config{
 		Name: "Fish",
 		Aliases: []string{
