@@ -1,0 +1,4 @@
+SELECT E'a'
+  'b\'c', E'd';
+SELECT 'a'
+  'b\', c;

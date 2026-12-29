@@ -12,7 +12,7 @@
         <token type="LiteralStringEscape"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="\^[][\p{Lu}@^_]">
+      <rule pattern="\^[][\p{Lu}@^_\\]">
         <token type="LiteralStringEscape"/>
         <pop depth="1"/>
       </rule>

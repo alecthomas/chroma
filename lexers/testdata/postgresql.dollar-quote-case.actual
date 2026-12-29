@@ -1,0 +1,2 @@
+SELECT $Tag$alpha $tag$ beta$Tag$;
+SELECT $$a$$, $x$b$x$ AS c;

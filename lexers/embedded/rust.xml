@@ -383,6 +383,17 @@
       <rule pattern="&amp;">
         <token type="KeywordPseudo"/>
       </rule>
+      <rule pattern="(b)(&#39;(?:\\[&#39;&#34;\\nrt]|\\x[0-9a-fA-F]{2}|\\0|.)&#39;)">
+        <bygroups>
+          <token type="LiteralStringAffix"/>
+          <token type="LiteralStringChar"/>
+        </bygroups>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="&#39;(\\[&#39;&#34;\\nrt]|\\x[0-7][0-9a-fA-F]|\\0|\\u\{(?:[0-9a-fA-F]_*){1,6}\}|.)&#39;">
+        <token type="LiteralStringChar"/>
+        <pop depth="1"/>
+      </rule>
       <rule pattern="&#39;(static|_)\b">
         <token type="NameBuiltin"/>
       </rule>

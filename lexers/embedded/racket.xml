@@ -134,7 +134,7 @@
         <token type="LiteralStringChar"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="(?s)#[pr]x#?&#34;(\\?.)*?&#34;">
+      <rule pattern="(?s)#[pr]x#?&#34;(?:\\.|[^\\&#34;])*&#34;">
         <token type="LiteralStringRegex"/>
         <pop depth="1"/>
       </rule>

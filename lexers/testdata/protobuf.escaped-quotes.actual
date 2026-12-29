@@ -1,0 +1,4 @@
+option path = "C:\\";
+option a = 'it\'s';
+option b = "no end\"
+option c = "x";

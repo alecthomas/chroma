@@ -1,0 +1,16 @@
+[
+  {"type":"NameVariable","value":"/ND"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberFloat","value":"1"},
+  {"type":"Text","value":" "},
+  {"type":"NameFunction","value":"def"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameVariable","value":"//ND"},
+  {"type":"Text","value":"\n"},
+  {"type":"Punctuation","value":"{"},
+  {"type":"NameVariable","value":"//ND"},
+  {"type":"Punctuation","value":"}"},
+  {"type":"Text","value":" "},
+  {"type":"NameFunction","value":"bind"},
+  {"type":"Text","value":"\n"}
+]

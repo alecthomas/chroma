@@ -1,0 +1,18 @@
+[
+  {"type":"Punctuation","value":"("},
+  {"type":"NameBuiltin","value":"regexp-match"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringRegex","value":"#rx\"a\\\"b\""},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringDouble","value":"\"x\""},
+  {"type":"Punctuation","value":")"},
+  {"type":"Text","value":"\n"},
+  {"type":"Punctuation","value":"("},
+  {"type":"NameBuiltin","value":"regexp-match"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringRegex","value":"#px#\"\\\\d+\\\\\""},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringDouble","value":"#\"1\""},
+  {"type":"Punctuation","value":")"},
+  {"type":"Text","value":"\n"}
+]

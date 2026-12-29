@@ -22,7 +22,7 @@
       <rule pattern="(bigint|bigserial|bit|bit\s+varying|bool|boolean|box|bytea|char|character|character\s+varying|cidr|circle|date|decimal|double\s+precision|float4|float8|inet|int|int2|int4|int8|integer|interval|json|jsonb|line|lseg|macaddr|money|numeric|path|pg_lsn|point|polygon|real|serial|serial2|serial4|serial8|smallint|smallserial|text|time|timestamp|timestamptz|timetz|tsquery|tsvector|txid_snapshot|uuid|varbit|varchar|with\s+time\s+zone|without\s+time\s+zone|xml|anyarray|anyelement|anyenum|anynonarray|anyrange|cstring|fdw_handler|internal|language_handler|opaque|record|void)\b">
         <token type="NameBuiltin"/>
       </rule>
-      <rule pattern="(?s)(DO)(\s+)(?:(LANGUAGE)?(\s+)(&#39;?)(\w+)?(&#39;?)(\s+))?(\$)([^$]*)(\$)(.*?)(\$)(\10)(\$)">
+      <rule pattern="(?s)(DO)(\s+)(?:(LANGUAGE)?(\s+)(&#39;?)(\w+)?(&#39;?)(\s+))?(\$)([^$]*)(\$)(.*?)(\$)((?-i:\10))(\$)">
         <usingbygroup>
           <sublexer_name_group>6</sublexer_name_group>
           <code_group>12</code_group>
@@ -106,7 +106,7 @@
         </bygroups>
         <push state="quoted-ident"/>
       </rule>
-      <rule pattern="(?s)(\$)([^$]*)(\$)(.*?)(\$)(\2)(\$)(\s+)(LANGUAGE)?(\s+)(&#39;?)(\w+)?(&#39;?)">
+      <rule pattern="(?s)(\$)([^$]*)(\$)(.*?)(\$)((?-i:\2))(\$)(\s+)(LANGUAGE)?(\s+)(&#39;?)(\w+)?(&#39;?)">
         <usingbygroup>
           <sublexer_name_group>12</sublexer_name_group>
           <code_group>4</code_group>
@@ -127,7 +127,7 @@
           </emitters>
         </usingbygroup>
       </rule>
-      <rule pattern="(?s)(\$)([^$]*)(\$)(.*?)(\$)(\2)(\$)">
+      <rule pattern="(?s)(\$)([^$]*)(\$)(.*?)(\$)((?-i:\2))(\$)">
         <token type="LiteralStringHeredoc"/>
       </rule>
       <rule pattern="[a-z_]\w*">
@@ -171,6 +171,13 @@
     <state name="escape-string">
       <rule pattern="[^&#39;\\]+">
         <token type="LiteralStringSingle"/>
+      </rule>
+      <rule pattern="(&#39;)([^\S\n]*\n\s*)(&#39;)">
+        <bygroups>
+          <token type="LiteralStringSingle"/>
+          <token type="Text"/>
+          <token type="LiteralStringSingle"/>
+        </bygroups>
       </rule>
       <rule pattern="(?-i)\\(?:[0-7]{1,3}|x[0-9A-Fa-f]{1,2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|[^0-7])">
         <token type="LiteralStringEscape"/>

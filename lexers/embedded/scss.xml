@@ -23,7 +23,7 @@
       </rule>
     </state>
     <state name="id">
-      <rule pattern="[\w-]+">
+      <rule pattern="(?:[\w-]|\\(?:(?&gt;[0-9a-fA-F]{1,6}\s?)|[^\n0-9a-fA-F]))+">
         <token type="NameNamespace"/>
       </rule>
       <rule pattern="#\{">
@@ -294,7 +294,7 @@
       </rule>
     </state>
     <state name="class">
-      <rule pattern="[\w-]+">
+      <rule pattern="(?:[\w-]|\\(?:(?&gt;[0-9a-fA-F]{1,6}\s?)|[^\n0-9a-fA-F]))+">
         <token type="NameClass"/>
       </rule>
       <rule pattern="#\{">
@@ -343,7 +343,7 @@
       <rule pattern="[~^*!&amp;$\[\]()&lt;&gt;|+=@:,./?-]">
         <token type="Operator"/>
       </rule>
-      <rule pattern="(%)([\w-]+)">
+      <rule pattern="(%)((?:[\w-]|\\(?:(?&gt;[0-9a-fA-F]{1,6}\s?)|[^\n0-9a-fA-F]))+)">
         <bygroups>
           <token type="Operator"/>
           <token type="NameClass"/>
@@ -367,7 +367,7 @@
         <token type="Punctuation"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="[\w-]+">
+      <rule pattern="(?:[\w-]|\\(?:(?&gt;[0-9a-fA-F]{1,6}\s?)|[^\n0-9a-fA-F]))+">
         <token type="NameTag"/>
       </rule>
     </state>
@@ -385,7 +385,7 @@
       </rule>
     </state>
     <state name="pseudo-class">
-      <rule pattern="[\w-]+">
+      <rule pattern="(?:[\w-]|\\(?:(?&gt;[0-9a-fA-F]{1,6}\s?)|[^\n0-9a-fA-F]))+">
         <token type="NameDecorator"/>
       </rule>
       <rule pattern="#\{">

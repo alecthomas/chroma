@@ -1,0 +1,20 @@
+[
+  {"type":"NameFunction","value":"fs"},
+  {"type":"Text","value":" "},
+  {"type":"OperatorWord","value":"="},
+  {"type":"Text","value":" "},
+  {"type":"LiteralString","value":"\""},
+  {"type":"LiteralStringEscape","value":"\\^\\"},
+  {"type":"LiteralString","value":"\""},
+  {"type":"Text","value":"\n"},
+  {"type":"NameFunction","value":"s"},
+  {"type":"Text","value":" "},
+  {"type":"OperatorWord","value":"="},
+  {"type":"Text","value":" "},
+  {"type":"LiteralString","value":"\"a"},
+  {"type":"LiteralStringEscape","value":"\\^\\"},
+  {"type":"LiteralString","value":"b"},
+  {"type":"LiteralStringEscape","value":"\\^A\\^["},
+  {"type":"LiteralString","value":"\""},
+  {"type":"Text","value":"\n"}
+]

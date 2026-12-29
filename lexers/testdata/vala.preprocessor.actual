@@ -1,0 +1,10 @@
+int main (string[] args) {
+#if COND
+	message ("a");
+#elif OTHER && !COND
+	message ("b");
+#else
+	message ("c");
+#endif
+	return 0;
+}
