@@ -4,6 +4,7 @@ import (
 	"errors"
 	"iter"
 	"slices"
+	"strings"
 	"testing"
 
 	assert "github.com/alecthomas/assert/v2"
@@ -19,6 +20,17 @@ func TestCoalesce(t *testing.T) {
 	assert.NoError(t, err)
 	expected := []Token{{Punctuation, "!@#$"}}
 	assert.Equal(t, expected, slices.Collect(actual))
+}
+
+func TestCoalesceLimit(t *testing.T) {
+	prefix := strings.Repeat("x", 8191)
+	lexer := &coalesceSetterLexer{tokenise: func(string, ...TokeniseOption) (iter.Seq[Token], error) {
+		return Literator(Token{Text, prefix}, Token{Name, ""}, Token{Text, "€"},
+			Token{Text, "a"}, Token{Text, "b"}, Token{Name, "c"}), nil
+	}}
+	it, err := Coalesce(lexer).Tokenise("")
+	assert.NoError(t, err)
+	assert.Equal(t, []Token{{Text, prefix + "€"}, {Text, "ab"}, {Name, "c"}}, slices.Collect(it))
 }
 
 func TestCoalesceFluentSetters(t *testing.T) {
