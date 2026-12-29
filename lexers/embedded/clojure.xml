@@ -18,14 +18,20 @@
       <rule pattern="[,\s]+">
         <token type="Text"/>
       </rule>
-      <rule pattern="-?\d+\.\d+">
+      <rule pattern="-?\d+(\.\d*([eE][+-]?\d+)?M?|[eE][+-]?\d+M?|M)">
         <token type="LiteralNumberFloat"/>
       </rule>
-      <rule pattern="-?\d+">
+      <rule pattern="-?0[xX][0-9a-fA-F]+N?">
+        <token type="LiteralNumberHex"/>
+      </rule>
+      <rule pattern="-?\d+[rR][0-9a-zA-Z]+">
         <token type="LiteralNumberInteger"/>
       </rule>
-      <rule pattern="0x-?[abcdef\d]+">
-        <token type="LiteralNumberHex"/>
+      <rule pattern="-?\d+/\d+">
+        <token type="LiteralNumber"/>
+      </rule>
+      <rule pattern="-?\d+N?">
+        <token type="LiteralNumberInteger"/>
       </rule>
       <rule pattern="&#34;(\\[\s\S]|[^&#34;\\])*\\?&#34;">
         <token type="LiteralString"/>

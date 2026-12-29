@@ -1,0 +1,6 @@
+(def mask 0xFF)
+(def flags 2r1010)
+(def big [42N 0x2AN 1.50M 10M])
+(def ratio -22/7)
+(def tiny [1e-3 6.02E23 2.5e+3])
+(def plain [42 -7 3.14 052])
