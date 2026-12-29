@@ -2,7 +2,6 @@ let version = exec("git describe --tags --dirty --always") | trim
 # TinyGo's installation root; used to source `wasm_exec.js`.
 let tinygoroot = exec("tinygo env TINYGOROOT") | trim
 
-
 # Generate tokentype_enumer.go from types.go via `//go:generate`.
 tokentype = go.generate {
   package = "."
@@ -100,18 +99,25 @@ chromad = go.exe {
 }
 
 format-go = go.fmt {
-	package = "./..."
+  package = "./..."
 }
 
 # Run Go tests.
 test = go.test {
-	package = "./..."
+  package = "./..."
+}
+
+# Run the wall-clock lexer checks separately from the default test suite.
+explicit regex-complexity = go.test {
+	package = "./lexers"
+	flags = ["-tags=regex_complexity", "-run=^TestRegexComplexity$", "-count=1"]
+	report = "tests"
 }
 
 # Lint Go sources with golangci-lint.
 lint = go.lint {
-	package = "./..."
-	depends_on = [format-go]
+  package = "./..."
+  depends_on = [format-go]
 }
 
 # Deploy chromad to swapoff.org. Must be explicitly selected.
