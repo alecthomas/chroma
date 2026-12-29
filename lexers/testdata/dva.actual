@@ -1,0 +1,16 @@
+// Edva sample
+#use io
+
+#public
+   classify: Int => String
+   classify = score =>
+      score
+         [100]     "perfect"
+         [90..100] "distinction"
+         |         "pass"
+
+   #type Point (x: Int, y: Int)
+   p = Point(3, 4)
+   ok = <+>
+   ch = '\n
+   io::out $ "len=${%abs(-42)} ok=${ok}"

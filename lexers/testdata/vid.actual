@@ -1,0 +1,8 @@
+// Vid template sample
+#use @vid
+#param title: String
+
+section$hero#main.card
+   h1.title ${title}
+   +navbar(active="home")
+   button(@click=increment type="button") +1

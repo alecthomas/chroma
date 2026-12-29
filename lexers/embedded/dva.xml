@@ -1,0 +1,122 @@
+<!-- Generated from specs/dva.syntax.ccl by syntax gen -->
+<lexer>
+  <config>
+    <name>Dva</name>
+    <alias>dva</alias>
+    <alias>dva</alias>
+    <alias>edva</alias>
+    <filename>*.dva</filename>
+    <mime_type>text/x-dva</mime_type>
+  </config>
+  <rules>
+    <state name="root">
+      <rule pattern="//[^\n]*">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule pattern="/\*">
+        <token type="CommentMultiline"/>
+        <push state="comment"/>
+      </rule>
+      <rule pattern="&quot;&quot;&quot;">
+        <token type="LiteralStringDouble"/>
+        <push state="triple_string"/>
+      </rule>
+      <rule pattern="&quot;">
+        <token type="LiteralStringDouble"/>
+        <push state="string"/>
+      </rule>
+      <rule pattern="'(?:\\(?:u\{[0-9a-fA-F]+\}|x[0-9a-fA-F]{2}|.)|[^\s\t\r\n])">
+        <token type="LiteralStringChar"/>
+      </rule>
+      <rule pattern="&lt;\+\+&gt;|&lt;\-\-&gt;|&lt;\+&gt;|&lt;\-&gt;">
+        <token type="KeywordConstant"/>
+      </rule>
+      <rule pattern="\|\+\+&gt;|\|\-\-&gt;|\|\+&gt;|\|\-&gt;">
+        <token type="KeywordConstant"/>
+      </rule>
+      <rule pattern="&lt;\+|\+&gt;|&lt;\-|\-&gt;">
+        <token type="KeywordConstant"/>
+      </rule>
+      <rule pattern="#(?:has_member|foreign|private|members|pragma|public|export|target|member|param|const|infix|error|align|arity|type|arch|warn|size|name|zero|use|pub|os)\b">
+        <token type="CommentPreproc"/>
+      </rule>
+      <rule pattern="(?:%aeskeygenassist|%bitreverse|%aesenclast|%aesdeclast|%pclmulqdq|%copysign|%popcount|%uadd_sat|%usub_sat|%shuffle|%fmuladd|%memmove|%ptrmask|%bitcast|%memcpy|%memset|%to_str|%aesenc|%aesdec|%aesimc|%clamp|%floor|%trunc|%round|%bswap|%umulh|%prod|%sqrt|%ceil|%exp2|%log2|%rotl|%rotr|%min|%max|%abs|%all|%any|%sum|%dot|%sin|%cos|%pow|%fma|%clz|%ctz)\b">
+        <token type="NameBuiltin"/>
+      </rule>
+      <rule pattern="&lt;\.\.&gt;|\(\.\.\)|&lt;\|&gt;|&lt;&gt;|\(\)">
+        <token type="KeywordType"/>
+      </rule>
+      <rule pattern="\b(?:Address|Builder|String|double|Float|Error|float|Addr|Rune|Type|void|Int|i16|i32|i64|u16|u32|u64|f32|f64|ptr|i1|i8|u8)\b">
+        <token type="KeywordType"/>
+      </rule>
+      <rule pattern="\-\-&gt;|\-\-\^|&gt;\-\-|\-\-:|\-\-\||\-\-!|@@|@&gt;|!\||@|\|">
+        <token type="Keyword"/>
+      </rule>
+      <rule pattern="\b(?:0x[0-9a-fA-F_]+|0o[0-7_]+|0b[01_]+|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][-+]?\d+)?(?:i8|i16|i32|i64|u8|u16|u32|u64|f32|f64)?)\b">
+        <token type="LiteralNumber"/>
+      </rule>
+      <rule pattern="\.\.\.|\.\.=|!=&gt;|::=|\$&gt;&gt;|\$\+&gt;|\$\-&gt;|\.&lt;\.|\.&gt;\.|\.\|\.|\.\^\.|\.&amp;\.|\.!\.|\.\.|=&gt;|:=|\+=|\$&gt;|\.&gt;|&amp;&amp;|\|\||==|!=|!&lt;|!&gt;|\+\+|=|\$|&lt;|&gt;|\+|\-|\*|\/|%|\?|!|&amp;|\^">
+        <token type="Operator"/>
+      </rule>
+      <rule pattern="[\(\)\[\]\{\},;:.]">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="[A-Za-z_][A-Za-z0-9_]*'*">
+        <token type="Name"/>
+      </rule>
+      <rule pattern="\s+">
+        <token type="TextWhitespace"/>
+      </rule>
+    </state>
+    <state name="comment">
+      <rule pattern="\*/">
+        <token type="CommentMultiline"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^*]+|\*">
+        <token type="CommentMultiline"/>
+      </rule>
+    </state>
+    <state name="triple_string">
+      <rule pattern="&quot;&quot;&quot;">
+        <token type="LiteralStringDouble"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\\.">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="\$\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="interp"/>
+      </rule>
+      <rule pattern="[^&quot;\\$]+|&quot;|\$">
+        <token type="LiteralStringDouble"/>
+      </rule>
+    </state>
+    <state name="string">
+      <rule pattern="\\.">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="\$\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="interp"/>
+      </rule>
+      <rule pattern="&quot;">
+        <token type="LiteralStringDouble"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^&quot;\\$]+|\$">
+        <token type="LiteralStringDouble"/>
+      </rule>
+    </state>
+    <state name="interp">
+      <rule pattern="\}">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="root"/>
+      </rule>
+    </state>
+  </rules>
+</lexer>

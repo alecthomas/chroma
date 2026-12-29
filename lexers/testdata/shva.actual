@@ -1,0 +1,16 @@
+// Shva 3-track pipeline sample
+open ~/.config/api/token.json |= cfg
+{Authorization: "Bearer {cfg.token}"} $= hdr
+
+http get "https://api.example.com/v1/releases" -H (hdr)
+   | <json
+   | @ [!.draft] {.tag_name, .published_at}
+   | take 5
+   | >json
+
+load_port(path) =>
+   open (path) --! |$ .port |_| 8080
+
+load_port "missing.ccl"
+   [--!] {code, msg} => echo "fallback ({code}): {msg}"
+   []    p => echo "listening on :{p}"
