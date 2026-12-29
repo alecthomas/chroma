@@ -31,34 +31,50 @@ var (
 // any line in the output by itself, and it will get the right formatting.
 func mIRCwriteToken(w io.Writer, formatting string, text string, backgroundPattern *regexp.Regexp) error {
 	if formatting == "" {
-		_, err := fmt.Fprint(w, text)
+		_, err := io.WriteString(w, text)
 		return err
 	}
 
 	writeLine := func(line, ending string) error {
-		prefix := formatting
-		if backgroundPattern != nil && strings.HasPrefix(line, ",") && backgroundPattern.MatchString(line) {
-			// Two bold toggles end the foreground code without changing the style.
-			prefix += "\x02\x02"
-		}
-		_, err := fmt.Fprint(w, prefix, line, "\x0f", ending)
-		return err
-	}
-
-	newlineIndices := crOrCrLf.FindAllStringIndex(text, -1)
-
-	afterLastNewline := 0
-	for _, indices := range newlineIndices {
-		newlineStart, afterNewline := indices[0], indices[1]
-		if err := writeLine(text[afterLastNewline:newlineStart], text[newlineStart:afterNewline]); err != nil {
+		if _, err := io.WriteString(w, formatting); err != nil {
 			return err
 		}
-		afterLastNewline = afterNewline
+		if backgroundPattern != nil && strings.HasPrefix(line, ",") && backgroundPattern.MatchString(line) {
+			// Two bold toggles end the foreground code without changing the style.
+			if _, err := io.WriteString(w, "\x02\x02"); err != nil {
+				return err
+			}
+		}
+		if _, err := io.WriteString(w, line); err != nil {
+			return err
+		}
+		if _, err := io.WriteString(w, "\x0f"); err != nil {
+			return err
+		}
+		if ending != "" {
+			if _, err := io.WriteString(w, ending); err != nil {
+				return err
+			}
+		}
+		return nil
 	}
 
-	if afterLastNewline < len(text) {
-		// Print whatever is left after the last newline
-		return writeLine(text[afterLastNewline:], "")
+	for start := 0; start < len(text); {
+		nlOff := strings.IndexByte(text[start:], '\n')
+		if nlOff < 0 {
+			return writeLine(text[start:], "")
+		}
+
+		nlPos := start + nlOff
+		lineEnd := nlPos
+		if lineEnd > start && text[lineEnd-1] == '\r' {
+			lineEnd--
+		}
+
+		if err := writeLine(text[start:lineEnd], text[lineEnd:nlPos+1]); err != nil {
+			return err
+		}
+		start = nlPos + 1
 	}
 	return nil
 }
@@ -121,8 +137,6 @@ var getMIRCPalette = sync.OnceValue(func() []mIRCColor {
 
 // FindClosestIRCColor uses the precalculated palette to quickly find the nearest match.
 func findClosestIRCColor(hexColor string) string {
-	palette := getMIRCPalette()
-
 	hexColor = strings.ToUpper(strings.TrimPrefix(hexColor, "#"))
 	if len(hexColor) != 6 {
 		return "01"
@@ -131,7 +145,12 @@ func findClosestIRCColor(hexColor string) string {
 	r64, _ := strconv.ParseInt(hexColor[0:2], 16, 32)
 	g64, _ := strconv.ParseInt(hexColor[2:4], 16, 32)
 	b64, _ := strconv.ParseInt(hexColor[4:6], 16, 32)
-	r1, g1, b1 := int(r64), int(g64), int(b64)
+
+	return findClosestIRCColorRGB(int(r64), int(g64), int(b64))
+}
+
+func findClosestIRCColorRGB(r1, g1, b1 int) string {
+	palette := getMIRCPalette()
 
 	minDist := math.MaxInt32
 	bestCode := "01"
@@ -162,80 +181,110 @@ func findClosestIRCColor(hexColor string) string {
 	return bestCode
 }
 
-func mIRCExtendedColorFormatter(w io.Writer, style *chroma.Style, it iter.Seq[chroma.Token]) error {
-	style = clearBackground(style)
-	for token := range it {
-		entry := style.Get(token.Type)
-		if entry.IsZero() {
-			if _, err := fmt.Fprint(w, token.Value); err != nil {
-				return err
-			}
-			continue
-		}
+type mIRCThemeKey struct {
+	style *chroma.Style
+	hex   bool
+}
 
-		var backgroundPattern *regexp.Regexp
-		formatting := ""
-		if entry.Bold == chroma.Yes {
-			formatting += "\x02"
-		}
-		if entry.Underline == chroma.Yes {
-			formatting += "\x1f"
-		}
-		if entry.Italic == chroma.Yes {
-			formatting += "\x1d"
-		}
-		if entry.Colour.IsSet() {
-			hexColorCode := fmt.Sprintf("%02X%02X%02X", entry.Colour.Red(), entry.Colour.Green(), entry.Colour.Blue())
-			formatting += fmt.Sprintf("\x03%s", findClosestIRCColor(hexColorCode))
+type mIRCThemeEntry struct {
+	formatting        string
+	backgroundPattern *regexp.Regexp
+}
+
+const mIRCStyleCacheLimit = 32
+
+var (
+	mIRCThemeMu    sync.RWMutex
+	mIRCThemeCache = make(map[mIRCThemeKey]map[chroma.TokenType]mIRCThemeEntry)
+)
+
+func mIRCEntryFormatting(entry chroma.StyleEntry, hex bool) mIRCThemeEntry {
+	if entry.IsZero() {
+		return mIRCThemeEntry{}
+	}
+
+	var (
+		b                 strings.Builder
+		backgroundPattern *regexp.Regexp
+	)
+	if entry.Bold == chroma.Yes {
+		b.WriteByte('\x02')
+	}
+	if entry.Underline == chroma.Yes {
+		b.WriteByte('\x1f')
+	}
+	if entry.Italic == chroma.Yes {
+		b.WriteByte('\x1d')
+	}
+	if entry.Colour.IsSet() {
+		if hex {
+			fmt.Fprintf(&b, "\x04%02X%02X%02X", entry.Colour.Red(), entry.Colour.Green(), entry.Colour.Blue())
 			if entry.Background.IsSet() {
-				bgHexColorCode := fmt.Sprintf("%02X%02X%02X", entry.Background.Red(), entry.Background.Green(), entry.Background.Blue())
-				formatting += fmt.Sprintf(",%s", findClosestIRCColor(bgHexColorCode))
+				fmt.Fprintf(&b, ",%02X%02X%02X", entry.Background.Red(), entry.Background.Green(), entry.Background.Blue())
+			} else {
+				backgroundPattern = mircHexBackground
+			}
+		} else {
+			b.WriteByte('\x03')
+			b.WriteString(findClosestIRCColorRGB(int(entry.Colour.Red()), int(entry.Colour.Green()), int(entry.Colour.Blue())))
+			if entry.Background.IsSet() {
+				b.WriteByte(',')
+				b.WriteString(findClosestIRCColorRGB(int(entry.Background.Red()), int(entry.Background.Green()), int(entry.Background.Blue())))
 			} else {
 				backgroundPattern = mircIndexedBackground
 			}
 		}
+	}
 
-		if err := mIRCwriteToken(w, formatting, token.Value, backgroundPattern); err != nil {
+	return mIRCThemeEntry{formatting: b.String(), backgroundPattern: backgroundPattern}
+}
+
+func mIRCStyleToEscapeSequence(style *chroma.Style, hex bool) map[chroma.TokenType]mIRCThemeEntry {
+	key := mIRCThemeKey{style: style, hex: hex}
+
+	mIRCThemeMu.RLock()
+	cached := mIRCThemeCache[key]
+	mIRCThemeMu.RUnlock()
+	if cached != nil {
+		return cached
+	}
+
+	cleared := clearBackground(style)
+	types := cleared.Types()
+	out := make(map[chroma.TokenType]mIRCThemeEntry, len(types))
+	for _, ttype := range types {
+		out[ttype] = mIRCEntryFormatting(cleared.Get(ttype), hex)
+	}
+
+	mIRCThemeMu.Lock()
+	if len(mIRCThemeCache) < mIRCStyleCacheLimit {
+		mIRCThemeCache[key] = out
+	}
+	mIRCThemeMu.Unlock()
+
+	return out
+}
+
+func mIRCFormat(w io.Writer, style *chroma.Style, it iter.Seq[chroma.Token], hex bool) error {
+	theme := mIRCStyleToEscapeSequence(style, hex)
+	for token := range it {
+		entry, ok := chroma.Lookup(theme, token.Type)
+		if !ok {
+			if entry, ok = theme[chroma.Text]; !ok {
+				entry = theme[chroma.Background]
+			}
+		}
+		if err := mIRCwriteToken(w, entry.formatting, token.Value, entry.backgroundPattern); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
+func mIRCExtendedColorFormatter(w io.Writer, style *chroma.Style, it iter.Seq[chroma.Token]) error {
+	return mIRCFormat(w, style, it, false)
+}
+
 func mIRCHexColorFormatter(w io.Writer, style *chroma.Style, it iter.Seq[chroma.Token]) error {
-	style = clearBackground(style)
-	for token := range it {
-		entry := style.Get(token.Type)
-		if entry.IsZero() {
-			if _, err := fmt.Fprint(w, token.Value); err != nil {
-				return err
-			}
-			continue
-		}
-
-		var backgroundPattern *regexp.Regexp
-		formatting := ""
-		if entry.Bold == chroma.Yes {
-			formatting += "\x02"
-		}
-		if entry.Underline == chroma.Yes {
-			formatting += "\x1f"
-		}
-		if entry.Italic == chroma.Yes {
-			formatting += "\x1d"
-		}
-		if entry.Colour.IsSet() {
-			formatting += fmt.Sprintf("\x04%02X%02X%02X", entry.Colour.Red(), entry.Colour.Green(), entry.Colour.Blue())
-			if entry.Background.IsSet() {
-				formatting += fmt.Sprintf(",%02X%02X%02X", entry.Background.Red(), entry.Background.Green(), entry.Background.Blue())
-			} else {
-				backgroundPattern = mircHexBackground
-			}
-		}
-
-		if err := mIRCwriteToken(w, formatting, token.Value, backgroundPattern); err != nil {
-			return err
-		}
-	}
-	return nil
+	return mIRCFormat(w, style, it, true)
 }
