@@ -69,7 +69,7 @@
       <rule pattern="&#39;(?:&#39;&#39;|[^&#39;])*&#39;">
         <token type="LiteralStringSingle"/>
       </rule>
-      <rule pattern="\d\d\d\d-\d\d-\d\d([T ]\d\d:\d\d:\d\d(\.\d+)?(Z|\s+[-+]\d+)?)?">
+      <rule pattern="\d\d\d\d-\d\d-\d\d([Tt ]\d\d:\d\d:\d\d(\.\d+)?([ \t]*Z|[ \t]*[-+]\d+(:\d\d)?)?)?">
         <token type="LiteralDate"/>
       </rule>
       <rule pattern="[+\-]?(0x[\da-fA-F]+|0o[0-7]+|(\d+(?:\.\d*)?|\.\d+)([eE][\+\-]?\d+)?|\.(?:inf|Inf|INF|nan|NaN|NAN))(?=[ \t]*(?:$|[\r\n\],}])|[ \t]+#)">
@@ -155,7 +155,7 @@
           <token type="Punctuation"/>
         </bygroups>
       </rule>
-      <rule pattern="\d\d\d\d-\d\d-\d\d([T ]\d\d:\d\d:\d\d(\.\d+)?(Z|\s+[-+]\d+)?)?(?=[ \t]*[\s,\]}])">
+      <rule pattern="\d\d\d\d-\d\d-\d\d([Tt ]\d\d:\d\d:\d\d(\.\d+)?([ \t]*Z|[ \t]*[-+]\d+(:\d\d)?)?)?(?=[ \t]*[\s,\]}])">
         <token type="LiteralDate"/>
       </rule>
       <rule pattern="[+\-]?(0x[\da-fA-F]+|0o[0-7]+|(\d+(?:\.\d*)?|\.\d+)([eE][\+\-]?\d+)?|\.(?:inf|Inf|INF|nan|NaN|NAN))(?=[ \t]*[\s,\]}])">
