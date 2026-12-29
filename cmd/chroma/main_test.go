@@ -73,3 +73,28 @@ func TestSelexerKeepsBuiltinXMLSelection(t *testing.T) {
 		})
 	}
 }
+
+func TestHTMLLinesStyleAppliesToLineNumbersTable(t *testing.T) {
+	savedStyle := cli.Style
+	savedLinesStyle := cli.HTMLLinesStyle
+	t.Cleanup(func() {
+		cli.Style = savedStyle
+		cli.HTMLLinesStyle = savedLinesStyle
+	})
+
+	cli.Style = "swapoff"
+	cli.HTMLLinesStyle = "#ff0000"
+	style, err := formatterStyle()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	lnColour := style.Get(chroma.LineNumbers).Colour.String()
+	lntColour := style.Get(chroma.LineNumbersTable).Colour.String()
+	if lnColour != "#ff0000" {
+		t.Fatalf("LineNumbers colour: got %q, want #ff0000", lnColour)
+	}
+	if lntColour != "#ff0000" {
+		t.Fatalf("LineNumbersTable colour: got %q, want #ff0000", lntColour)
+	}
+}
