@@ -1,0 +1,4 @@
+Margin =
+VAR __Sales = SUM ( Sales[Amount] )
+VAR Total = 2 + 3 -- comment
+RETURN DIVIDE ( __Sales, Total )

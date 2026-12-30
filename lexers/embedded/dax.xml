@@ -22,6 +22,7 @@
       <rule pattern="\[[ \w]+\]"><token type="NameAttribute"/></rule>
       <rule pattern="(?&lt;!\w)(\d+\.?\d*|\.\d+\b)"><token type="LiteralNumber"/></rule>
       <rule pattern="[\[\](){}`,.]"><token type="Punctuation"/></rule>
+      <rule pattern="[\p{L}_]\w*"><token type="Name"/></rule>
       <rule pattern=".*\n"><token type="Text"/></rule>
     </state>
     <state name="multiline-comments">

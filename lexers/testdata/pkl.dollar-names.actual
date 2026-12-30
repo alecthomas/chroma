@@ -1,0 +1,6 @@
+open class $Base {
+  $id: String?
+  `$ref`: String?
+}
+local $$baseSchema = new $Base { $id = "a" }
+function $get(x$1) = $$baseSchema.$id ?? x$1

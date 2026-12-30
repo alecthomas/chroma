@@ -46,7 +46,7 @@
       <rule pattern="(fun|pred|assert)(\s+)"><bygroups><token type="Keyword"/><token type="TextWhitespace"/></bygroups><push state="fun"/></rule>
       <rule pattern="(fact)(\s+)"><bygroups><token type="Keyword"/><token type="TextWhitespace"/></bygroups><push state="fact"/></rule>
       <rule pattern="!|#|&amp;&amp;|\+\+|&lt;&lt;|&gt;&gt;|&gt;=|&lt;=&gt;|&lt;=|\.\.|\.|-&gt;"><token type="Operator"/></rule>
-      <rule pattern="[-+/*%=&lt;&gt;&amp;!^|~{}\[\]().\&#x27;;]"><token type="Operator"/></rule>
+      <rule pattern="[-+/*%=&lt;&gt;&amp;!^|~{}\[\]().\&#x27;;@]"><token type="Operator"/></rule>
       <rule pattern="[a-zA-Z_][\w]*&quot;*"><token type="Name"/></rule>
       <rule pattern="[:,]"><token type="Punctuation"/></rule>
       <rule pattern="[0-9]+"><token type="LiteralNumberInteger"/></rule>
