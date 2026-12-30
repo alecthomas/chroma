@@ -106,13 +106,16 @@
       <rule pattern="[~^*!%&amp;\[\](){}&lt;&gt;|+=:;,./?-]">
         <token type="Operator"/>
       </rule>
-      <rule pattern="[0-9][0-9]*\.[0-9]+([eE][0-9]+)?[fd]?">
+      <rule pattern="\d[\d_]*(\.\d[\d_]*([eE][+-]?\d[\d_]*)?[fFdDgG]?|[eE][+-]?\d[\d_]*[fFdDgG]?|[fFdD])">
         <token type="LiteralNumberFloat"/>
       </rule>
-      <rule pattern="0x[0-9a-fA-F]+">
+      <rule pattern="0[xX][0-9a-fA-F][0-9a-fA-F_]*[lLiIgG]?">
         <token type="LiteralNumberHex"/>
       </rule>
-      <rule pattern="[0-9]+L?">
+      <rule pattern="0[bB][01][01_]*[lLiIgG]?">
+        <token type="LiteralNumberBin"/>
+      </rule>
+      <rule pattern="\d[\d_]*[lLiIgG]?">
         <token type="LiteralNumberInteger"/>
       </rule>
       <rule pattern="\n">

@@ -1,0 +1,6 @@
+def million = 1_000_000
+def mask = 0b1010_1010
+def color = 0xFF_EC_DE_5E
+def ids = [42L, 42I, 42G]
+def ratios = [3.14G, 1.5D, 2F, 6.02E+23, 1e-3, 1_234.567_8, 1e1_0]
+def plain = [42, 017, 0x2A, 10l, 1.0f]
