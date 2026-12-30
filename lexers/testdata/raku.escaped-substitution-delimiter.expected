@@ -1,0 +1,14 @@
+[
+  {"type":"Keyword","value":"s"},
+  {"type":"Punctuation","value":"!"},
+  {"type":"LiteralStringRegex","value":"a"},
+  {"type":"Punctuation","value":"!"},
+  {"type":"LiteralStringDouble","value":"b\\!c"},
+  {"type":"Punctuation","value":"!;"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameBuiltin","value":"say"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberInteger","value":"1"},
+  {"type":"Punctuation","value":";"},
+  {"type":"Text","value":"\n"}
+]

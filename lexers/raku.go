@@ -49,7 +49,7 @@ func rakuRules() Rules {
 		colonPairPattern         = `(?<!:)(?<colon>:)(?<key>\w[\w'-]*)(?<opening_delimiters>` + colonPairOpeningBrackets + `)`
 		colonPairLookahead       = `(?=(:['\w-]+` +
 			colonPairOpeningBrackets + `.+?` + colonPairClosingBrackets + `)?`
-		namePattern           = `(?:(?!` + colonPairPattern + `)(?:::|[\w':-]))+`
+		namePattern           = `(?:(?!` + colonPairPattern + `)[\w':-])+`
 		variablePattern       = `[$@%&]+[.^:?=!~]?` + namePattern
 		globalVariablePattern = `[$@%&]+\*` + namePattern
 	)
@@ -428,7 +428,7 @@ func rakuRules() Rules {
 				delimiter := regexp2.Escape(string(openingChars))
 
 				err := replaceRule(ruleReplacingConfig{
-					pattern:      `(` + delimiter + `)` + `((?:\\\\|\\/|.)*?)` + `(` + delimiter + `)`,
+					pattern:      `(` + delimiter + `)` + `((?:\\.|[^\\\n])*?)` + `(` + delimiter + `)`,
 					tokenType:    ByGroups(Punctuation, UsingSelf(`qq`), Punctuation),
 					rulePosition: topRule,
 					stateName:    `regex`,
@@ -601,7 +601,7 @@ func rakuRules() Rules {
 			{`#[^\n]*$`, CommentSingle, nil},
 			// /regex/
 			{
-				`(?<=(?:^|\(|=|:|~~|\[|{|,|=>)\s*)(/)(?!\]|\))((?:\\\\|\\/|.)*?)((?<!(?<!\\)\\)/(?!'|"))`,
+				`(?<=(?:^|\(|=|:|~~|\[|{|,|=>)\s*)(/)(?!\]|\))((?:\\.|[^\\])*?)((?<!(?<!\\)\\)/(?!'|"))`,
 				ByGroups(Punctuation, UsingSelf("regex"), Punctuation),
 				nil,
 			},
@@ -1497,7 +1497,9 @@ func makeRule(config ruleMakingConfig) *CompiledRule {
 		rePattern = config.pattern
 	}
 
-	regex := regexp2.MustCompile(rePattern, regexp2.None)
+	// Without the \G every rule would search the rest of the text.
+	regex := regexp2.MustCompile(`\G(?:`+rePattern+`)`, regexp2.None)
+	regex.MatchTimeout = MatchTimeout
 
 	cRule := &CompiledRule{
 		Rule:   Rule{rePattern, config.tokenType, config.mutator},

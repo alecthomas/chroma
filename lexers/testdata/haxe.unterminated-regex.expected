@@ -1,0 +1,18 @@
+[
+  {"type":"KeywordDeclaration","value":"class"},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"A"},
+  {"type":"Text","value":" "},
+  {"type":"Punctuation","value":"{"},
+  {"type":"Text","value":"\n\t"},
+  {"type":"KeywordDeclaration","value":"var"},
+  {"type":"Text","value":" r "},
+  {"type":"Operator","value":"="},
+  {"type":"Text","value":" "},
+  {"type":"Error","value":"~/\\\\"},
+  {"type":"Name","value":"d"},
+  {"type":"Error","value":"\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d;"},
+  {"type":"Text","value":"\n"},
+  {"type":"Error","value":"}"},
+  {"type":"Text","value":"\n"}
+]
