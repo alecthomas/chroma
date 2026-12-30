@@ -1,0 +1,2 @@
+COPY --link --chown=1000:1000 ["$SRC", "/app/"]
+RUN --mount=type=cache,target=/app/cache ["printf", "$HOME"]
