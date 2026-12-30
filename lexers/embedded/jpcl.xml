@@ -1,0 +1,167 @@
+<!-- lexers/embedded/jpcl.xml -->
+<lexer>
+  <config>
+    <name>JPCL</name>
+    <alias>jpcl</alias>
+    <filename>*.jp</filename>
+  </config>
+  <rules>
+    <state name="root">
+      <rule pattern="\[">
+        <token type="Punctuation"/>
+        <push state="section"/>
+      </rule>
+      <rule pattern="~schema(?=[ \t]*:)">
+        <token type="KeywordNamespace"/>
+      </rule>
+      <rule>
+        <include state="entries"/>
+      </rule>
+    </state>
+    <state name="comments">
+      <rule pattern="~~.*">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule pattern="~\*(?s:.*?)(?:\*~|\z)">
+        <token type="CommentMultiline"/>
+      </rule>
+    </state>
+    <state name="entries">
+      <rule pattern="[\s\ufeff]+">
+        <token type="Text"/>
+      </rule>
+      <rule>
+        <include state="comments"/>
+      </rule>
+      <rule pattern=",">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern=":">
+        <token type="Punctuation"/>
+        <push state="value"/>
+      </rule>
+      <rule pattern="&quot;(?:\\[\s\S]|[^&quot;\\\r\n])*&quot;|'(?:\\[\s\S]|[^'\\\r\n])*'">
+        <token type="NameAttribute"/>
+      </rule>
+      <rule pattern="(?:(?!~[~*])[^:,{}\[\]&quot;'\r\n])+">
+        <token type="NameAttribute"/>
+      </rule>
+    </state>
+    <state name="section">
+      <rule pattern="\]">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\.">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="&quot;(?:\\[\s\S]|[^&quot;\\\r\n])*&quot;|'(?:\\[\s\S]|[^'\\\r\n])*'">
+        <token type="NameNamespace"/>
+      </rule>
+      <rule pattern="[^.\]&quot;'\r\n]+">
+        <token type="NameNamespace"/>
+      </rule>
+    </state>
+    <state name="object">
+      <rule pattern="}">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="entries"/>
+      </rule>
+    </state>
+    <state name="value">
+      <rule pattern="[ \t\f\v]+">
+        <token type="Text"/>
+      </rule>
+      <rule pattern="(?=[,}\]\r\n]|~\*(?:(?!\*~)[^\r\n])*[\r\n])">
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="items"/>
+      </rule>
+    </state>
+    <state name="array">
+      <rule pattern="\]">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern=",">
+        <token type="Punctuation"/>
+      </rule>
+      <rule>
+        <include state="items"/>
+      </rule>
+    </state>
+    <state name="items">
+      <rule pattern="\s+">
+        <token type="Text"/>
+      </rule>
+      <rule>
+        <include state="comments"/>
+      </rule>
+      <rule pattern="\[">
+        <token type="Punctuation"/>
+        <push state="array"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="Punctuation"/>
+        <push state="object"/>
+      </rule>
+      <rule pattern="&quot;">
+        <token type="LiteralStringDouble"/>
+        <push state="double"/>
+      </rule>
+      <rule pattern="'">
+        <token type="LiteralStringSingle"/>
+        <push state="single"/>
+      </rule>
+      <rule pattern="(?i:true|false|null|nil|none)(?=[ \t\f\v]*(?:[,}\]\r\n]|~[~*]|\z))">
+        <token type="KeywordConstant"/>
+      </rule>
+      <rule pattern="(?i:[+-]?0x(?:_?[a-f0-9])+)(?=[ \t\f\v]*(?:[,}\]\r\n]|~[~*]|\z))">
+        <token type="LiteralNumberHex"/>
+      </rule>
+      <rule pattern="(?i:[+-]?0o(?:_?[0-7])+)(?=[ \t\f\v]*(?:[,}\]\r\n]|~[~*]|\z))">
+        <token type="LiteralNumberOct"/>
+      </rule>
+      <rule pattern="(?i:[+-]?0b(?:_?[01])+)(?=[ \t\f\v]*(?:[,}\]\r\n]|~[~*]|\z))">
+        <token type="LiteralNumberBin"/>
+      </rule>
+      <rule pattern="(?i:[+-]?[0-9](?:_?[0-9])*)(?=[ \t\f\v]*(?:[,}\]\r\n]|~[~*]|\z))">
+        <token type="LiteralNumberInteger"/>
+      </rule>
+      <rule pattern="(?i:nan|[+-]?(?:inf(?:inity)?|(?:[0-9](?:_?[0-9])*(?:\.(?:[0-9](?:_?[0-9])*)?)?|\.[0-9](?:_?[0-9])*)(?:e[+-]?[0-9](?:_?[0-9])*)?))(?=[ \t\f\v]*(?:[,}\]\r\n]|~[~*]|\z))">
+        <token type="LiteralNumberFloat"/>
+      </rule>
+      <rule pattern="(?:(?!~[~*])[^,}\]\r\n])+">
+        <token type="LiteralString"/>
+      </rule>
+    </state>
+    <state name="double">
+      <rule pattern="&quot;">
+        <token type="LiteralStringDouble"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\\(?:x[\da-fA-F]{2}|u[\da-fA-F]{4}|U[\da-fA-F]{8}|[\s\S])">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="[^&quot;\\\r\n]+">
+        <token type="LiteralStringDouble"/>
+      </rule>
+    </state>
+    <state name="single">
+      <rule pattern="'">
+        <token type="LiteralStringSingle"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\\(?:x[\da-fA-F]{2}|u[\da-fA-F]{4}|U[\da-fA-F]{8}|[\s\S])">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="[^'\\\r\n]+">
+        <token type="LiteralStringSingle"/>
+      </rule>
+    </state>
+  </rules>
+</lexer>

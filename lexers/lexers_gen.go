@@ -2028,6 +2028,15 @@ var embeddedLexers = []struct {
 		DotAll:   true,
 		EnsureNL: true,
 	}},
+	{"embedded/jpcl.xml", chroma.Config{
+		Name: "JPCL",
+		Aliases: []string{
+			"jpcl",
+		},
+		Filenames: []string{
+			"*.jp",
+		},
+	}},
 	{"embedded/jq.xml", chroma.Config{
 		Name: "JQ",
 		Aliases: []string{
