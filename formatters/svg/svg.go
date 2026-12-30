@@ -226,12 +226,12 @@ func (f *Formatter) writeFontStyle(w io.Writer) error {
 
 func (f *Formatter) styleToSVG(style *chroma.Style) map[chroma.TokenType]string {
 	converted := map[chroma.TokenType]string{}
-	bg := style.Get(chroma.Background)
+	base := chroma.StyleEntry{Colour: style.Get(chroma.Text).Colour}
 	// Convert the style.
 	for t := range chroma.StandardTypes {
 		entry := style.Get(t)
 		if t != chroma.Background {
-			entry = entry.Sub(bg)
+			entry = entry.Sub(base)
 		}
 		if entry.IsZero() {
 			continue

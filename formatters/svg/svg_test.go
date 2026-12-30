@@ -89,3 +89,33 @@ func decodeSVG(t *testing.T, doc string) (fontFamily, style string) {
 		}
 	}
 }
+
+func TestInheritedTokenStyles(t *testing.T) {
+	for _, tt := range []struct {
+		name    string
+		entries chroma.StyleEntries
+		want    string
+	}{
+		{"background attributes", chroma.StyleEntries{
+			chroma.Background: "bg:#ffffff #111111 bold italic underline",
+		}, `<tspan font-weight="bold" font-style="italic" text-decoration="underline">word</tspan>`},
+		{"text foreground", chroma.StyleEntries{
+			chroma.Background: "bg:#ffffff #111111",
+			chroma.Text:       "#222222",
+			chroma.Keyword:    "#111111",
+		}, `<tspan fill="#111111">word</tspan>`},
+		{"disabled attributes", chroma.StyleEntries{
+			chroma.Background: "bold italic underline",
+			chroma.Keyword:    "nobold noitalic nounderline",
+		}, `xml:space="preserve">word</text>`},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			style := chroma.MustNewStyle("custom", tt.entries)
+			var w strings.Builder
+			assert.NoError(t, New().Format(&w, style,
+				chroma.Literator(chroma.Token{Type: chroma.Keyword, Value: "word"})))
+			assert.Contains(t, w.String(), tt.want)
+			decodeSVG(t, w.String())
+		})
+	}
+}
