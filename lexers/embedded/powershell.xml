@@ -120,14 +120,35 @@
           <token type="Punctuation"/>
         </bygroups>
       </rule>
-      <rule pattern="(?&lt;!\[)(?&lt;=\S[^\*|\n]\.)\w+(?=\s+|\(|\{|\.)">
-        <token type="NameProperty"/>
+      <rule pattern="\.\.(?=[-+]?\d|\$)">
+        <token type="Punctuation"/>
       </rule>
-      <rule pattern="(?&lt;!\w)([-+]?(?:[0-9]+)?\.?[0-9]+(?:(?:e|E)[0-9]+)?(?:F|f|D|d|M|m)?)((?i:[kmgtp]b)?)\b">
+      <rule pattern="(?&lt;!\w)([-+]?0x[0-9a-f]+(?:uy|us|ul|[ysuln])?)([kmgtp]b)?\b">
+        <bygroups>
+          <token type="LiteralNumberHex"/>
+          <token type="Punctuation"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(?&lt;!\w)([-+]?0b[01]+(?:uy|us|ul|[ysuln])?)([kmgtp]b)?\b">
+        <bygroups>
+          <token type="LiteralNumberBin"/>
+          <token type="Punctuation"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(?&lt;!\w)([-+]?[0-9]+(?:uy|us|ul|[ysuln]))([kmgtp]b)?\b">
+        <bygroups>
+          <token type="LiteralNumberInteger"/>
+          <token type="Punctuation"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(?&lt;!\w)([-+]?(?:[0-9]+)?\.?[0-9]+(?:e[-+]?[0-9]+)?(?:F|f|D|d|M|m)?)((?i:[kmgtp]b)?)\b">
         <bygroups>
           <token type="LiteralNumberFloat"/>
           <token type="Punctuation"/>
         </bygroups>
+      </rule>
+      <rule pattern="(?&lt;!\[)(?&lt;=\S[^\*|\n]\.)\w+(?=\s+|\(|\{|\.)">
+        <token type="NameProperty"/>
       </rule>
       <rule pattern="-[a-z_]\w*:*">
         <token type="Name"/>
