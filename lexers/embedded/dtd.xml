@@ -110,6 +110,9 @@
       <rule>
         <include state="common"/>
       </rule>
+      <rule pattern="&lt;\?.*?\?&gt;">
+        <token type="CommentPreproc"/>
+      </rule>
       <rule pattern="(&lt;!ELEMENT)(\s+)(\S+)">
         <bygroups>
           <token type="Keyword"/>
