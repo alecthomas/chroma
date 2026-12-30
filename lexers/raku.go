@@ -5,7 +5,6 @@ import (
 	"regexp"
 	"slices"
 	"strings"
-	"unicode/utf8"
 
 	"github.com/dlclark/regexp2/v2"
 
@@ -445,15 +444,13 @@ func rakuRules() Rules {
 			text := state.Text
 
 			var endPos int
-
-			var nonMirroredOpeningCharPosition int
+			closed := true
 
 			if !closingCharExists {
 				// it's not a mirrored character, which means we
 				// just need to look for the next occurrence
 				closingChars = openingChars
-				nonMirroredOpeningCharPosition = indexAt(text, closingChars, state.Pos)
-				endPos = nonMirroredOpeningCharPosition
+				endPos = indexAt(text, closingChars, state.Pos)
 			} else {
 				var podRegex *regexp2.Regexp
 				if tokenClass == rakuPod {
@@ -475,7 +472,7 @@ func rakuRules() Rules {
 				for nestingLevel > 0 {
 					if tokenClass == rakuPod {
 						match, err := podRegex.FindRunesMatchStartingAt(text, searchPos+nChars)
-						if err == nil {
+						if err == nil && match != nil {
 							closingChars = match.Runes()
 							nextClosePos = match.RuneIndex
 						} else {
@@ -491,6 +488,7 @@ func rakuRules() Rules {
 					case nextClosePos == -1:
 						nextClosePos = len(text)
 						nestingLevel = 0
+						closed = false
 					case nextOpenPos != -1 && nextOpenPos < nextClosePos:
 						nestingLevel++
 						nChars = len(openingChars)
@@ -509,6 +507,7 @@ func rakuRules() Rules {
 				// if we didn't find a closer, just highlight the
 				// rest of the text in this class
 				endPos = len(text)
+				closed = false
 			}
 
 			adverbre := regexp.MustCompile(`:to\b|:heredoc\b`)
@@ -519,7 +518,7 @@ func rakuRules() Rules {
 					heredocTerminator = text[state.Pos:endPos]
 					nChars = len(heredocTerminator)
 				} else {
-					endPos = state.Pos + 1
+					endPos = min(state.Pos+1, len(text))
 					heredocTerminator = []rune{}
 					nChars = 0
 				}
@@ -538,11 +537,13 @@ func rakuRules() Rules {
 			switch tokenClass {
 			case rakuPod, rakuPodDeclaration, rakuNameAttribute:
 				state.NamedGroups[`value`] = textBetweenBrackets
-				state.NamedGroups[`closing_delimiters`] = string(closingChars)
+				if closed {
+					state.NamedGroups[`closing_delimiters`] = string(closingChars)
+				}
 			case rakuQuote:
 				if len(heredocTerminator) > 0 {
 					// Length of heredoc terminator + closing chars + `;`
-					heredocFristPunctuationLen := nChars + len(openingChars) + 1
+					heredocFristPunctuationLen := min(nChars+len(openingChars)+1, endPos-state.Pos)
 
 					state.NamedGroups[`opening_delimiters`] = string(openingChars) +
 						string(text[state.Pos:state.Pos+heredocFristPunctuationLen])
@@ -555,7 +556,7 @@ func rakuRules() Rules {
 					}
 				} else {
 					state.NamedGroups[`value`] = textBetweenBrackets
-					if nChars > 0 {
+					if closed && nChars > 0 {
 						state.NamedGroups[`closing_delimiters`] = string(closingChars)
 					}
 				}
@@ -1297,30 +1298,27 @@ func joinRuneMap(m map[rune]rune) string {
 	return string(runes)
 }
 
-// Finds the index of substring in the string starting at position n
 func indexAt(str []rune, substr []rune, pos int) int {
-	strFromPos := str[pos:]
-	text := string(strFromPos)
-
-	idx := strings.Index(text, string(substr))
-	if idx > -1 {
-		idx = utf8.RuneCountInString(text[:idx])
-
-		// Search again if the substr is escaped with backslash
-		if (idx > 1 && strFromPos[idx-1] == '\\' && strFromPos[idx-2] != '\\') ||
-			(idx == 1 && strFromPos[idx-1] == '\\') {
-			idx = indexAt(str[pos:], substr, idx+1)
-
-			idx = utf8.RuneCountInString(text[:idx])
-
-			if idx < 0 {
-				return idx
-			}
-		}
-		idx += pos
+	if pos < 0 || pos > len(str) {
+		return -1
 	}
-
-	return idx
+	if len(substr) == 0 {
+		return pos
+	}
+	for i := pos; i <= len(str)-len(substr); i++ {
+		if !slices.Equal(str[i:i+len(substr)], substr) {
+			continue
+		}
+		backslashes := 0
+		for j := i - 1; j >= pos && str[j] == '\\'; j-- {
+			backslashes++
+		}
+		if backslashes%2 == 1 {
+			continue
+		}
+		return i
+	}
+	return -1
 }
 
 type rulePosition int
