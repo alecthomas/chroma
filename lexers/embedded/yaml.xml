@@ -23,7 +23,7 @@
       <rule pattern="#.*$">
         <token type="Comment"/>
       </rule>
-      <rule pattern="!![^\s]+">
+      <rule pattern="(?&lt;!\S)![^\s]*">
         <token type="CommentPreproc"/>
       </rule>
       <rule pattern="&amp;[^\s]+">
@@ -129,7 +129,7 @@
       <rule pattern="#.*$">
         <token type="Comment"/>
       </rule>
-      <rule pattern="!![^\s,\[\]{}]+">
+      <rule pattern="!(?:&lt;[^\s&lt;&gt;]*&gt;|[^\s,\[\]{}]*)">
         <token type="CommentPreproc"/>
       </rule>
       <rule pattern="[&amp;*][^\s,\[\]{}]+">
