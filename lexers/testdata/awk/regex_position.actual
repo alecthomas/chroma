@@ -1,0 +1,5 @@
+/a/ { n++ } /b"c/ { m++ }
+{ x["a"] = 1 } !/k"/ { nextfile }
+{ print /d"/ ? "y" : "n"; printf /e"/ ? "y" : "n" }
+{ print $1 / $2, (n) / m / 2 }
+{ print typeof(a), mkbool(1), xor(1, 2), PREC, ROUNDMODE, SYMTAB["a"], FUNCTAB["b"] }
