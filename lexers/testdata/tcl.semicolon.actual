@@ -1,0 +1,4 @@
+if {$a} {	;# start
+    bind $c <Up> {;}
+}
+set x 1; puts $x;; puts [set y 2;]

@@ -1,0 +1,8 @@
+`if VHDL_VERSION >= "2019" then
+entity example is
+end
+`warning "ending"
+entity;
+`end if
+-- `warning "This is a comment"
+constant message : string := "`warning is text";

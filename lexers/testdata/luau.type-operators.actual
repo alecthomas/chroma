@@ -1,0 +1,6 @@
+type Shape =
+	| "circle"
+	| "square"
+	| Library.Shape?
+type Both = & { a: number } & { b: string }
+local s = value :: any .. "a"

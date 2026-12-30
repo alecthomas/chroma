@@ -1,0 +1,4 @@
+val x = '{ 2 + 2 }
+val t = Type.of['[String]]
+val s = 'symbol
+val c = 'c'

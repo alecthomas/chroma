@@ -1,0 +1,19 @@
+[
+  {"type":"Name","value":"even"},
+  {"type":"Punctuation","value":"("},
+  {"type":"NameOther","value":"n"},
+  {"type":"Punctuation","value":")"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"KeywordDeclaration","value":"if"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"NameOther","value":"n"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Operator","value":"%"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralNumberInteger","value":"2"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Operator","value":"=="},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralNumberInteger","value":"0"},
+  {"type":"TextWhitespace","value":"\n"}
+]

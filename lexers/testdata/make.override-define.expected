@@ -1,0 +1,19 @@
+[
+  {"type":"CommentPreproc","value":"override define greeting =\n"},
+  {"type":"NameBuiltin","value":"echo"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringDouble","value":"\"it's\""},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentPreproc","value":"define inner\n"},
+  {"type":"NameBuiltin","value":"echo"},
+  {"type":"Text","value":" inner\n"},
+  {"type":"CommentPreproc","value":"endef\nendef\n"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameFunction","value":"all"},
+  {"type":"Operator","value":":"},
+  {"type":"Text","value":"\n\t"},
+  {"type":"Keyword","value":"$("},
+  {"type":"Text","value":"greeting"},
+  {"type":"Keyword","value":")"},
+  {"type":"Text","value":"\n"}
+]

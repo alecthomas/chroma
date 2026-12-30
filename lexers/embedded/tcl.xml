@@ -103,6 +103,9 @@
       <rule pattern="\s+">
         <token type="Text"/>
       </rule>
+      <rule pattern=";">
+        <token type="Keyword"/>
+      </rule>
       <rule pattern="0x[a-fA-F0-9]+">
         <token type="LiteralNumberHex"/>
       </rule>

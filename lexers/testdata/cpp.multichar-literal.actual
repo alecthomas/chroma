@@ -1,0 +1,4 @@
+#define FOURCC 'avc1'
+int foo = 'ABCD', bar = u8'YUY2';
+char c = 'a', nl = '\n', hex = '\x41', quote = '\'';
+int digits = 1'000'000;

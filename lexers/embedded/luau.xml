@@ -153,6 +153,7 @@
     </state>
     <state name="type_start">
       <rule><include state="ws"/></rule>
+      <rule pattern="[|&amp;]"><token type="Punctuation"/></rule>
       <rule pattern="\.\.\."><token type="Punctuation"/></rule>
       <rule pattern="\("><token type="Punctuation"/><push state="#pop" state="closing_parenthesis_type"/></rule>
       <rule pattern="\{"><token type="Punctuation"/><push state="#pop" state="closing_brace_type"/></rule>
@@ -165,7 +166,7 @@
     <state name="type_end">
       <rule><include state="ws"/></rule>
       <rule pattern="\?|\.\.\."><token type="Punctuation"/></rule>
-      <rule pattern="[|&amp;\.]"><token type="Punctuation"/><push state="type_start"/></rule>
+      <rule pattern="[|&amp;]|\.(?!\.)"><token type="Punctuation"/><push state="type_start"/></rule>
       <rule pattern="-&gt;"><token type="Punctuation"/><push state="type_start"/></rule>
       <rule pattern="&lt;"><token type="Punctuation"/><push state="closing_gt_type"/></rule>
       <rule><pop depth="1"/></rule>
