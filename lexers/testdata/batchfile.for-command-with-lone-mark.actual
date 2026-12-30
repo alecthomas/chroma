@@ -1,0 +1,21 @@
+for /f %%i in ('echo hi!') do echo !x!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!
+echo !a! !b!

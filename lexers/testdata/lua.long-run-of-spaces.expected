@@ -1,0 +1,8 @@
+[
+  {"type":"KeywordReserved","value":"function"},
+  {"type":"Text","value":" "},
+  {"type":"NameFunction","value":"a"},
+  {"type":"Text","value":"                                        "},
+  {"type":"Name","value":"x"},
+  {"type":"Text","value":"\n"}
+]
