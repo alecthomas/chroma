@@ -1757,6 +1757,16 @@ var embeddedLexers = []struct {
 			"*.hlb",
 		},
 	}},
+	{"embedded/hledger.xml", chroma.Config{
+		Name: "hledger",
+		Aliases: []string{
+			"hledger",
+		},
+		Filenames: []string{
+			"*.hledger",
+			"*.journal",
+		},
+	}},
 	{"embedded/hlsl.xml", chroma.Config{
 		Name: "HLSL",
 		Aliases: []string{

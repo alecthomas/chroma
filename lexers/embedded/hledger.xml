@@ -1,0 +1,157 @@
+<lexer>
+  <config>
+    <name>hledger</name>
+    <alias>hledger</alias>
+    <filename>*.hledger</filename>
+    <filename>*.journal</filename>
+  </config>
+  <rules>
+    <state name="root">
+      <rule pattern="\n"><token type="TextWhitespace"/></rule>
+      <rule pattern="[;#*][^\n]*"><token type="CommentSingle"/></rule>
+      <rule pattern="comment[^\S\n]*$"><token type="CommentMultiline"/><push state="comment-block"/></rule>
+      <rule pattern="((?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))(=)((?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))"><bygroups><token type="LiteralDate"/><token type="Operator"/><token type="LiteralDate"/></bygroups><push state="transaction"/></rule>
+      <rule pattern="(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d)"><token type="LiteralDate"/><push state="transaction"/></rule>
+      <rule pattern="(~)([^\S\n]*)([^\s;]+(?:[^\S\n][^\s;]+)*)"><bygroups><token type="Keyword"/><token type="TextWhitespace"/><token type="LiteralString"/></bygroups><push state="transaction"/></rule>
+      <rule pattern="(=)([^\S\n]*)([^\s;](?:[^;\n]*[^\s;])?)"><bygroups><token type="Keyword"/><token type="TextWhitespace"/><token type="LiteralString"/></bygroups><push state="line-end"/></rule>
+      <rule><include state="directives"/></rule>
+      <rule pattern="[^\S\n]+"><token type="TextWhitespace"/><push state="posting"/></rule>
+      <rule pattern="[^\n]+"><token type="Text"/></rule>
+    </state>
+    <state name="comment-block">
+      <rule pattern="end comment[^\S\n]*$"><token type="CommentMultiline"/><pop depth="1"/></rule>
+      <rule pattern="[^\n]+"><token type="CommentMultiline"/></rule>
+      <rule pattern="\n"><token type="CommentMultiline"/></rule>
+    </state>
+    <state name="directives">
+      <rule pattern="[!@](?=[a-zA-Z])"><token type="Keyword"/></rule>
+      <rule pattern="(P)([^\S\n]+)((?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))"><bygroups><token type="Keyword"/><token type="TextWhitespace"/><token type="LiteralDate"/></bygroups><push state="price"/></rule>
+      <rule pattern="(account)([^\S\n]+)([^\s;]\S*(?:[^\S\n]\S+)*)"><bygroups><token type="Keyword"/><token type="TextWhitespace"/><token type="NameVariable"/></bygroups><push state="subdirectives"/></rule>
+      <rule pattern="(apply[^\S\n]+account)([^\S\n]+)([^\s;]\S*(?:[^\S\n]\S+)*)"><bygroups><token type="Keyword"/><token type="TextWhitespace"/><token type="NameVariable"/></bygroups><push state="line-end"/></rule>
+      <rule pattern="(payee)([^\S\n]+)([^\s;](?:[^;\n]*[^\s;])?)"><bygroups><token type="Keyword"/><token type="TextWhitespace"/><token type="LiteralString"/></bygroups><push state="subdirectives"/></rule>
+      <rule pattern="(tag)([^\S\n]+)([^\s:,]+)"><bygroups><token type="Keyword"/><token type="TextWhitespace"/><token type="NameAttribute"/></bygroups><push state="subdirectives"/></rule>
+      <rule pattern="(include)([^\S\n]+)([^\s;](?:[^;\n]*[^\s;])?)"><bygroups><token type="Keyword"/><token type="TextWhitespace"/><token type="LiteralString"/></bygroups><push state="subdirectives"/></rule>
+      <rule pattern="(commodity)([^\S\n]+)"><bygroups><token type="Keyword"/><token type="TextWhitespace"/></bygroups><push state="commodity"/></rule>
+      <rule pattern="(D)([^\S\n]+)"><bygroups><token type="Keyword"/><token type="TextWhitespace"/></bygroups><push state="amount"/></rule>
+      <rule pattern="(decimal-mark)([^\S\n]+)([.,])"><bygroups><token type="Keyword"/><token type="TextWhitespace"/><token type="Punctuation"/></bygroups><push state="line-end"/></rule>
+      <rule pattern="(apply[^\S\n]+year|year|Y)([^\S\n]*)(\d+)"><bygroups><token type="Keyword"/><token type="TextWhitespace"/><token type="LiteralDate"/></bygroups><push state="line-end"/></rule>
+      <rule pattern="(assert)([^\S\n]+)(none|some)(?!\S)"><bygroups><token type="Keyword"/><token type="TextWhitespace"/><token type="Keyword"/></bygroups><push state="assert"/></rule>
+      <rule pattern="(alias)([^\S\n]+)"><bygroups><token type="Keyword"/><token type="TextWhitespace"/></bygroups><push state="alias"/></rule>
+      <rule pattern="end[^\S\n]+(?:aliases|apply[^\S\n]+(?:account|year))(?!\S)"><token type="Keyword"/><push state="line-end"/></rule>
+      <rule pattern="python[^\S\n]*$"><token type="Keyword"/><push state="python"/></rule>
+      <rule pattern="end[^\S\n]+(?:apply[^\S\n]+)?tag(?!\S)"><token type="Keyword"/><push state="argument"/></rule>
+      <rule pattern="(A|C|N|apply\ fixed|apply\ tag|bucket|capture|check|define|end\ apply\ fixed|eval|expr|value)(?!\S)"><token type="Keyword"/><push state="argument"/></rule>
+      <rule pattern="--(?=\S)"><token type="Keyword"/><push state="argument"/></rule>
+    </state>
+    <state name="argument">
+      <rule pattern="[^\S\n]+"><token type="TextWhitespace"/></rule>
+      <rule pattern="[^\n]+"><token type="LiteralString"/></rule>
+      <rule><pop depth="1"/></rule>
+    </state>
+    <state name="alias">
+      <rule pattern="/(?:\\.|[^/\\\n])+/(?=[^\S\n]*=)"><token type="LiteralStringRegex"/></rule>
+      <rule pattern="[^\s=](?:[^=\n]*[^\s=])?"><token type="NameVariable"/></rule>
+      <rule pattern="(=)([^\S\n]*)([^\n]*)"><bygroups><token type="Operator"/><token type="TextWhitespace"/><token type="LiteralString"/></bygroups></rule>
+      <rule pattern="[^\S\n]+"><token type="TextWhitespace"/></rule>
+      <rule><pop depth="1"/></rule>
+    </state>
+    <state name="assert">
+      <rule pattern="(\n[^\S\n]+)(skip)([^\S\n]+)([^\s;]+(?:[^\S\n][^\s;]+)*)"><bygroups><token type="TextWhitespace"/><token type="Keyword"/><token type="TextWhitespace"/><token type="LiteralString"/></bygroups></rule>
+      <rule pattern="\n[^\S\n]+(?=;)"><token type="TextWhitespace"/></rule>
+      <rule pattern="[^\s;]+(?:[^\S\n][^\s;]+)*"><token type="LiteralString"/></rule>
+      <rule><include state="line-end"/></rule>
+    </state>
+    <state name="commodity">
+      <rule pattern="(\n[^\S\n]+)(format)([^\S\n]+)"><bygroups><token type="TextWhitespace"/><token type="Keyword"/><token type="TextWhitespace"/></bygroups></rule>
+      <rule><include state="indented-lines"/></rule>
+      <rule><include state="amount"/></rule>
+    </state>
+    <state name="subdirectives">
+      <rule><include state="indented-lines"/></rule>
+      <rule><include state="line-end"/></rule>
+    </state>
+    <state name="indented-lines">
+      <rule pattern="\n[^\S\n]+(?=;)"><token type="TextWhitespace"/></rule>
+      <rule pattern="(\n[^\S\n]+)([^\s;]+)([^\S\n]*)([^\n]*)"><bygroups><token type="TextWhitespace"/><token type="Keyword"/><token type="TextWhitespace"/><token type="LiteralString"/></bygroups></rule>
+    </state>
+    <state name="python">
+      <rule pattern="\n"><token type="TextWhitespace"/></rule>
+      <rule pattern="[^\S\n]+[^\n]*"><token type="Text"/></rule>
+      <rule><pop depth="1"/></rule>
+    </state>
+    <state name="transaction">
+      <rule pattern="[*!]"><token type="Keyword"/></rule>
+      <rule pattern="(\()([^)\n]*)(\))"><bygroups><token type="Punctuation"/><token type="LiteralString"/><token type="Punctuation"/></bygroups><push state="description"/></rule>
+      <rule><include state="description"/></rule>
+    </state>
+    <state name="description">
+      <rule pattern="[^\s;](?:[^;\n]*[^\s;])?"><token type="LiteralString"/></rule>
+      <rule><include state="line-end"/></rule>
+    </state>
+    <state name="posting">
+      <rule><include state="comments"/></rule>
+      <rule pattern="([*!])([^\S\n]*)"><bygroups><token type="Keyword"/><token type="TextWhitespace"/></bygroups></rule>
+      <rule pattern="(\()([^()\n]+)(\))(?=[^\S\n]{2}|[^\S\n]*$)"><bygroups><token type="Punctuation"/><token type="NameVariable"/><token type="Punctuation"/></bygroups><push state="amount"/></rule>
+      <rule pattern="(\[)([^\[\]\n]+)(\])(?=[^\S\n]{2}|[^\S\n]*$)"><bygroups><token type="Punctuation"/><token type="NameVariable"/><token type="Punctuation"/></bygroups><push state="amount"/></rule>
+      <rule pattern="[^\s;]\S*(?:[^\S\n]\S+)*"><token type="NameVariable"/><push state="amount"/></rule>
+      <rule><pop depth="1"/></rule>
+    </state>
+    <state name="amount">
+      <rule pattern="\d+(?:[ \u00a0\u2002\u2003\u2008\u2009\u202f\u205f]\d+)+(?:[.,]\d*)?(?:[eE][-+]?\d+)?|\.?\d(?:[\d,.]|[&#x27;_]\d)*(?:[eE][-+]?\d+)?"><token type="LiteralNumber"/><push state="after-quantity"/></rule>
+      <rule pattern="[-+*/]"><token type="Operator"/></rule>
+      <rule pattern="\(@@?\)"><token type="Operator"/></rule>
+      <rule pattern="[()]"><token type="Punctuation"/></rule>
+      <rule><include state="amount-common"/></rule>
+    </state>
+    <state name="after-quantity">
+      <rule pattern="[-+*/]|\(@@?\)|@@?|==?\*?"><token type="Operator"/><pop depth="1"/></rule>
+      <rule pattern="\(\([^()\n]*\)\)"><token type="LiteralStringOther"/></rule>
+      <rule pattern="(\()([^()\n]*)(\))"><bygroups><token type="Punctuation"/><token type="LiteralString"/><token type="Punctuation"/></bygroups></rule>
+      <rule pattern="[()]"><token type="Punctuation"/></rule>
+      <rule pattern="(\[)([^\S\n]*)((?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))([^\S\n]*)(\])"><bygroups><token type="Punctuation"/><token type="TextWhitespace"/><token type="LiteralDate"/><token type="TextWhitespace"/><token type="Punctuation"/></bygroups></rule>
+      <rule pattern="\{\{?"><token type="Punctuation"/><push state="cost-basis"/></rule>
+      <rule pattern="\d+(?:[ \u00a0\u2002\u2003\u2008\u2009\u202f\u205f]\d+)+(?:[.,]\d*)?(?:[eE][-+]?\d+)?|\.?\d(?:[\d,.]|[&#x27;_]\d)*(?:[eE][-+]?\d+)?"><token type="LiteralNumber"/></rule>
+      <rule><include state="amount-common"/></rule>
+    </state>
+    <state name="amount-common">
+      <rule pattern="@@?|==?\*?"><token type="Operator"/></rule>
+      <rule pattern="&quot;[^&quot;\n]*&quot;"><token type="KeywordType"/></rule>
+      <rule pattern="[^\d\s&quot;@;#=()\[\]{}.,+\-*~|/](?:[^\d\s&quot;@;#=()\[\]{}.,+\-*~|/]|/)*"><token type="KeywordType"/></rule>
+      <rule><include state="line-end"/></rule>
+    </state>
+    <state name="cost-basis">
+      <rule pattern="\}\}?"><token type="Punctuation"/><pop depth="1"/></rule>
+      <rule pattern=","><token type="Punctuation"/></rule>
+      <rule pattern="\d{4}-\d{1,2}-\d{1,2}(?!\d)"><token type="LiteralDate"/></rule>
+      <rule pattern="(\d+(?:[ \u00a0\u2002\u2003\u2008\u2009\u202f\u205f]\d+)+(?:[.,]\d*)?(?:[eE][-+]?\d+)?|\.?\d(?:[\d,.]|[&#x27;_]\d)*(?:[eE][-+]?\d+)?)([^\S\n]*)(&quot;[^&quot;\n]*&quot;)"><bygroups><token type="LiteralNumber"/><token type="TextWhitespace"/><token type="KeywordType"/></bygroups></rule>
+      <rule pattern="&quot;[^&quot;\n]*&quot;(?=[^\S\n]*[,}])"><token type="LiteralString"/></rule>
+      <rule pattern="\d+(?:[ \u00a0\u2002\u2003\u2008\u2009\u202f\u205f]\d+)+(?:[.,]\d*)?(?:[eE][-+]?\d+)?|\.?\d(?:[\d,.]|[&#x27;_]\d)*(?:[eE][-+]?\d+)?"><token type="LiteralNumber"/></rule>
+      <rule pattern="[-+]"><token type="Operator"/></rule>
+      <rule><include state="amount-common"/></rule>
+    </state>
+    <state name="price">
+      <rule pattern="\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:[-+]\d{2}:?\d{2}|Z)?"><token type="LiteralDate"/></rule>
+      <rule><include state="amount"/></rule>
+    </state>
+    <state name="line-end">
+      <rule pattern="[^\S\n]+"><token type="TextWhitespace"/></rule>
+      <rule><include state="comments"/></rule>
+      <rule pattern="[^\s;]"><token type="Text"/></rule>
+      <rule><pop depth="1"/></rule>
+    </state>
+    <state name="comments">
+      <rule pattern=";(?:(?:[^\s:,\[]|(?!\[(?:(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d)(?:=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))?|=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))\])\[)+(?=[\s,]|\Z|\[(?:(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d)(?:=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))?|=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))\])|[^\S\n]+|[:,])*"><token type="CommentSingle"/><push state="comment"/></rule>
+    </state>
+    <state name="comment">
+      <rule pattern="\[(?:(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d)(?:=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))?|=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))\]"><token type="LiteralDate"/></rule>
+      <rule pattern="(?:[^\s:,\[]|(?!\[(?:(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d)(?:=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))?|=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))\])\[)+:(?:[^,\n\[]|(?!\[(?:(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d)(?:=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))?|=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))\])\[)*(?:(?&lt;!\s)|(?=\[(?:(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d)(?:=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))?|=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))\]))"><token type="NameAttribute"/><push state="tag"/></rule>
+      <rule pattern="(?:(?:[^\s:,\[]|(?!\[(?:(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d)(?:=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))?|=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))\])\[)+(?=[\s,]|\Z|\[(?:(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d)(?:=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))?|=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))\])|[^\S\n]+|[:,])+"><token type="CommentSingle"/></rule>
+      <rule><pop depth="1"/></rule>
+    </state>
+    <state name="tag">
+      <rule pattern="\[(?:(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d)(?:=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))?|=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))\]"><token type="LiteralDate"/></rule>
+      <rule pattern="(?:[^,\n\[]|(?!\[(?:(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d)(?:=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))?|=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))\])\[)+(?:(?&lt;!\s)|(?=\[(?:(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d)(?:=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))?|=(?:\d{4}[-/.])?\d{1,2}[-/.]\d{1,2}(?!\d))\]))"><token type="NameAttribute"/></rule>
+      <rule><pop depth="1"/></rule>
+    </state>
+  </rules>
+</lexer>
