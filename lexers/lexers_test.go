@@ -172,6 +172,12 @@ func TestGoModuleMatch(t *testing.T) {
 	}
 }
 
+func TestJPCLMatch(t *testing.T) {
+	jpcl := lexers.Get("jpcl")
+	assert.Equal(t, "JPCL", jpcl.Config().Name)
+	assert.True(t, jpcl == lexers.Match("config.jp"))
+}
+
 func TestJustfileMatch(t *testing.T) {
 	justfile := lexers.Get("just")
 	assert.Equal(t, "Justfile", justfile.Config().Name)

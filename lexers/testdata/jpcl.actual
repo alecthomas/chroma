@@ -1,0 +1,16 @@
+~~ lexers/testdata/jpcl.actual
+~schema: ./rules.jp
+missing:
+empty: ~~ no value
+[app."a.b"]
+~* two
+   lines *~
+"~schema": 'literal'
+display name: true blue
+url: https://example.org:8080
+items: [
+  {ok: TRUE, text: "a\n\u0041~~", empty: {}},
+  [null, None, nil, false, 12ms],
+  -1_024, 0x_ff, 0o77, 0b10, +.5e-2, NaN, -Infinity
+]
+port: 8080 ~~ inline
