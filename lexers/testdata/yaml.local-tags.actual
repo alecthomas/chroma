@@ -1,0 +1,14 @@
+!Config
+Name: !Sub "x-${Stage}"
+Arn: !GetAtt [Role, !Ref Alias]
+Value: !If [IsProd, {Size: !Ref Large, Kind: !<tag:yaml.org,2002:str> 10}, ! 20]
+Items:
+  - !Ref First
+  - !!int "3"
+Password: !secret db_password
+Verbatim: !<tag:yaml.org,2002:str> 10
+Script: !Sub |
+  echo ${Stage}
+  exit 0
+!Key name: value
+msg: No!
