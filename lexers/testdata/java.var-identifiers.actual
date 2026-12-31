@@ -1,0 +1,21 @@
+class VarTest {
+    void f(Object var, Iterable<String> items) {
+        if (var instanceof String) {
+            var s = var.toString();
+        }
+        for (var item : items) {
+            var = item;
+        }
+    }
+
+    int g() {
+        int var = 1;
+        var = var + 2;
+        return var;
+    }
+
+    int h() {
+        var var = 3;
+        return var;
+    }
+}

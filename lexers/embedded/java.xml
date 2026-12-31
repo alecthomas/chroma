@@ -75,7 +75,7 @@
         <token type="KeywordDeclaration" />
         <push state="module" />
       </rule>
-      <rule pattern="(var)(\s+)">
+      <rule pattern="(var)(\s+)(?!instanceof\b)(?=[^\W\d]|\$)">
         <bygroups>
           <token type="KeywordDeclaration" />
           <token type="TextWhitespace" />
