@@ -72,6 +72,9 @@
       <rule pattern="(?:\\[^\n]?|[^)$&#34;#\\ \t\n])+">
         <token type="LiteralString"/>
       </rule>
+      <rule pattern="\$">
+        <token type="LiteralString"/>
+      </rule>
       <rule pattern="\n">
         <token type="Text"/>
       </rule>
