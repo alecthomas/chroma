@@ -50,3 +50,10 @@ func TestCombine(t *testing.T) {
 	expected := []Token{{String, `hello`}, {Whitespace, ` `}, {Name, `world`}}
 	assert.Equal(t, expected, slices.Collect(it))
 }
+
+func TestPopNegativeDepth(t *testing.T) {
+	state := &LexerState{Stack: []string{"root", "inner"}}
+	err := Pop(-1).Mutate(state)
+	assert.NoError(t, err)
+	assert.Equal(t, []string{"root", "inner"}, state.Stack)
+}
