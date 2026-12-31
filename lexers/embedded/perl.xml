@@ -44,6 +44,12 @@
       <rule pattern="(?:(?&lt;=[=!]~\s*)(?:tr|y)|(?&lt;![\w&gt;-])tr(?=/))(?:\s*(?:\{(?:\\.|[^\\}])*\}|\[(?:\\.|[^\\\]])*\]|\((?:\\.|[^\\)])*\)|&lt;(?:\\.|[^\\&gt;])*&gt;)){2}[cdsr]*">
         <token type="LiteralStringRegex"/>
       </rule>
+      <rule pattern="(?:(?&lt;=[=!]~\s*)s(?=[^\w\s({\[&lt;\\])|(?&lt;![\w$@%&amp;&gt;:-])s(?=[|#!,]))(.)(?:\\.|(?!\1)[^\\])*\1(?:\\.|(?!\1)[^\\])*\1[acdegilmnoprsux]*">
+        <token type="LiteralStringRegex"/>
+      </rule>
+      <rule pattern="(?:(?&lt;=[=!]~\s*)m(?=[^\w\s({\[&lt;\\])|(?&lt;![\w$@%&amp;&gt;:-])m(?=[|#!,]))(.)(?:\\.|(?!\1)[^\\])*\1[acdegilmnoprsux]*">
+        <token type="LiteralStringRegex"/>
+      </rule>
       <rule pattern="s/(\\\\|\\[^\\]|[^\\/])*/(\\\\|\\[^\\]|[^\\/])*/[egimosx]*">
         <token type="LiteralStringRegex"/>
       </rule>
@@ -59,19 +65,19 @@
       <rule pattern="s%(\\\\|\\[^\\]|[^\\%])*%(\\\\|\\[^\\]|[^\\%])*%[egimosx]*">
         <token type="LiteralStringRegex"/>
       </rule>
-      <rule pattern="s\{(\\\\|\\[^\\]|[^\\}])*\}\s*">
+      <rule pattern="s\{(?&gt;(?:[^\\{}]+|\\.|(?&lt;open&gt;\{)|(?&lt;-open&gt;\}))*)(?(open)(?!))\}\s*">
         <token type="LiteralStringRegex"/>
         <push state="balanced-regex"/>
       </rule>
-      <rule pattern="s&lt;(\\\\|\\[^\\]|[^\\&gt;])*&gt;\s*">
+      <rule pattern="s&lt;(?&gt;(?:[^\\&lt;&gt;]+|\\.|(?&lt;open&gt;&lt;)|(?&lt;-open&gt;&gt;))*)(?(open)(?!))&gt;\s*">
         <token type="LiteralStringRegex"/>
         <push state="balanced-regex"/>
       </rule>
-      <rule pattern="s\[(\\\\|\\[^\\]|[^\\\]])*\]\s*">
+      <rule pattern="s\[(?&gt;(?:[^\\\[\]]+|\\.|(?&lt;open&gt;\[)|(?&lt;-open&gt;\]))*)(?(open)(?!))\]\s*">
         <token type="LiteralStringRegex"/>
         <push state="balanced-regex"/>
       </rule>
-      <rule pattern="s\((\\\\|\\[^\\]|[^\\)])*\)\s*">
+      <rule pattern="s\((?&gt;(?:[^\\()]+|\\.|(?&lt;open&gt;\()|(?&lt;-open&gt;\)))*)(?(open)(?!))\)\s*">
         <token type="LiteralStringRegex"/>
         <push state="balanced-regex"/>
       </rule>
@@ -246,19 +252,19 @@
         <token type="LiteralStringRegex"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="\{(\\\\|\\[^\\]|[^\\}])*\}[egimosx]*">
+      <rule pattern="\{(?&gt;(?:[^\\{}]+|\\.|(?&lt;open&gt;\{)|(?&lt;-open&gt;\}))*)(?(open)(?!))\}[acdegilmnoprsux]*">
         <token type="LiteralStringRegex"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="&lt;(\\\\|\\[^\\]|[^\\&gt;])*&gt;[egimosx]*">
+      <rule pattern="&lt;(?&gt;(?:[^\\&lt;&gt;]+|\\.|(?&lt;open&gt;&lt;)|(?&lt;-open&gt;&gt;))*)(?(open)(?!))&gt;[acdegilmnoprsux]*">
         <token type="LiteralStringRegex"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="\[(\\\\|\\[^\\]|[^\\\]])*\][egimosx]*">
+      <rule pattern="\[(?&gt;(?:[^\\\[\]]+|\\.|(?&lt;open&gt;\[)|(?&lt;-open&gt;\]))*)(?(open)(?!))\][acdegilmnoprsux]*">
         <token type="LiteralStringRegex"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="\((\\\\|\\[^\\]|[^\\)])*\)[egimosx]*">
+      <rule pattern="\((?&gt;(?:[^\\()]+|\\.|(?&lt;open&gt;\()|(?&lt;-open&gt;\)))*)(?(open)(?!))\)[acdegilmnoprsux]*">
         <token type="LiteralStringRegex"/>
         <pop depth="1"/>
       </rule>
@@ -310,7 +316,7 @@
       <rule pattern="\s+">
         <token type="Text"/>
       </rule>
-      <rule pattern="(\([$@%]*\))(\s*)">
+      <rule pattern="(\([$@%&amp;*;+_\\\[\]\s]*\))(\s*)">
         <bygroups>
           <token type="Punctuation"/>
           <token type="Text"/>

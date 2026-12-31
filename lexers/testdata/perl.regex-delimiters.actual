@@ -1,0 +1,15 @@
+sub max(\@);
+sub try(&;@);
+sub length (_);
+sub apply(\[$@%]$) { 1 }
+$path =~ s|//+|/|g;
+$path =~ s#^./##; # drop the dot
+$text =~ s,\\,/,gr;
+if ($url =~ m|^https?://([^/]+)|i) { print $1 }
+my @parts = split m!/!, $path;
+$text =~ s{(\d{4})-(\d{2})}{$month{$2} . $1}ge;
+$text =~ m{^/\w{2,}/}x and next;
+$text =~ s((a|b)+)(c);
+$text =~ s[[aeiou]][*]g;
+my %o = (s => 1, m => 2);
+print $o{s} | $o{m}, $s, $m;
