@@ -1,0 +1,2 @@
+let csv = Dialect { quote: '"', escape: '\\', end: b'\0', sep: ',' };
+fn get<'a>(name: &'a str) -> Option<&'a str> { None }

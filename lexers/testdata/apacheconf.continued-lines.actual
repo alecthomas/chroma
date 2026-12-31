@@ -1,0 +1,10 @@
+SecAction \
+  "id:'900001', \
+  phase:1, \
+  nolog, \
+  pass"
+
+#SecAction \
+#  "id:'900002', \
+  phase:1"
+ServerName example.org

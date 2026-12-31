@@ -147,7 +147,7 @@
       <rule pattern="([{}()\[\]+\-*/,:~%]|\.\.|\?|:|\*\*|\/\/|!=|[&gt;&lt;=]=?)">
         <token type="Operator"/>
       </rule>
-      <rule pattern="[0-9](\.[0-9]*)?(eE[+-][0-9])?[flFLdD]?|0[xX][0-9a-fA-F]+[Ll]?">
+      <rule pattern="0[xX][0-9a-fA-F]+[Ll]?|[0-9]+(_[0-9]+)*(\.[0-9]+(_[0-9]+)*)?([eE][+-]?[0-9]+(_[0-9]+)*)?[flFLdD]?">
         <token type="LiteralNumber"/>
       </rule>
     </state>

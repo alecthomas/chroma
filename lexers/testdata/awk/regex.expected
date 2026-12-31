@@ -43,7 +43,7 @@
   {"type":"Text","value":"\n\t"},
   {"type":"KeywordReserved","value":"print"},
   {"type":"Text","value":" "},
-  {"type":"NameOther","value":"typeof"},
+  {"type":"KeywordReserved","value":"typeof"},
   {"type":"Punctuation","value":"("},
   {"type":"LiteralStringRegex","value":"@/x/"},
   {"type":"Punctuation","value":"),"},

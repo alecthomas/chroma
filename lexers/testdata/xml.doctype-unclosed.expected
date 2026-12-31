@@ -1,0 +1,7 @@
+[
+  {"type":"CommentPreproc","value":"\u003c!DOCTYPE note [\n"},
+  {"type":"NameTag","value":"\u003cnote\u003e"},
+  {"type":"Text","value":"text"},
+  {"type":"NameTag","value":"\u003c/note\u003e"},
+  {"type":"Text","value":"\n"}
+]

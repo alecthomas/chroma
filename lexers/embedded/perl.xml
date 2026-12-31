@@ -108,7 +108,7 @@
         <token type="CommentPreproc"/>
         <push state="end-part"/>
       </rule>
-      <rule pattern="\$\^[ACDEFHILMNOPRSTVWX]">
+      <rule pattern="\$\^[ACDEFHILMNOPRSTVWX]|%\^H\b|@\^H(?=\{)">
         <token type="NameVariableGlobal"/>
       </rule>
       <rule pattern="\$[\\\&#34;\[\]&#39;&amp;`+*.,;=%~?@$!&lt;&gt;(^|/-](?!\w)">

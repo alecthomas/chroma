@@ -1,0 +1,23 @@
+[
+  {"type":"CommentPreproc","value":"{"},
+  {"type":"NameFunction","value":"if"},
+  {"type":"Text","value":" "},
+  {"type":"NameVariable","value":"$count"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"=="},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumber","value":"42"},
+  {"type":"CommentPreproc","value":"}{"},
+  {"type":"NameVariable","value":"$row"},
+  {"type":"Operator","value":"["},
+  {"type":"LiteralNumber","value":"10"},
+  {"type":"Operator","value":"]"},
+  {"type":"CommentPreproc","value":"}"},
+  {"type":"Other","value":" "},
+  {"type":"CommentPreproc","value":"{"},
+  {"type":"LiteralNumber","value":"1.5e3"},
+  {"type":"CommentPreproc","value":"}{"},
+  {"type":"NameFunction","value":"/if"},
+  {"type":"CommentPreproc","value":"}"},
+  {"type":"Other","value":"\n"}
+]

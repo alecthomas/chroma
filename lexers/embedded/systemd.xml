@@ -48,6 +48,12 @@
       </rule>
     </state>
     <state name="continuation">
+      <rule pattern="^([;#].*)(\n)">
+        <bygroups>
+          <token type="Comment"/>
+          <token type="Text"/>
+        </bygroups>
+      </rule>
       <rule pattern="(.*?)(\\\n)">
         <bygroups>
           <token type="LiteralString"/>

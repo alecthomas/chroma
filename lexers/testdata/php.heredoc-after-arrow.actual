@@ -1,0 +1,8 @@
+<?php
+$d = ['k'=><<<"EOT"
+it's
+EOT];
+$a.=<<<'EOT'
+it's
+EOT;
+$c = 1<<3;

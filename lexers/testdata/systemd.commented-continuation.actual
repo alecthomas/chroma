@@ -1,0 +1,6 @@
+[Service]
+ExecStart=/usr/bin/foo \
+# this line is ignored
+; this line is ignored too
+    --bar --baz
+Restart=always

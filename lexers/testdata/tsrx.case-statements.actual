@@ -1,0 +1,23 @@
+switch (kind) {
+  case Kind.A:
+    return 1;
+  case B:
+  case C:
+    break;
+  case D: throw new Error("d");
+  case E:
+    const n: number = 1;
+}
+
+outer:
+  for (const x of xs) {}
+
+const o = {
+  make: function () {},
+  value: new Map(),
+  key: name,
+};
+
+let returned: returnType;
+let c: new$;
+let t: typeof o;

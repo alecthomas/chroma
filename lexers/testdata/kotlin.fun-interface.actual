@@ -1,0 +1,10 @@
+fun interface IntPredicate {
+    fun accept(i: Int): Boolean
+}
+
+private fun interface Mapper<in T, out R> {
+    fun map(value: T): R
+}
+
+fun interfaces() = 1
+fun `interface`() = 2

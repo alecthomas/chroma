@@ -30,11 +30,11 @@
         <token type="Operator"/>
         <push state="slashstartsregex"/>
       </rule>
-      <rule pattern="[{(\[;,]">
+      <rule pattern="[{}(\[;,]">
         <token type="Punctuation"/>
         <push state="slashstartsregex"/>
       </rule>
-      <rule pattern="[})\].]">
+      <rule pattern="[)\].]">
         <token type="Punctuation"/>
       </rule>
       <rule words="break continue do while exit for if else return switch case default" suffix="\b">
@@ -45,10 +45,14 @@
         <token type="KeywordDeclaration"/>
         <push state="slashstartsregex"/>
       </rule>
-      <rule pattern="(atan2|cos|exp|int|log|rand|sin|sqrt|srand|gensub|gsub|index|length|match|split|patsplit|sprintf|sub|substr|tolower|toupper|close|fflush|getline|next(file)?|print|printf|strftime|systime|mktime|delete|system|strtonum|and|compl|lshift|or|rshift|asorti?|isarray|bindtextdomain|dcn?gettext|@(include|load|namespace))\b">
+      <rule pattern="printf?\b">
+        <token type="KeywordReserved"/>
+        <push state="slashstartsregex"/>
+      </rule>
+      <rule pattern="(atan2|cos|exp|int|log|rand|sin|sqrt|srand|gensub|gsub|index|length|match|split|patsplit|sprintf|sub|substr|tolower|toupper|close|fflush|getline|next(file)?|strftime|systime|mktime|delete|system|strtonum|and|compl|lshift|or|rshift|xor|asorti?|isarray|mkbool|typeof|bindtextdomain|dcn?gettext|@(include|load|namespace))\b">
         <token type="KeywordReserved"/>
       </rule>
-      <rule pattern="(ARGC|ARGIND|ARGV|BEGIN(FILE)?|BINMODE|CONVFMT|ENVIRON|END(FILE)?|ERRNO|FIELDWIDTHS|FILENAME|FNR|FPAT|FS|IGNORECASE|LINT|NF|NR|OFMT|OFS|ORS|PROCINFO|RLENGTH|RS|RSTART|RT|SUBSEP|TEXTDOMAIN)\b">
+      <rule pattern="(ARGC|ARGIND|ARGV|BEGIN(FILE)?|BINMODE|CONVFMT|ENVIRON|END(FILE)?|ERRNO|FIELDWIDTHS|FILENAME|FNR|FPAT|FS|FUNCTAB|IGNORECASE|LINT|NF|NR|OFMT|OFS|ORS|PREC|PROCINFO|RLENGTH|ROUNDMODE|RS|RSTART|RT|SUBSEP|SYMTAB|TEXTDOMAIN)\b">
         <token type="NameBuiltin"/>
       </rule>
       <rule pattern="@(?=/)">

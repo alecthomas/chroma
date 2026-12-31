@@ -188,7 +188,7 @@
       <rule pattern="\.\d+(e[+-]?[0-9]+)?">
         <token type="LiteralNumberFloat"/>
       </rule>
-      <rule pattern="[~!%^&amp;*+=|:.&lt;&gt;/@-]+">
+      <rule pattern="(?:(?!&lt;&lt;&lt;[&#34;&#39;]?[_a-z])[~!%^&amp;*+=|:.&lt;&gt;/@-])+">
         <token type="Operator"/>
       </rule>
       <rule pattern="\?">

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A small note -->
+<!ELEMENT note (to+, body?)>
+<!ELEMENT to (#PCDATA)>
+<!ELEMENT body (#PCDATA)>
+<!ATTLIST note lang CDATA #IMPLIED>
+<!ENTITY writer "Someone">
+<?editor
+  indent="2"?>

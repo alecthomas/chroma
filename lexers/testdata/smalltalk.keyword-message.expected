@@ -1,0 +1,21 @@
+[
+  {"type":"NameVariable","value":"listing"},
+  {"type":"Text","value":"\n   "},
+  {"type":"NameFunction","value":"select:"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringSymbol","value":"#foo"},
+  {"type":"Text","value":"\n   "},
+  {"type":"NameFunction","value":"thenCollect:"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringSymbol","value":"#bar"},
+  {"type":"Punctuation","value":"."},
+  {"type":"Text","value":"\n\n"},
+  {"type":"NameVariable","value":"listing"},
+  {"type":"Text","value":"\n"},
+  {"type":"Comment","value":"\"a \"\"quoted\"\" comment\""},
+  {"type":"Text","value":"\n"},
+  {"type":"NameFunction","value":"select:"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralStringSymbol","value":"#foo"},
+  {"type":"Text","value":"\n"}
+]

@@ -74,7 +74,7 @@
           <token type="Text"/>
         </bygroups>
       </rule>
-      <rule pattern="[=&lt;&gt;!+-/*&amp;|]">
+      <rule pattern="[=&lt;&gt;!+-/*%&amp;|]">
         <token type="Operator"/>
       </rule>
       <rule pattern=":=">

@@ -1,0 +1,16 @@
+[
+  {"type":"CommentPreproc","value":"\u003c?xml version=\"1.0\"?\u003e"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentPreproc","value":"\u003c!DOCTYPE note SYSTEM \"a[b].dtd\" [\n  \u003c!ELEMENT note (to, body)\u003e\n  \u003c!ATTLIST note id CDATA \"1\"\u003e\n  "},
+  {"type":"Comment","value":"\u003c!-- a comment with ]\u003e inside --\u003e"},
+  {"type":"CommentPreproc","value":"\n  \u003c!ENTITY arrow \"-\u003e\"\u003e\n  %common;\n] \u003e"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameTag","value":"\u003cnote"},
+  {"type":"Text","value":" "},
+  {"type":"NameAttribute","value":"id="},
+  {"type":"LiteralString","value":"\"1\""},
+  {"type":"NameTag","value":"\u003e"},
+  {"type":"NameEntity","value":"\u0026arrow;"},
+  {"type":"NameTag","value":"\u003c/note\u003e"},
+  {"type":"Text","value":"\n"}
+]

@@ -62,5 +62,18 @@
   {"type":"Punctuation","value":"("},
   {"type":"LiteralString","value":"x\\#[[keep]]"},
   {"type":"Punctuation","value":")"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameBuiltin","value":"list"},
+  {"type":"Punctuation","value":"("},
+  {"type":"LiteralString","value":"FILTER"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralString","value":"srcs"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralString","value":"EXCLUDE"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralString","value":"REGEX"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralString","value":"_test\\.cpp$"},
+  {"type":"Punctuation","value":")"},
   {"type":"Text","value":"\n"}
 ]

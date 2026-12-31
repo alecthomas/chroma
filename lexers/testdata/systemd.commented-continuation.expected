@@ -1,0 +1,18 @@
+[
+  {"type":"Keyword","value":"[Service]"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameAttribute","value":"ExecStart"},
+  {"type":"Operator","value":"="},
+  {"type":"LiteralString","value":"/usr/bin/foo "},
+  {"type":"Text","value":"\\\n"},
+  {"type":"Comment","value":"# this line is ignored"},
+  {"type":"Text","value":"\n"},
+  {"type":"Comment","value":"; this line is ignored too"},
+  {"type":"Text","value":"\n"},
+  {"type":"LiteralString","value":"    --bar --baz"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameAttribute","value":"Restart"},
+  {"type":"Operator","value":"="},
+  {"type":"LiteralString","value":"always"},
+  {"type":"Text","value":"\n"}
+]

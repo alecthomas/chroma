@@ -1,0 +1,3 @@
+delete @^H{ values(%^H) };
+$^H{myint} = 1;
+my $r = $a %$b;

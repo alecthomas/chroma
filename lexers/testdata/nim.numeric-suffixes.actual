@@ -1,0 +1,5 @@
+let a = 1'u8 + 3u16 + 7i64 + 9u
+let b = 1.5'd + 2f32 + 1.5e3f64 + 4'f
+let c = 0xFF'u8
+let d = 5 div 2
+for i in 1..2: echo i

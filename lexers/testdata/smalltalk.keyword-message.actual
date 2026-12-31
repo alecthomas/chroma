@@ -1,0 +1,7 @@
+listing
+   select: #foo
+   thenCollect: #bar.
+
+listing
+"a ""quoted"" comment"
+select: #foo

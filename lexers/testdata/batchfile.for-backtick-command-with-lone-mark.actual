@@ -1,0 +1,21 @@
+for /f "usebackq" %%i in (`git log --format=%h`) do set x=%y%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%
+echo %a% %b%

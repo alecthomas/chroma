@@ -1,0 +1,12 @@
+for i in 0..<10 {}
+for i in 1..=9 {}
+a := 1_000.5e3 + 1_0e-2 + .5 + 1.
+b := 12i + 1.5j + 2e3k + .5i
+c := 0h3f80_0000 + 0z1b + 0d1_9 + 0o17_7 + 0xff_ff + 0b1_0
+d: matrix[2, 2]f32
+e: u128 = x or_break
+f := y or_continue
+Flags :: bit_field u8 {}
+x := a + \
+	b
+y := '\e'

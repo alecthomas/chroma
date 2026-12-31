@@ -1,0 +1,10 @@
+[
+  {"type":"NameBuiltin","value":"SecAction"},
+  {"type":"Text","value":" \\\n  "},
+  {"type":"LiteralStringDouble","value":"\"id:'900001', \\\n  phase:1, \\\n  nolog, \\\n  pass\""},
+  {"type":"Text","value":"\n\n"},
+  {"type":"Comment","value":"#SecAction \\\n#  \"id:'900002', \\\n  phase:1\""},
+  {"type":"Text","value":"\n"},
+  {"type":"NameBuiltin","value":"ServerName"},
+  {"type":"Text","value":" example.org\n"}
+]

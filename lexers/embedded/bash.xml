@@ -121,7 +121,7 @@
       <rule pattern="\*\*|\|\||&lt;&lt;(?=.*\)\))|&gt;&gt;|[-+*/%^|&amp;&gt;]|&lt;(?!&lt;)">
         <token type="Operator"/>
       </rule>
-      <rule pattern="\d+#\d+">
+      <rule pattern="0[xX][0-9a-fA-F]+|\d+#[0-9a-zA-Z@_]+">
         <token type="LiteralNumber"/>
       </rule>
       <rule pattern="\d+#(?! )">
