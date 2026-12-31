@@ -1,0 +1,12 @@
+fun String.shout() = uppercase()
+fun String?.orEmpty(): String = this ?: ""
+fun <T> List<T>.second(): T = this[1]
+fun Map.Entry<String, Int>.total(): Int = value
+fun Greeter.Companion.create() = Greeter()
+fun `My Type`.`do it`() {}
+val same = fun String.(other: String): Boolean = this == other
+fun plain(name: String) = name
+fun <T> identity(value: T): T = value
+fun <T> List<T & Any>.firstNonNull(): T & Any = first()!!
+fun Map<String /* id */, List<Int>>.sum(): Int = 0
+fun Map<@Size(1) String, suspend () -> Unit>.run() {}
