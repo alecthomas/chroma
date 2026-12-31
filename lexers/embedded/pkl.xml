@@ -32,14 +32,14 @@
         <token type="CommentMultiline"/>
         <push state="comment"/>
       </rule>
-      <rule pattern="(class|typealias)(\s+)((?:[A-Za-z_]\w*)|`[^`]+`)">
+      <rule pattern="(class|typealias)(\s+)((?:[A-Za-z_$][\w$]*)|`[^`]+`)">
         <bygroups>
           <token type="KeywordDeclaration"/>
           <token type="Text"/>
           <token type="NameClass"/>
         </bygroups>
       </rule>
-      <rule pattern="(function)(\s+)((?:[A-Za-z_]\w*)|`[^`]+`)">
+      <rule pattern="(function)(\s+)((?:[A-Za-z_$][\w$]*)|`[^`]+`)">
         <bygroups>
           <token type="KeywordDeclaration"/>
           <token type="Text"/>
@@ -73,7 +73,7 @@
       <rule words="as else for if in is let new out when" suffix="\b">
         <token type="Keyword"/>
       </rule>
-      <rule pattern="@[A-Za-z_][\w.]*">
+      <rule pattern="@[A-Za-z_$][\w$.]*">
         <token type="NameDecorator"/>
       </rule>
       <rule pattern="0[xX][0-9a-fA-F][0-9a-fA-F_]*(?:\.[0-9a-fA-F][0-9a-fA-F_]*)?(?:[pP][+\-]?[0-9][0-9_]*)?">
@@ -123,16 +123,16 @@
         <token type="LiteralString"/>
         <push state="sl0"/>
       </rule>
-      <rule pattern="(\?\.|\.)((?:[A-Za-z_]\w*)|`[^`]+`)">
+      <rule pattern="(\?\.|\.)((?:[A-Za-z_$][\w$]*)|`[^`]+`)">
         <bygroups>
           <token type="Punctuation"/>
           <token type="NameProperty"/>
         </bygroups>
       </rule>
-      <rule pattern="[A-Z][A-Za-z0-9_]*">
+      <rule pattern="[A-Z][\w$]*">
         <token type="NameClass"/>
       </rule>
-      <rule pattern="[a-z_][A-Za-z0-9_]*">
+      <rule pattern="[a-z_$][\w$]*">
         <token type="Name"/>
       </rule>
       <rule pattern="`[^`]*`">

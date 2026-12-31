@@ -1,0 +1,15 @@
+map $uri $target {
+    "~^/old path/(.*)$" '/new/$1';
+    default "";
+}
+log_format json escape=json '{"addr":"$remote_addr",'
+    '"time":"${time_iso8601}"}';
+server {
+    add_header X-Test "a; b # not a comment";
+    if ($host ~ "^[a-z]{2}\.example\.com$") {
+        return 200 '{"it\'s": "$host"}';
+    }
+    location ~* "\.(gif|png){1}$" {
+        expires 30d;
+    }
+}

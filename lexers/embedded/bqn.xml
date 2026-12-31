@@ -60,7 +60,7 @@
       <rule pattern="\d+(?:\.\d+)?[eE]¯?\d+">
         <token type="LiteralNumber"/>
       </rule>
-      <rule pattern="[¯∞π]?(?:\d*\.?\b\d+(?:e[+¯]?\d+|E[+¯]?\d+)?|¯|∞|π)(?:j¯?(?:(?:\d+(?:\.\d+)?|\.\d+)(?:e[+¯]?\d+|E[+¯]?\d+)?|¯|∞|π))?">
+      <rule pattern="[¯∞π]?(?:\d*\.?\d+(?:e[+¯]?\d+|E[+¯]?\d+)?|¯|∞|π)(?:j¯?(?:(?:\d+(?:\.\d+)?|\.\d+)(?:e[+¯]?\d+|E[+¯]?\d+)?|¯|∞|π))?">
         <token type="LiteralNumber"/>
       </rule>
       <rule pattern="(•?[a-z][A-Z_a-z0-9π∞¯]*|𝕣)">

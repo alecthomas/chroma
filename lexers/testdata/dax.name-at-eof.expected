@@ -1,0 +1,13 @@
+[
+  {"type":"NameFunction","value":"VAR"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Name","value":"__Result"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Operator","value":"="},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralNumber","value":"1"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"NameFunction","value":"RETURN"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Name","value":"__Result"}
+]
