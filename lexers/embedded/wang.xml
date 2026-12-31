@@ -1,0 +1,109 @@
+<lexer>
+  <config>
+    <name>Wang</name>
+    <alias>wang</alias>
+    <filename>*.wang</filename>
+  </config>
+  <rules>
+    <state name="root">
+      <rule pattern="\s+">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule pattern="//[^\n]*">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule pattern="/\*">
+        <token type="CommentMultiline"/>
+        <push state="comment"/>
+      </rule>
+      <rule pattern="r(#*)&quot;(?s:.*?)&quot;\1">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="b&quot;(?:[^&quot;\\]|\\.)*&quot;">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="&quot;">
+        <token type="LiteralStringDouble"/>
+        <push state="string"/>
+      </rule>
+      <rule pattern="@[\p{L}_][\p{L}\p{N}_]*">
+        <token type="NameDecorator"/>
+      </rule>
+      <rule words="fn class struct enum interface implements wang async await import as pub readonly extern let val var hot if else while for in break continue return new" suffix="\b">
+        <token type="Keyword"/>
+      </rule>
+      <rule words="int int8 int16 int32 int64 uint uint8 uint16 uint32 uint64 byte float32 float64 bool string void any List Map Set Queue" suffix="\b">
+        <token type="KeywordType"/>
+      </rule>
+      <rule words="true false" suffix="\b">
+        <token type="KeywordConstant"/>
+      </rule>
+      <rule pattern="[\p{L}_][\p{L}\p{N}_]*(?=\s*\()">
+        <token type="NameFunction"/>
+      </rule>
+      <rule pattern="[\p{L}_][\p{L}\p{N}_]*">
+        <token type="Name"/>
+      </rule>
+      <rule pattern="0[xX][\da-fA-F_]+">
+        <token type="LiteralNumberHex"/>
+      </rule>
+      <rule pattern="0[bB][01_]+">
+        <token type="LiteralNumberBin"/>
+      </rule>
+      <rule pattern="\d[\d_]*\.\d[\d_]*">
+        <token type="LiteralNumberFloat"/>
+      </rule>
+      <rule pattern="\d[\d_]*">
+        <token type="LiteralNumberInteger"/>
+      </rule>
+      <rule pattern="\.\.|-&gt;|&amp;&amp;|\|\||[!+*/%=&lt;&gt;-]=?">
+        <token type="Operator"/>
+      </rule>
+      <rule pattern="[(){}\[\].,;:]">
+        <token type="Punctuation"/>
+      </rule>
+    </state>
+    <state name="comment">
+      <rule pattern="/\*">
+        <token type="CommentMultiline"/>
+        <push/>
+      </rule>
+      <rule pattern="\*/">
+        <token type="CommentMultiline"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^*/]+|[*/]">
+        <token type="CommentMultiline"/>
+      </rule>
+    </state>
+    <state name="string">
+      <rule pattern="\\.">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="&quot;">
+        <token type="LiteralStringDouble"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^&quot;\\{]+">
+        <token type="LiteralStringDouble"/>
+      </rule>
+    </state>
+    <state name="interpolation">
+      <rule pattern="\{">
+        <token type="Punctuation"/>
+        <push/>
+      </rule>
+      <rule pattern="\}">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="root"/>
+      </rule>
+    </state>
+  </rules>
+</lexer>

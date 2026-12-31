@@ -4508,6 +4508,15 @@ var embeddedLexers = []struct {
 		},
 		DotAll: true,
 	}},
+	{"embedded/wang.xml", chroma.Config{
+		Name: "Wang",
+		Aliases: []string{
+			"wang",
+		},
+		Filenames: []string{
+			"*.wang",
+		},
+	}},
 	{"embedded/wat.xml", chroma.Config{
 		Name: "WebAssembly Text Format",
 		Aliases: []string{
