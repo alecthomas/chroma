@@ -186,6 +186,9 @@ func (p *popMutator) Mutate(state *LexerState) error {
 	if len(state.Stack) == 0 {
 		return fmt.Errorf("nothing to pop")
 	}
+	if p.Depth <= 0 {
+		return nil
+	}
 	state.Stack = state.Stack[:len(state.Stack)-min(p.Depth, len(state.Stack))]
 	return nil
 }
