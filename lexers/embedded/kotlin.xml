@@ -356,6 +356,15 @@
         </bygroups>
         <push state="property"/>
       </rule>
+      <rule pattern="(fun)(\s+)(interface)(\s+)">
+        <bygroups>
+          <token type="Keyword"/>
+          <token type="Text"/>
+          <token type="Keyword"/>
+          <token type="Text"/>
+        </bygroups>
+        <push state="class"/>
+      </rule>
       <rule pattern="(fun)(\s+)">
         <bygroups>
           <token type="Keyword"/>
