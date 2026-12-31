@@ -1,0 +1,12 @@
+#+no-instrumentation
+package main
+
+@(private) helper :: proc(x: int) -> int { return x }
+@(link_name="foo)bar", require) counter: int
+@(deferred_out=end(ctx)) begin :: proc() {}
+@(
+	link_name = "baz",
+	require,
+)
+baz: i128 = 0
+@private limit :: 1
