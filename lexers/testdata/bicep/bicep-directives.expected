@@ -20,7 +20,7 @@
   {"type":"NameVariable","value":"enabled"},
   {"type":"Punctuation","value":":"},
   {"type":"TextWhitespace","value":" "},
-  {"type":"NameVariable","value":"123"},
+  {"type":"LiteralNumberInteger","value":"123"},
   {"type":"TextWhitespace","value":"\n      "},
   {"type":"NameVariable","value":"storageUri"},
   {"type":"Punctuation","value":":"},

@@ -1,0 +1,18 @@
+param retries int = 5
+var ready = retries > 0 || retries == -1
+resource cache 'Microsoft.Cache/redis@2024-03-01' = if(ready) {
+  name: 'cache1'
+}
+
+/* A comment
+   on 'two' lines */
+var raw = '''
+Don't expand ${retries} here
+'''
+var quoted = ''''quoted''''
+var template = $'''
+It's ${retries} times
+'''
+var nested = $$'''
+Only $${retries}, not ${retries}
+'''
