@@ -40,7 +40,7 @@
       <rule>
         <include state="keywords"/>
       </rule>
-      <rule pattern="((?:`[^`\\]*(?:\\.[^`\\]*)*`)|(?:(?:[a-zA-Z]|[_.][^0-9])[\w_.]*))\s*(?=\()">
+      <rule pattern="((?:`[^`\\]*(?:\\.[^`\\]*)*`)|(?:(?:[a-zA-Z]|[_.](?![0-9]))[\w_.]*))\s*(?=\()">
         <token type="NameFunction"/>
       </rule>
       <rule>
@@ -54,7 +54,7 @@
       </rule>
     </state>
     <state name="valid_name">
-      <rule pattern="(?:`[^`\\]*(?:\\.[^`\\]*)*`)|(?:(?:[a-zA-Z]|[_.][^0-9])[\w_.]*)">
+      <rule pattern="(?:`[^`\\]*(?:\\.[^`\\]*)*`)|(?:(?:[a-zA-Z]|[_.](?![0-9]))[\w_.]*)">
         <token type="Name"/>
       </rule>
     </state>

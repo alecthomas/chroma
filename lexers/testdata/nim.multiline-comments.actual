@@ -1,0 +1,11 @@
+#[ outer
+  #[ inner ]#
+  still a comment ]#
+proc a() = discard
+
+##[ Docs with `code` and a[i] # hash
+    ##[ nested ]##
+    more docs ]##
+proc b() = discard
+
+proc c(x: int #[ inline ]#, y: int) = discard
