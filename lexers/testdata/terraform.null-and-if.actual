@@ -1,0 +1,6 @@
+locals {
+  region = null
+  names  = [for k, v in var.users : upper(k) if v != null]
+  nullable = true
+  if_set = null_value
+}

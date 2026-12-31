@@ -41,6 +41,17 @@
           <using lexer="JSON" />
         </bygroups>
       </rule>
+      <rule pattern="(ADD|COPY)([ \t][^&lt;\n]*)(&lt;&lt;-?([&#34;&#39;]?)([\w.-]+)\4)([^\n]*)(\n(?:.*\n)*?\t*\5)(?=\n|\z)">
+        <bygroups>
+          <token type="Keyword" />
+          <using lexer="Bash" />
+          <token type="LiteralString" />
+          <token type="Ignore" />
+          <token type="Ignore" />
+          <using lexer="Bash" />
+          <token type="LiteralString" />
+        </bygroups>
+      </rule>
       <rule pattern="(LABEL|ENV|ARG)((?:(?:\s*\\?\s*)\w+=\w+(?:\s*\\?\s*))*)">
         <bygroups>
           <token type="Keyword" />
