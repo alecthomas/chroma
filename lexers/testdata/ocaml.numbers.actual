@@ -1,0 +1,3 @@
+let count = 10
+let mask = 0x1F
+let big = 1_000_000
