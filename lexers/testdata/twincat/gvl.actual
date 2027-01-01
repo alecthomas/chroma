@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.5.17.7">
+	<!-- Global variable list -->
+	<GVL Name="GVL_Main" Id="{b2c3d4e5-f6a7-48b9-90c1-d2e3f4a5b6c7}">
+		<Declaration><![CDATA[VAR_GLOBAL
+	nGlobalCounter	: UDINT := 0;
+	xGlobalEnable	: BOOL := TRUE;
+	aTable			: ARRAY [1..3] OF REAL := [1.5, 2.5, 3.5];
+	cMaxValue		: INT := 16#7FFF;
+END_VAR
+
+VAR_GLOBAL RETAIN
+	fPersist		: REAL := 2#1010_1100;
+	todStart		: TIME_OF_DAY := TOD#08:15:00;
+END_VAR]]></Declaration>
+	</GVL>
+</TcPlcObject>

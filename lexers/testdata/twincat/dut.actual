@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.5.17.7">
+	<DUT Name="ST_Config" Id="{c3d4e5f6-a7b8-49c0-91d2-e3f4a5b6c7d8}">
+		<Declaration><![CDATA[{attribute 'qualified_name'}
+TYPE ST_Config
+STRUCT
+	nSize	: DINT := 100;
+	sName	: STRING(80) := 'config';
+	xEnable	: BOOL;
+END_STRUCT
+END_TYPE
+
+TYPE E_State :
+(
+	Init := 0,
+	Run,
+	Done
+);
+END_TYPE]]></Declaration>
+	</DUT>
+</TcPlcObject>

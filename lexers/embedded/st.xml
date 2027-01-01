@@ -1,0 +1,158 @@
+<lexer>
+  <config>
+    <name>IEC 61131-3 Structured Text</name>
+    <alias>st</alias>
+    <alias>iecst</alias>
+    <alias>structuredtext</alias>
+    <alias>exst</alias>
+    <filename>*.st</filename>
+    <filename>*.iecst</filename>
+    <mime_type>text/x-st</mime_type>
+    <mime_type>text/x-exst</mime_type>
+    <mime_type>application/x-st</mime_type>
+    <mime_type>application/x-exst</mime_type>
+    <ensure_nl>true</ensure_nl>
+    <case_insensitive>true</case_insensitive>
+
+  </config>
+  <rules>
+    <state name="root">
+      <rule pattern="\s+">
+        <token type="Text"/>
+      </rule>
+      <rule pattern="//[^\n]*\n?">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule pattern="\(\*">
+        <token type="CommentMultiline"/>
+        <push state="comment"/>
+      </rule>
+      <rule pattern="\{(analysis|warning|region|endregion|pragma|asm|packed|deprecated)[^}]*\}">
+        <token type="CommentSpecial"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="CommentSpecial"/>
+        <push state="pragma"/>
+      </rule>
+      <!-- Date/time literals must be matched before keywords: LD is also an
+           operator word, and DATE/TIME/... are also type names. -->
+      <rule pattern="L?DT#\d{4}-\d{2}-\d{2}-\d{2}:\d{2}:\d{2}(\.\d+)?">
+        <token type="LiteralNumber"/>
+      </rule>
+      <rule pattern="L?DATE_AND_TIME#\d{4}-\d{2}-\d{2}-\d{2}:\d{2}:\d{2}(\.\d+)?">
+        <token type="LiteralNumber"/>
+      </rule>
+      <rule pattern="L?D#\d{4}-\d{2}-\d{2}">
+        <token type="LiteralNumber"/>
+      </rule>
+      <rule pattern="L?DATE#\d{4}-\d{2}-\d{2}">
+        <token type="LiteralNumber"/>
+      </rule>
+      <rule pattern="L?TOD#\d{2}:\d{2}:\d{2}(\.\d+)?">
+        <token type="LiteralNumber"/>
+      </rule>
+      <rule pattern="L?TIME_OF_DAY#\d{2}:\d{2}:\d{2}(\.\d+)?">
+        <token type="LiteralNumber"/>
+      </rule>
+      <rule pattern="L?T#[-+]?\d+(\.\d+)?(ms|us|ns|d|h|m|s)(\d+(\.\d+)?(ms|us|ns|d|h|m|s))*">
+        <token type="LiteralNumber"/>
+      </rule>
+      <rule pattern="L?TIME#[-+]?\d+(\.\d+)?(ms|us|ns|d|h|m|s)(\d+(\.\d+)?(ms|us|ns|d|h|m|s))*">
+        <token type="LiteralNumber"/>
+      </rule>
+      <rule pattern="(PROGRAM|END_PROGRAM|FUNCTION_BLOCK|END_FUNCTION_BLOCK|FUNCTION|END_FUNCTION|METHOD|END_METHOD|PROPERTY|END_PROPERTY|ACTION|END_ACTION|INTERFACE|END_INTERFACE|TYPE|END_TYPE|STRUCT|END_STRUCT|UNION|END_UNION)\b">
+        <token type="KeywordDeclaration"/>
+      </rule>
+      <rule pattern="(VAR_INPUT|VAR_OUTPUT|VAR_IN_OUT|VAR_EXTERNAL|VAR_GLOBAL|VAR_TEMP|VAR_STAT|VAR_INST|VAR_PROTECTED|VAR_INTERNAL|VAR_GENERIC|VAR|END_VAR)\b">
+        <token type="KeywordDeclaration"/>
+      </rule>
+      <rule pattern="(EXTENDS|IMPLEMENTS|ABSTRACT|FINAL|OVERRIDE|RETAIN|PERSISTENT|NON_RETAIN|CONSTANT)\b">
+        <token type="KeywordDeclaration"/>
+      </rule>
+      <rule pattern="(ARRAY|OF|ANY_STRING|ANY_INT|ANY_REAL|ANY_NUM|ANY_BIT|ANY_DATE|ANY|BOOL|BYTE|DWORD|LWORD|WORD|SINT|DINT|LINT|USINT|UINT|UDINT|ULINT|INT|LREAL|REAL|WSTRING|STRING|TIME|LTIME|DATE|LDATE|TIME_OF_DAY|LTIME_OF_DAY|DATE_AND_TIME|LDATE_AND_TIME|POINTER|REFERENCE|TO)\b">
+        <token type="KeywordType"/>
+      </rule>
+      <rule pattern="%[IQM][XBWDL]?\d+(\.\d+)?">
+        <token type="Keyword"/>
+      </rule>
+      <rule pattern="%[IQM]\*">
+        <token type="Keyword"/>
+      </rule>
+      <rule pattern="(AT|SUPER|THIS|IF|THEN|ELSIF|ELSE|END_IF|CASE|OF|END_CASE|FOR|TO|BY|DO|END_FOR|WHILE|END_WHILE|REPEAT|UNTIL|END_REPEAT|EXIT|CONTINUE|RETURN|INITIAL_STEP|END_STEP|END_TRANSITION|STEP|TRANSITION|FROM|ST)\b">
+        <token type="Keyword"/>
+      </rule>
+      <rule pattern="(AND|AND_THEN|ABS|ACOS|ADD|ADR|ANDN|ASIN|ATAN|BITADR|CAL|CALC|CALCN|CATCH|COS|DIV|EQ|EXP|EXPT|FINALLY|GE|GT|INDEXOF|JMP|JMPC|JMPCN|LD|LDN|LE|LN|LOWER_BOUND|LOG|LIMIT|MAX|MIN|MOD|MOVE|MUL|MUX|NE|NOT|OR|OR_ELSE|ORN|R|RET|RETC|RETCN|ROL|ROR|S|SEL|SHL|SHR|SIN|SIZEOF|SQRT|STN|SUB|TAN|TRUNC|TRY|UPPER_BOUND|XOR|XORN|XSIZEOF)\b">
+        <token type="OperatorWord"/>
+      </rule>
+      <!-- := must be matched before punctuation claims the ':' -->
+      <rule pattern="(:=|REF=|=|&lt;&gt;|&lt;=|&gt;=|&lt;|&gt;|\*\*|\+|-|\*|/|\.\.|\^|\.)">
+        <token type="Operator"/>
+      </rule>
+      <rule pattern="[()\[\],;:]">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="(TRUE|FALSE)\b">
+        <token type="KeywordConstant"/>
+      </rule>
+      <rule pattern="'(?:[^'$]|\$(?:[0-9A-Fa-f]{2}|[LPRNT$'&quot;])|'')*'">
+        <token type="LiteralStringSingle"/>
+      </rule>
+      <rule pattern="&quot;(?:[^&quot;$]|\$(?:[0-9A-Fa-f]{2}|[LPRNT$'&quot;])|&quot;&quot;)*&quot;">
+        <token type="LiteralStringDouble"/>
+      </rule>
+      <rule pattern="16#[0-9A-Fa-f_]+">
+        <token type="LiteralNumberHex"/>
+      </rule>
+      <rule pattern="8#[0-7_]+">
+        <token type="LiteralNumberOct"/>
+      </rule>
+      <rule pattern="2#[01_]+">
+        <token type="LiteralNumberBin"/>
+      </rule>
+      <rule pattern="\d+\.\d+[eE][+-]?\d+">
+        <token type="LiteralNumberFloat"/>
+      </rule>
+      <rule pattern="\d+[eE][+-]?\d+">
+        <token type="LiteralNumberFloat"/>
+      </rule>
+      <rule pattern="\d+\.\d+">
+        <token type="LiteralNumberFloat"/>
+      </rule>
+      <rule pattern="\d+\.(?!\.)">
+        <token type="LiteralNumberFloat"/>
+      </rule>
+      <rule pattern="\d+">
+        <token type="LiteralNumberInteger"/>
+      </rule>
+      <rule pattern="[\p{L}_][\p{L}\p{N}_]*">
+        <token type="Name"/>
+      </rule>
+    </state>
+    <state name="comment">
+      <rule pattern="\(\*">
+        <token type="CommentMultiline"/>
+        <push state="comment"/>
+      </rule>
+      <rule pattern="\*\)">
+        <token type="CommentMultiline"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="(?:.|\n)">
+        <token type="CommentMultiline"/>
+      </rule>
+    </state>
+    <state name="pragma">
+      <rule pattern="\{">
+        <token type="CommentSpecial"/>
+        <push state="pragma"/>
+      </rule>
+      <rule pattern="\}">
+        <token type="CommentSpecial"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="(?:.|\n)">
+        <token type="CommentSpecial"/>
+      </rule>
+    </state>
+  </rules>
+</lexer>

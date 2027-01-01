@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.5.17.7">
+	<POU Name="PRG_Main" Id="{8a4f2b1c-1234-4c56-9abc-def012345678}" SpecialFunc="None">
+		<Declaration><![CDATA[PROGRAM PRG_Main
+VAR CONSTANT
+	cVersion : STRING := '1.0.0';
+END_VAR
+VAR INPUT
+	bStart : BOOL;
+	bReset : BOOL AT %IX0.0;
+END_VAR
+VAR
+	nCounter	: INT := 0;
+	fValue		: LREAL := 3.14;
+	aData		: ARRAY [0..9] OF DINT;
+	sName		: STRING := 'Line1$NLine2';
+	sMessage	: STRING := 'It''s alive';
+	tTimeout	: TIME := T#5s;
+	tFull		: LTIME := LT#1d2h30m;
+	dtStamp		: DT#2024-02-15-14:30:00.5;
+	diDate		: LDATE := LD#2024-02-15;
+	nHex		: DINT := 16#FF;
+	nBin		: BYTE := 2#1010;
+	eState		: E_State := E_State.Init;
+END_VAR
+]]></Declaration>
+		<Implementation>
+			<ST><![CDATA[IF bStart AND NOT bReset THEN
+	nCounter := nCounter + 1;
+ELSIF nCounter >= 10 THEN
+	nCounter := 0;
+END_IF
+
+FOR i := 0 TO 9 BY 1 DO
+	aData[i] := nCounter * 2;
+END_FOR
+
+CASE eState OF
+	E_State.Init:
+		eState := E_State.Run;
+	ELSE
+		eState := E_State.Init;
+END_CASE
+
+REPEAT
+	nCounter := nCounter - 1;
+UNTIL nCounter <= 0
+END_REPEAT
+
+(* Multi-line
+   comment (* nested *) still a comment *)
+// Line comment
+nCounter := ABS(-1) + MOD(7, 3);
+// final comment without trailing newline (CDATA end)]]></ST>
+		</Implementation>
+	</POU>
+</TcPlcObject>
