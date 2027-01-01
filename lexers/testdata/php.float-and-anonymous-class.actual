@@ -1,0 +1,7 @@
+$half = .5;
+$small = .5e-3;
+$sum = $a + .25;
+$anon = new class {};
+$frozen = new readonly class {
+    public function __construct(public int $x) {}
+};

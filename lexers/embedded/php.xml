@@ -185,6 +185,9 @@
           <token type="NameAttribute"/>
         </bygroups>
       </rule>
+      <rule pattern="\.\d+(e[+-]?[0-9]+)?">
+        <token type="LiteralNumberFloat"/>
+      </rule>
       <rule pattern="(?:(?!&lt;&lt;&lt;[&#34;&#39;]?[_a-z])[~!%^&amp;*+=|:.&lt;&gt;/@-])+">
         <token type="Operator"/>
       </rule>
@@ -193,6 +196,15 @@
       </rule>
       <rule pattern="[\[\]{}();,]+">
         <token type="Punctuation"/>
+      </rule>
+      <rule pattern="(new)(\s+)(readonly)(\s+)(class)\b">
+        <bygroups>
+          <token type="Keyword"/>
+          <token type="Text"/>
+          <token type="Keyword"/>
+          <token type="Text"/>
+          <token type="Keyword"/>
+        </bygroups>
       </rule>
       <rule pattern="(new)(\s+)(class)\b">
         <bygroups>
