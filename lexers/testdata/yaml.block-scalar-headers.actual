@@ -1,0 +1,39 @@
+steps:
+  - name: Blank first line
+    run: |
+
+      # not a comment
+      echo: not a key
+
+      make test
+    shell: bash
+  - name: Comment after the header
+    run: >- # why
+      echo: not a key
+    timeout: 5
+  - name: Empty scalars
+    empty: |
+    sibling: true
+    env:
+      also-empty: >-
+
+      sibling: true
+  - |
+
+    item: one
+  - last
+  - run: |
+      spaces: in the next line
+      
+  - run: |
+      echo: not a key
+  - after an empty line:
+
+    empty: |
+    sibling: true
+  - header on its own line:
+      |
+      echo: not a key
+---
+|
+  echo: not a key

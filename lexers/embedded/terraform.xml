@@ -52,7 +52,7 @@
       <rule pattern="=&gt;">
         <token type="Punctuation" />
       </rule>
-      <rule words="false true" suffix="(?![\w-])">
+      <rule words="false null true" suffix="(?![\w-])">
         <token type="KeywordConstant" />
       </rule>
       <rule pattern="/(?s)\*(((?!\*/).)*)\*/">
@@ -70,7 +70,7 @@
       <rule words="provisioner variable resource provider module output data" prefix="^" suffix="(?![.\w-])">
         <token type="KeywordReserved" />
       </rule>
-      <rule words="for in" suffix="(?![\w-])">
+      <rule words="for if in" suffix="(?![\w-])">
         <token type="Keyword" />
       </rule>
       <rule words="module count data each var" suffix="(?![\w-])">

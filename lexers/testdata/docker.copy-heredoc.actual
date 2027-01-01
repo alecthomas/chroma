@@ -1,0 +1,13 @@
+FROM alpine
+COPY <<EOF /etc/motd
+It's a "test" # not a comment
+EOF isn't alone on this line
+EOF
+COPY --chmod=755 <<-"EOF" /run.sh
+	echo hi
+	EOF
+ADD <<my-file.txt /srv/
+It's a name with a dash and a dot
+my-file.txt
+ADD a.txt /b/
+RUN echo done

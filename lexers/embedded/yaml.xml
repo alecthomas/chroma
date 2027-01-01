@@ -53,9 +53,12 @@
       </rule>
     </state>
     <state name="value">
-      <rule pattern="([&gt;|](?:[+-])?)(\n(^ {1,})(?:(?:.*\n*(?:^\3 *).*)+|.*))">
+      <rule pattern="([&gt;|][+-]?)(?&lt;=^( *)(?:[^ \n].*| )?[&gt;|][+-]?)([ \t]*)((?&lt;=[ \t])#.*)?(\n(?:[ \t]*\n)*(\2 +)[^ \n].*(?:\n(?:[ \t]*\n)*\6.*)*)">
         <bygroups>
           <token type="Punctuation"/>
+          <token type="Ignore"/>
+          <token type="TextWhitespace"/>
+          <token type="Comment"/>
           <token type="LiteralStringDoc"/>
           <token type="Ignore"/>
         </bygroups>
