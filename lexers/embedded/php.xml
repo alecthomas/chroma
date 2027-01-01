@@ -117,6 +117,9 @@
       </rule>
     </state>
     <state name="root">
+      <rule pattern="&lt;\?(php)?">
+        <token type="CommentPreproc"/>
+      </rule>
       <rule pattern="\?&gt;">
         <token type="CommentPreproc"/>
         <push state="template"/>
