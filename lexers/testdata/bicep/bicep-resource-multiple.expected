@@ -2,7 +2,7 @@
   {"type":"Punctuation","value":"@"},
   {"type":"NameFunction","value":"batchSize"},
   {"type":"Punctuation","value":"("},
-  {"type":"NameVariable","value":"3"},
+  {"type":"LiteralNumberInteger","value":"3"},
   {"type":"Punctuation","value":")"},
   {"type":"TextWhitespace","value":"\n"},
   {"type":"KeywordDeclaration","value":"resource"},

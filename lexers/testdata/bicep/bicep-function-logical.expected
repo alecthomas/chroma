@@ -35,7 +35,7 @@
   {"type":"TextWhitespace","value":" "},
   {"type":"NameFunction","value":"bool"},
   {"type":"Punctuation","value":"("},
-  {"type":"NameVariable","value":"1"},
+  {"type":"LiteralNumberInteger","value":"1"},
   {"type":"Punctuation","value":")"},
   {"type":"TextWhitespace","value":"\n"},
   {"type":"KeywordDeclaration","value":"output"},
@@ -48,6 +48,6 @@
   {"type":"TextWhitespace","value":" "},
   {"type":"NameFunction","value":"bool"},
   {"type":"Punctuation","value":"("},
-  {"type":"NameVariable","value":"0"},
+  {"type":"LiteralNumberInteger","value":"0"},
   {"type":"Punctuation","value":")"}
 ]
