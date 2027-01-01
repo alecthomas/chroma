@@ -1,0 +1,29 @@
+match = re.match(r"\d+", line)
+if match:
+    print(match.group(0), flags=re.match)
+    match.expand("x")
+
+match: re.Match
+match, case = case, match
+
+def read(command):
+    match command.split():
+        case ["go", direction] if direction in exits:
+            pass
+        case (x, y) | {"x": x, **rest}:
+            pass
+        case -1:
+            pass
+        case *head, last:
+            pass
+        case _: pass
+    match(command):  # no space
+        case(None):
+            pass
+
+query = select(
+    case(
+        (user.id == 1, "one"), else_="other"),
+    match
+    in columns,
+)
