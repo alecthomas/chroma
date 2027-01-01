@@ -1,0 +1,6 @@
+import std/strutils
+type Km = distinct int
+proc `'km`(n: string): Km = Km(parseInt(n))
+let floats = [0b1'f32, 0x1f'f32, 0o17'f32]
+let double = 0B0_10001110100_0000101001000111101011101111111011000101001101001001'f64
+let distance = 5'km

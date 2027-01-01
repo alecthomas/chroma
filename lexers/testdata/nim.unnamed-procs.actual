@@ -1,0 +1,10 @@
+proc same[T: proc | iterator](x, y: T): bool = x == y
+template call(body: untyped) =
+  let p = proc = body
+  p()
+let q = proc {.closure.} = echo 1
+type Callback = proc
+let callback: Callback = q
+proc  spaced() = q()
+proc `+`(a: string): string = a
+call: spaced()
