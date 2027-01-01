@@ -196,16 +196,7 @@ func main() {
 	}
 
 	// Retrieve user-specified style, clone it, and add some overrides.
-	selectedStyle, err := selectStyle()
-	ctx.FatalIfErrorf(err)
-	builder := selectedStyle.Builder()
-	if cli.HTMLHighlightStyle != "" {
-		builder.Add(chroma.LineHighlight, cli.HTMLHighlightStyle)
-	}
-	if cli.HTMLLinesStyle != "" {
-		builder.Add(chroma.LineNumbers, cli.HTMLLinesStyle)
-	}
-	style, err := builder.Build()
+	style, err := formatterStyle()
 	ctx.FatalIfErrorf(err)
 
 	if cli.Formatter == "html" {
@@ -275,6 +266,22 @@ func main() {
 			ctx.Exit(1)
 		}
 	}
+}
+
+func formatterStyle() (*chroma.Style, error) {
+	selectedStyle, err := selectStyle()
+	if err != nil {
+		return nil, err
+	}
+	builder := selectedStyle.Builder()
+	if cli.HTMLHighlightStyle != "" {
+		builder.Add(chroma.LineHighlight, cli.HTMLHighlightStyle)
+	}
+	if cli.HTMLLinesStyle != "" {
+		builder.Add(chroma.LineNumbers, cli.HTMLLinesStyle)
+		builder.Add(chroma.LineNumbersTable, cli.HTMLLinesStyle)
+	}
+	return builder.Build()
 }
 
 func selectStyle() (*chroma.Style, error) {
