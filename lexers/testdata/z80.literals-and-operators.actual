@@ -1,0 +1,17 @@
+        ex af, af'
+        ld hl, message
+        jr $
+length  equ $-message
+message db 'Hello', 13, 10, '$'
+        db "it's", 0, '\', 'a', ''
+        ld a, #1F
+        ld a, 5h
+        ld a, 101b
+        ld a, %1010
+        ld a, 17 % 5
+        ld bc, 1 << 3 | 0xF0 >> 4
+  loop: djnz loop
+        ld a, 1 : ret
+#define DEBUG 1
+#if DEBUG >= 1 && DEBUG != 2
+#endif
