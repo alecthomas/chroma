@@ -1,0 +1,13 @@
+@'
+'@
+Write-Output 'one'
+@'
+text
+'@
+@"
+"@
+Write-Output 'two'
+@"
+$value
+"@
+Write-Output 'end'

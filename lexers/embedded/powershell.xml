@@ -49,11 +49,11 @@
       <rule pattern="(?i)([A-Z]:)">
         <token type="Name"/>
       </rule>
-      <rule pattern="@&#34;\n">
+      <rule pattern="@&#34;(?=\n)">
         <token type="LiteralStringHeredoc"/>
         <push state="heredoc-double"/>
       </rule>
-      <rule pattern="@&#39;\n.*?\n&#39;@">
+      <rule pattern="@&#39;(?=\n).*?\n&#39;@">
         <token type="LiteralStringHeredoc"/>
       </rule>
       <rule pattern="@(?=\(|{)|\$(?=\()">
