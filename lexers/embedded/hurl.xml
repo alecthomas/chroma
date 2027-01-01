@@ -30,9 +30,49 @@
         <token type="NameVariable"/>
         <push state="template"/>
       </rule>
+      <rule pattern="\b(matches)([ \t]+)(/(?:\\.|[^/\\\n])+/)">
+        <bygroups>
+          <token type="OperatorWord"/>
+          <token type="TextWhitespace"/>
+          <token type="LiteralStringRegex"/>
+        </bygroups>
+      </rule>
+      <rule pattern="\b(regex)([ \t]+)(/(?:\\.|[^/\\\n])+/)">
+        <bygroups>
+          <token type="NameBuiltin"/>
+          <token type="TextWhitespace"/>
+          <token type="LiteralStringRegex"/>
+        </bygroups>
+      </rule>
+      <rule pattern="\b(replaceRegex)([ \t]+)(/(?:\\.|[^/\\\n])+/)">
+        <bygroups>
+          <token type="NameFunction"/>
+          <token type="TextWhitespace"/>
+          <token type="LiteralStringRegex"/>
+        </bygroups>
+      </rule>
+      <rule pattern="\b(hex|base64)(,)([^;{]*)(;)">
+        <bygroups>
+          <token type="LiteralStringAffix"/>
+          <token type="Punctuation"/>
+          <token type="LiteralStringOther"/>
+          <token type="Punctuation"/>
+        </bygroups>
+      </rule>
+      <rule pattern="\b(file)(,)(?=[^;\n]*;)">
+        <bygroups>
+          <token type="LiteralStringAffix"/>
+          <token type="Punctuation"/>
+        </bygroups>
+        <push state="filename"/>
+      </rule>
       <rule pattern="```">
         <token type="LiteralString"/>
         <push state="multiline"/>
+      </rule>
+      <rule pattern="`">
+        <token type="LiteralStringBacktick"/>
+        <push state="oneline"/>
       </rule>
       <rule pattern="&#34;">
         <token type="LiteralStringDouble"/>
@@ -44,16 +84,16 @@
       <rule words="status url header certificate cookie body bytes xpath jsonpath regex variable duration sha256 md5 ip redirects version" prefix="\b" suffix="\b">
         <token type="NameBuiltin"/>
       </rule>
-      <rule words="count daysAfterNow daysBeforeNow decode format htmlEscape htmlUnescape nth replace replaceRegex split toDate toFloat toInt toString urlDecode urlEncode urlQueryParam base64Decode base64Encode base64UrlSafeDecode base64UrlSafeEncode first last location" prefix="\b" suffix="\b">
+      <rule words="charsetDecode count dateFormat daysAfterNow daysBeforeNow decode format htmlEscape htmlUnescape nth replace replaceRegex split toDate toFloat toHex toInt toString urlDecode urlEncode urlQueryParam utf8Decode utf8Encode base64Decode base64Encode base64UrlSafeDecode base64UrlSafeEncode first last location" prefix="\b" suffix="\b">
         <token type="NameFunction"/>
       </rule>
-      <rule words="not contains exists includes matches startsWith endsWith isBoolean isCollection isDate isEmpty isFloat isInteger isIsoDate isNumber isString isIpv4 isIpv6 isUuid" prefix="\b" suffix="\b">
+      <rule words="not contains exists includes matches startsWith endsWith isBoolean isCollection isDate isEmpty isFloat isInteger isIsoDate isList isNumber isObject isString isIpv4 isIpv6 isUuid" prefix="\b" suffix="\b">
         <token type="OperatorWord"/>
       </rule>
       <rule words="== != &gt;= &lt;= &gt; &lt;">
         <token type="Operator"/>
       </rule>
-      <rule pattern="[+-]?\d+(\.\d+)?\b">
+      <rule pattern="[+-]?\d+(\.\d+)?([eE][+-]?\d+|ms|[smh])?\b">
         <token type="LiteralNumber"/>
       </rule>
       <rule pattern="[A-Za-z_][A-Za-z0-9_-]*">
@@ -111,6 +151,42 @@
       </rule>
       <rule pattern=".">
         <token type="LiteralStringDouble"/>
+      </rule>
+    </state>
+    <state name="oneline">
+      <rule pattern="\\.">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="\{\{">
+        <token type="NameVariable"/>
+        <push state="template"/>
+      </rule>
+      <rule pattern="`">
+        <token type="LiteralStringBacktick"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^`\\{]+|\{">
+        <token type="LiteralStringBacktick"/>
+      </rule>
+    </state>
+    <state name="filename">
+      <rule pattern="\\.">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="\{\{">
+        <token type="NameVariable"/>
+        <push state="template"/>
+      </rule>
+      <rule pattern=";">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^;\\{\n]+|\{">
+        <token type="LiteralStringOther"/>
+      </rule>
+      <rule pattern="\n">
+        <token type="TextWhitespace"/>
+        <pop depth="1"/>
       </rule>
     </state>
     <state name="multiline">
