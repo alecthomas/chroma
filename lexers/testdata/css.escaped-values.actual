@@ -1,0 +1,4 @@
+body { font-family: \5FAE\8F6F\96C5\9ED1, \5b8b\4f53, sans-serif; }
+.fade { animation-name: fade\:in; color: var(--brand\.main, #fff); }
+.grid { grid-area: a\/b; }
+.old { width: auto\9; margin: 1px 2px\9; outline: thin dotted \9 }
