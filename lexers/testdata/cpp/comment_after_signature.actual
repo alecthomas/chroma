@@ -1,0 +1,38 @@
+int parse(const char *s) // may be NULL; see "init"
+{
+    return 0;
+}
+
+static void reset(void) /* drops the lock; { is not code */
+{
+    count = 0;
+}
+
+int next(void) // the first line; \
+    and the second; one
+{
+    return count;
+}
+
+int size(void) /* bytes; not items */;
+int get(void) const // it's cached; "x"
+{
+    return 1;
+}
+
+int last(void); // no body; only declared
+
+int plain(int a) // no special characters
+{
+    return a / 2;
+}
+
+void old_api(void) __attribute__((deprecated("see https://example.com/new")));
+const char *sep = ";";
+static const char *fmt = "{\"id\": 1}";
+
+int slashes(void) // ends in two backslashes; \\
+    and goes on; here
+{
+    return 0;
+}
