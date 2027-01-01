@@ -1,0 +1,4 @@
+//
+// Storage account
+//
+param name string //

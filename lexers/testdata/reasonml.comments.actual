@@ -1,0 +1,3 @@
+/* See https://reasonml.github.io/docs/en/comments-and-documentation */
+/** a / b, a * b /* nested / comment */ and/or **/
+let half = x => x / 2;

@@ -78,7 +78,7 @@
         <token type="CommentMultiline"/>
         <push state="comment"/>
       </rule>
-      <rule pattern="[^-}]">
+      <rule pattern="[^-]">
         <token type="CommentMultiline"/>
       </rule>
       <rule pattern="-\}">

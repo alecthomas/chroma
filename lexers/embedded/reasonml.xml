@@ -102,7 +102,7 @@
         <token type="CommentMultiline"/>
         <pop depth="1"/>
       </rule>
-      <rule pattern="[\*]">
+      <rule pattern="[\/*]">
         <token type="CommentMultiline"/>
       </rule>
     </state>
