@@ -64,6 +64,7 @@ func httpBodyContentTypeLexer(lexer Lexer) Lexer { return &httpBodyContentTyper{
 type httpBodyContentTyper struct{ Lexer }
 
 func (d *httpBodyContentTyper) Tokenise(text string, options ...TokeniseOption) (iter.Seq[Token], error) { // nolint: gocognit
+	resolved := NewTokeniseOptions(options...)
 	it, err := d.Lexer.Tokenise(text, options...)
 	if err != nil {
 		return nil, err
@@ -98,7 +99,7 @@ func (d *httpBodyContentTyper) Tokenise(text string, options ...TokeniseOption) 
 				if lexer == nil {
 					token.Type = Text
 				} else {
-					subIt, err := lexer.Tokenise(token.Value)
+					subIt, err := lexer.Tokenise(token.Value, WithTrace(resolved.Trace), WithEnsureLF(resolved.EnsureLF))
 					if err != nil {
 						panic(err)
 					}
