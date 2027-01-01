@@ -17,3 +17,5 @@ when true:
 type
   Hook = proc
   Count = int
+let one = 1; proc
+  afterSemicolon() = discard

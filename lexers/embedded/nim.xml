@@ -205,7 +205,7 @@
         <token type="Keyword"/>
         <push state="funcname"/>
       </rule>
-      <rule pattern="(?&lt;=^ *)(p_?r_?o_?c_?)((?: *\n)+ +)(?=[`\p{L}])">
+      <rule pattern="(?&lt;=(?:^|;) *)(p_?r_?o_?c_?)((?: *\n)+ +)(?=[`\p{L}])">
         <bygroups>
           <token type="Keyword"/>
           <token type="Text"/>
