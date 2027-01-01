@@ -1,0 +1,9 @@
+$path = ${env:ProgramFiles(x86)}
+${my variable} = ${script:count} + ${a`}b}
+"${env:ProgramFiles(x86)}\Git and ${name}_suffix"
+"empty ${} and open ${name"
+@"
+from ${env:ProgramFiles(x86)} on $using:server
+"@
+Invoke-Command { Get-Service -Name $using:name }
+"$local:total of $using:name"

@@ -89,7 +89,7 @@
       <rule pattern="\$(?:false|null|true)\b">
         <token type="NameVariableMagic"/>
       </rule>
-      <rule pattern="(\$|@@|@)((global|script|private|env):)?\w+">
+      <rule pattern="(\$|@@|@)((global|local|script|private|using|env):)?\w+|\$\{(`.|[^`}\n])+\}">
         <token type="NameVariable"/>
       </rule>
       <rule words="parameter validatenotnullorempty validatescript validaterange validateset validaterange validatepattern validatelength validatecount validatenotnullorempty validatescript cmdletbinding alias" suffix="\b">
@@ -214,7 +214,7 @@
         <token type="Punctuation"/>
         <push state="child"/>
       </rule>
-      <rule pattern="((\$)((global|script|private|env):)?\w+)|((\$){((global|script|private|env):)?\w+})">
+      <rule pattern="\$((global|local|script|private|using|env):)?\w+|\$\{(`.|[^`}\n])+\}">
         <token type="NameVariable"/>
       </rule>
       <rule pattern="&#34;&#34;">
@@ -237,7 +237,7 @@
         <token type="Punctuation"/>
         <push state="child"/>
       </rule>
-      <rule pattern="((\$)((global|script|private|env):)?\w+)|((\$){((global|script|private|env):)?\w+})">
+      <rule pattern="\$((global|local|script|private|using|env):)?\w+|\$\{(`.|[^`}\n])+\}">
         <token type="NameVariable"/>
       </rule>
       <rule pattern="[^@\n]+&#34;]">
