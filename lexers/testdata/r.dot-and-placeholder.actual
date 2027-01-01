@@ -1,0 +1,5 @@
+fit <- lm(y ~ ., data = df)
+df |> lm(y ~ x, data = _)
+df %>% sum(.)
+sapply(x, function(.x) .x + .5)
+x[...]

@@ -116,9 +116,46 @@
         <pop depth="1"/>
       </rule>
     </state>
-    <state name="root">
-      <rule pattern="#\[[\s\S]*?\]#">
+    <state name="comment">
+      <rule pattern="[^#\]]+">
         <token type="CommentMultiline"/>
+      </rule>
+      <rule pattern="#\[">
+        <token type="CommentMultiline"/>
+        <push/>
+      </rule>
+      <rule pattern="\]#">
+        <token type="CommentMultiline"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[#\]]">
+        <token type="CommentMultiline"/>
+      </rule>
+    </state>
+    <state name="doc-comment">
+      <rule pattern="[^#\]]+">
+        <token type="LiteralStringDoc"/>
+      </rule>
+      <rule pattern="##\[">
+        <token type="LiteralStringDoc"/>
+        <push/>
+      </rule>
+      <rule pattern="\]##">
+        <token type="LiteralStringDoc"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[#\]]">
+        <token type="LiteralStringDoc"/>
+      </rule>
+    </state>
+    <state name="root">
+      <rule pattern="##\[">
+        <token type="LiteralStringDoc"/>
+        <push state="doc-comment"/>
+      </rule>
+      <rule pattern="#\[">
+        <token type="CommentMultiline"/>
+        <push state="comment"/>
       </rule>
       <rule pattern="##.*$">
         <token type="LiteralStringDoc"/>

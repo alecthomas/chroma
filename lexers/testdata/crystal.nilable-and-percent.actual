@@ -1,0 +1,8 @@
+def find(id : Int32?, name : String?) : User?
+  @cache[id]?
+end
+x = y.nil? ? 1 : 2
+a = %q(raw "text" (nested) #{x})
+b = %Q[value #{x}]
+c = %q{it's}
+d = %Q<a "b">

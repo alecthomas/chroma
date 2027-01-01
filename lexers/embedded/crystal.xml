@@ -530,9 +530,6 @@
       <rule>
         <include state="strings"/>
       </rule>
-      <rule pattern="\?(\\[MC]-)*(\\([\\befnrtv#&#34;\&#39;]|x[a-fA-F0-9]{1,2}|[0-7]{1,3})|\S)(?!\w)">
-        <token type="LiteralStringChar"/>
-      </rule>
       <rule pattern="[A-Z][A-Z_]+\b">
         <token type="NameConstant"/>
       </rule>
@@ -670,11 +667,11 @@
         <token type="LiteralStringBacktick"/>
         <push state="simple-backtick"/>
       </rule>
-      <rule pattern="%\{">
+      <rule pattern="%Q?\{">
         <token type="LiteralStringOther"/>
         <push state="cb-intp-string"/>
       </rule>
-      <rule pattern="%[wi]\{">
+      <rule pattern="%[qwi]\{">
         <token type="LiteralStringOther"/>
         <push state="cb-string"/>
       </rule>
@@ -682,11 +679,11 @@
         <token type="LiteralStringRegex"/>
         <push state="cb-regex"/>
       </rule>
-      <rule pattern="%\[">
+      <rule pattern="%Q?\[">
         <token type="LiteralStringOther"/>
         <push state="sb-intp-string"/>
       </rule>
-      <rule pattern="%[wi]\[">
+      <rule pattern="%[qwi]\[">
         <token type="LiteralStringOther"/>
         <push state="sb-string"/>
       </rule>
@@ -694,11 +691,11 @@
         <token type="LiteralStringRegex"/>
         <push state="sb-regex"/>
       </rule>
-      <rule pattern="%\(">
+      <rule pattern="%Q?\(">
         <token type="LiteralStringOther"/>
         <push state="pa-intp-string"/>
       </rule>
-      <rule pattern="%[wi]\(">
+      <rule pattern="%[qwi]\(">
         <token type="LiteralStringOther"/>
         <push state="pa-string"/>
       </rule>
@@ -706,11 +703,11 @@
         <token type="LiteralStringRegex"/>
         <push state="pa-regex"/>
       </rule>
-      <rule pattern="%&lt;">
+      <rule pattern="%Q?&lt;">
         <token type="LiteralStringOther"/>
         <push state="ab-intp-string"/>
       </rule>
-      <rule pattern="%[wi]&lt;">
+      <rule pattern="%[qwi]&lt;">
         <token type="LiteralStringOther"/>
         <push state="ab-string"/>
       </rule>
