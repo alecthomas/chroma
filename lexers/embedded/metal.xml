@@ -92,7 +92,7 @@
         </bygroups>
         <push state="classname"/>
       </rule>
-      <rule pattern="\[\[.+\]\]">
+      <rule pattern="\[\[(?&gt;&#34;(?:\\.|[^&#34;\\\n])*&#34;|(?&lt;!\w)&#39;(?:\\.|[^&#39;\\\n])+&#39;|\[(?:[^\[\]]|\[[^\[\]]*\])*\]|[^\[\]])*\]\]">
         <token type="NameAttribute"/>
       </rule>
       <rule pattern="(\d+\.\d*|\.\d+|\d+)[eE][+-]?\d+[LlUu]*">
@@ -167,7 +167,7 @@
       <rule>
         <include state="whitespace"/>
       </rule>
-      <rule pattern="(fragment|kernel|vertex)?((?:[\w*\s])+?(?:\s|[*]))([a-zA-Z_]\w*)(\s*\([^;]*?\))([^;{]*)(\{)">
+      <rule pattern="(fragment|kernel|vertex)?((?:[\w*\s])+?(?:\s|[*]))([a-zA-Z_]\w*)(\s*\((?&gt;\[\[(?&gt;&#34;(?:\\.|[^&#34;\\\n])*&#34;|(?&lt;!\w)&#39;(?:\\.|[^&#39;\\\n])+&#39;|\[(?:[^\[\]]|\[[^\[\]]*\])*\]|[^\[\]])*\]\]|[^;])*?\))([^;{]*)(\{)">
         <bygroups>
           <token type="Keyword"/>
           <usingself state="root"/>
@@ -178,7 +178,7 @@
         </bygroups>
         <push state="function"/>
       </rule>
-      <rule pattern="(fragment|kernel|vertex)?((?:[\w*\s])+?(?:\s|[*]))([a-zA-Z_]\w*)(\s*\([^;]*?\))([^;]*)(;)">
+      <rule pattern="(fragment|kernel|vertex)?((?:[\w*\s])+?(?:\s|[*]))([a-zA-Z_]\w*)(\s*\((?&gt;\[\[(?&gt;&#34;(?:\\.|[^&#34;\\\n])*&#34;|(?&lt;!\w)&#39;(?:\\.|[^&#39;\\\n])+&#39;|\[(?:[^\[\]]|\[[^\[\]]*\])*\]|[^\[\]])*\]\]|[^;])*?\))([^;]*)(;)">
         <bygroups>
           <token type="Keyword"/>
           <usingself state="root"/>
@@ -193,7 +193,7 @@
       </rule>
     </state>
     <state name="classname">
-      <rule pattern="(\[\[.+\]\])(\s*)">
+      <rule pattern="(\[\[(?&gt;&#34;(?:\\.|[^&#34;\\\n])*&#34;|(?&lt;!\w)&#39;(?:\\.|[^&#39;\\\n])+&#39;|\[(?:[^\[\]]|\[[^\[\]]*\])*\]|[^\[\]])*\]\])(\s*)">
         <bygroups>
           <token type="NameAttribute"/>
           <token type="Text"/>

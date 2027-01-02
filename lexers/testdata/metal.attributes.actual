@@ -1,0 +1,12 @@
+struct Out { float4 position [[position]]; float2 uv [[user(locn0)]]; };
+
+vertex Out quad(uint id [[vertex_id]], constant float4 *points [[buffer(0)]]) {
+  return {points[id]};
+}
+
+fragment half4 shade(Out in [[stage_in]], texture2d<half> image [[texture(0)]],
+                     sampler s [[sampler(0)]]) {
+  return image.sample(s, in.uv);
+}
+
+kernel void sum(device float *out [[buffer(1)]], uint id [[thread_position_in_grid]]);
