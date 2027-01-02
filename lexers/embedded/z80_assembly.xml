@@ -29,11 +29,20 @@
       <rule pattern="((0x)|\$)[0-9a-fA-F]+">
         <token type="LiteralNumberHex"/>
       </rule>
-      <rule pattern="[0-9][0-9a-fA-F]+h">
+      <rule pattern="#[0-9a-fA-F]+\b">
+        <token type="LiteralNumberHex"/>
+      </rule>
+      <rule pattern="[0-9][0-9a-fA-F]*h\b">
         <token type="LiteralNumberHex"/>
       </rule>
       <rule pattern="((0b)|%)[01]+">
         <token type="LiteralNumberBin"/>
+      </rule>
+      <rule pattern="[01]+b\b">
+        <token type="LiteralNumberBin"/>
+      </rule>
+      <rule pattern="\$">
+        <token type="KeywordConstant"/>
       </rule>
       <rule pattern="-?[0-9]+">
         <token type="LiteralNumberInteger"/>
@@ -45,7 +54,10 @@
       <rule pattern="&#39;\\?.&#39;">
         <token type="LiteralStringChar"/>
       </rule>
-      <rule pattern="[,=()\\]">
+      <rule pattern="&#39;[^&#39;\n]*&#39;">
+        <token type="LiteralStringSingle"/>
+      </rule>
+      <rule pattern="[,=():\\]">
         <token type="Punctuation"/>
       </rule>
       <rule pattern="^\s*#\w+">
@@ -60,8 +72,11 @@
       <rule words="z nz c nc po pe p m" suffix="\b">
         <token type="Keyword"/>
       </rule>
-      <rule pattern="[+-/*~\^&amp;|]">
+      <rule pattern="[+-/*~\^&amp;|%&lt;&gt;!]">
         <token type="Operator"/>
+      </rule>
+      <rule pattern="(af|bc|de|hl)&#39;">
+        <token type="Text"/>
       </rule>
       <rule pattern="\w+">
         <token type="Text"/>
