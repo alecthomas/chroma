@@ -60,6 +60,9 @@
       </rule>
     </state>
     <state name="c-comments">
+      <rule pattern="\\(?=[ \t]*(\n|//|/\*))">
+        <token type="Punctuation" />
+      </rule>
       <rule pattern="//.*">
         <token type="CommentSingle" />
       </rule>
@@ -134,7 +137,7 @@
       <rule>
         <include state="literal" />
       </rule>
-      <rule pattern="[a-zA-Z_.$][\w.$]*">
+      <rule pattern="[a-zA-Z_.$·][\w.$·∕]*">
         <token type="NameLabel" />
       </rule>
       <rule pattern="\\(\w+|@|\(\))">
