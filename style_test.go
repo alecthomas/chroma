@@ -65,6 +65,43 @@ func TestSynthesisedStyleClone(t *testing.T) {
 	assert.Equal(t, "bg:#fffff1", style.Get(LineNumbers).String())
 }
 
+func TestSynthesisedStyleDerivedBackground(t *testing.T) {
+	parent, err := NewStyle("light", StyleEntries{
+		Background: "#222222 bg:#ffffff",
+	})
+	assert.NoError(t, err)
+
+	child, err := parent.Builder().Add(Background, "#dddddd bg:#000000").Build()
+	assert.NoError(t, err)
+
+	grandchild, err := child.Builder().Add(Comment, "#888888").Build()
+	assert.NoError(t, err)
+
+	expected, err := NewStyle("dark", StyleEntries{
+		Background: "#dddddd bg:#000000",
+	})
+	assert.NoError(t, err)
+
+	for _, tt := range []TokenType{LineHighlight, LineNumbers, LineNumbersTable} {
+		assert.Equal(t, expected.Get(tt), child.Get(tt))
+		assert.Equal(t, expected.Get(tt), grandchild.Get(tt))
+	}
+	assert.Equal(t, "#222222 bg:#e5e5e5", parent.Get(LineHighlight).String())
+	assert.Equal(t, "#909090 bg:#ffffff", parent.Get(LineNumbers).String())
+
+	explicitParent, err := NewStyle("explicit", StyleEntries{
+		Background:    "#222222 bg:#ffffff",
+		LineHighlight: "bg:#abcdef",
+		LineNumbers:   "#123456",
+	})
+	assert.NoError(t, err)
+	explicitChild, err := explicitParent.Builder().Add(Background, "#dddddd bg:#000000").Build()
+	assert.NoError(t, err)
+	assert.Equal(t, "#dddddd bg:#abcdef", explicitChild.Get(LineHighlight).String())
+	assert.Equal(t, "#123456 bg:#000000", explicitChild.Get(LineNumbers).String())
+	assert.Equal(t, expected.Get(LineNumbersTable), explicitChild.Get(LineNumbersTable))
+}
+
 func TestStyleBuilderTransform(t *testing.T) {
 	orig, err := NewStyle("test", StyleEntries{
 		Name:         "#000",
