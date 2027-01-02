@@ -1,0 +1,2 @@
+val id: [A] => A => A = [A] => (x: A) => x
+def run(f: [A] => List[A] => Int): Int = 1

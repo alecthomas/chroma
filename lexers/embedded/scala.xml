@@ -169,6 +169,10 @@
       <rule>
         <include state="literal-type"/>
       </rule>
+      <rule pattern="\[">
+        <token type="Operator"/>
+        <push state="typeparam"/>
+      </rule>
       <rule pattern="&lt;[%:]|&gt;:|[#_]|forSome|type">
         <token type="Keyword"/>
       </rule>
