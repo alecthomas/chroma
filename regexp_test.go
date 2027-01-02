@@ -177,6 +177,22 @@ func TestTokeniseOptions(t *testing.T) {
 	}
 }
 
+func TestByteOrderMark(t *testing.T) {
+	l := mustNewLexer(t, &Config{}, Rules{
+		"root": {{`\Aa`, Keyword, nil}, {`\w`, Name, nil}},
+	})
+	it, err := l.Tokenise("\ufeffab\ufeff")
+	assert.NoError(t, err)
+	assert.Equal(t, []Token{{Text, "\ufeff"}, {Keyword, "a"}, {Name, "b"}, {Error, "\ufeff"}}, slices.Collect(it))
+
+	it, err = l.Tokenise("\ufeffab")
+	assert.NoError(t, err)
+	for token := range it {
+		assert.Equal(t, Token{Text, "\ufeff"}, token)
+		break
+	}
+}
+
 func TestMatchTimeout(t *testing.T) {
 	original := MatchTimeout
 	t.Cleanup(func() { MatchTimeout = original })
