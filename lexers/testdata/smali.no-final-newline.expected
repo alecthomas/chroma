@@ -1,0 +1,17 @@
+[
+  {"type":"Keyword","value":".method"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Keyword","value":"public"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"NameFunction","value":"run"},
+  {"type":"Punctuation","value":"()"},
+  {"type":"KeywordType","value":"V"},
+  {"type":"TextWhitespace","value":"\n    "},
+  {"type":"Text","value":"return-void"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"Keyword","value":".end"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Keyword","value":"method"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Comment","value":"# comment\n"}
+]

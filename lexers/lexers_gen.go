@@ -1265,6 +1265,7 @@ var embeddedLexers = []struct {
 			"application/x-forth",
 		},
 		CaseInsensitive: true,
+		EnsureNL:        true,
 	}},
 	{"embedded/fortran.xml", chroma.Config{
 		Name: "Fortran",
@@ -1299,6 +1300,7 @@ var embeddedLexers = []struct {
 		},
 		CaseInsensitive: true,
 		NotMultiline:    true,
+		EnsureNL:        true,
 	}},
 	{"embedded/fsharp.xml", chroma.Config{
 		Name: "FSharp",
@@ -2152,6 +2154,7 @@ var embeddedLexers = []struct {
 		Filenames: []string{
 			"*.kdl",
 		},
+		EnsureNL: true,
 	}},
 	{"embedded/kotlin.xml", chroma.Config{
 		Name: "Kotlin",
@@ -2728,6 +2731,7 @@ var embeddedLexers = []struct {
 		},
 		CaseInsensitive: true,
 		NotMultiline:    true,
+		EnsureNL:        true,
 	}},
 	{"embedded/nu.xml", chroma.Config{
 		Name: "Nu",
@@ -3104,6 +3108,7 @@ var embeddedLexers = []struct {
 		MimeTypes: []string{
 			"application/postscript",
 		},
+		EnsureNL: true,
 	}},
 	{"embedded/povray.xml", chroma.Config{
 		Name: "POVRay",
@@ -3739,6 +3744,7 @@ var embeddedLexers = []struct {
 		MimeTypes: []string{
 			"text/smali",
 		},
+		EnsureNL: true,
 	}},
 	{"embedded/smalltalk.xml", chroma.Config{
 		Name: "Smalltalk",
@@ -3790,6 +3796,7 @@ var embeddedLexers = []struct {
 		MimeTypes: []string{
 			"text/x-snobol",
 		},
+		EnsureNL: true,
 	}},
 	{"embedded/solidity.xml", chroma.Config{
 		Name: "Solidity",
@@ -4042,6 +4049,7 @@ var embeddedLexers = []struct {
 			"text/x-script.tcl",
 			"application/x-tcl",
 		},
+		EnsureNL: true,
 	}},
 	{"embedded/tcsh.xml", chroma.Config{
 		Name: "Tcsh",

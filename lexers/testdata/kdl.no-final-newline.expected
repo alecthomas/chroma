@@ -1,0 +1,7 @@
+[
+  {"type":"NameLabel","value":"node"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"LiteralString","value":"\"value\""},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"CommentSingle","value":"// comment\n"}
+]

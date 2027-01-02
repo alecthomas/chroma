@@ -1,0 +1,10 @@
+[
+  {"type":"CommentPreproc","value":"%!PS\n"},
+  {"type":"LiteralNumberFloat","value":"72"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberFloat","value":"72"},
+  {"type":"Text","value":" "},
+  {"type":"NameFunction","value":"moveto"},
+  {"type":"Text","value":"\n"},
+  {"type":"NameFunction","value":"showpage"}
+]

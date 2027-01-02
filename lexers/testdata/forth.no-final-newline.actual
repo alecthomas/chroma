@@ -1,0 +1,3 @@
+: squared dup * ;
+5 squared .
+bye

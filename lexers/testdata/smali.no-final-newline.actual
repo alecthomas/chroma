@@ -1,0 +1,3 @@
+.method public run()V
+    return-void
+.end method # comment

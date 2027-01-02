@@ -1,0 +1,15 @@
+[
+  {"type":"NameLabel","value":"     "},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Keyword","value":"PRINT"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Operator","value":"*"},
+  {"type":"Punctuation","value":","},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Name","value":"X"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"NameLabel","value":"     "},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Keyword","value":"END"},
+  {"type":"TextWhitespace","value":"\n"}
+]
