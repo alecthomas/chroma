@@ -473,6 +473,19 @@ var embeddedLexers = []struct {
 		},
 		CaseInsensitive: true,
 	}},
+	{"embedded/blood.xml", chroma.Config{
+		Name: "Blood",
+		Aliases: []string{
+			"blood",
+		},
+		Filenames: []string{
+			"*.blood",
+		},
+		MimeTypes: []string{
+			"text/x-blood",
+		},
+		EnsureNL: true,
+	}},
 	{"embedded/bnf.xml", chroma.Config{
 		Name: "BNF",
 		Aliases: []string{
