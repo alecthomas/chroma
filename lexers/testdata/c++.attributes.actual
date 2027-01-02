@@ -1,0 +1,15 @@
+[[nodiscard]] int first() { return table[index[0]]; }
+int main([[maybe_unused]] int argc, [[maybe_unused]] char *argv[]) { return 0; }
+void old([[deprecated("use [[nodiscard]]; not this")]] int a, int b[2]);
+
+[[deprecated(
+    "use first() instead"
+)]] [[gnu::aligned(16)]] int second;
+
+class [[nodiscard]] Result { int codes[sizes[1]]; };
+
+switch (n) {
+case 1: [[fallthrough]];
+default: [[assume(row[col[n]] != ']' && n < 1'000)]]; return row[col[0]];
+}
+auto value = table[[n] { return n; }()];
