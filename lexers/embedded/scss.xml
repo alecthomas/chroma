@@ -111,7 +111,7 @@
         <token type="LiteralStringSingle"/>
         <push state="string-single"/>
       </rule>
-      <rule pattern="[a-z_-][\w-]*">
+      <rule pattern="(?:[a-z_-]|\\(?:(?&gt;[0-9a-fA-F]{1,6}\s?)|[^\n0-9a-fA-F]))(?:[\w-]|\\(?:(?&gt;[0-9a-fA-F]{1,6}\s?)|[^\n0-9a-fA-F]))*">
         <token type="Name"/>
       </rule>
       <rule pattern="\n">
