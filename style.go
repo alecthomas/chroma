@@ -442,12 +442,17 @@ func (s *Style) Get(ttype TokenType) StyleEntry {
 }
 
 func (s *Style) get(ttype TokenType) StyleEntry {
-	out := s.entries[ttype]
-	if out.IsZero() && s.parent != nil {
-		return s.parent.get(ttype)
-	}
+	out := s.lookup(ttype)
 	if out.IsZero() && s.synthesisable(ttype) {
 		out = s.synthesise(ttype)
+	}
+	return out
+}
+
+func (s *Style) lookup(ttype TokenType) StyleEntry {
+	out := s.entries[ttype]
+	if out.IsZero() && s.parent != nil {
+		return s.parent.lookup(ttype)
 	}
 	return out
 }
