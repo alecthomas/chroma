@@ -4,3 +4,7 @@ let doubled = ##"contains "# inside"##
 let block = #"""
     Raw "block" with \#(value) and \n kept
     """#
+let example = ##"""
+    A quote and matching hashes "## are part of this line.
+    """##
+let after = 42
