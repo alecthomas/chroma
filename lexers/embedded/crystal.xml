@@ -8,6 +8,24 @@
     <dot_all>true</dot_all>
   </config>
   <rules>
+    <state name="pi-intp-string">
+      <rule pattern="\\[\\|]">
+        <token type="LiteralStringOther"/>
+      </rule>
+      <rule pattern="\|">
+        <token type="LiteralStringOther"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="string-intp-escaped"/>
+      </rule>
+      <rule pattern="[\\#]">
+        <token type="LiteralStringOther"/>
+      </rule>
+      <rule pattern="[^\\#|]+">
+        <token type="LiteralStringOther"/>
+      </rule>
+    </state>
     <state name="pa-intp-string">
       <rule pattern="\\[\(]">
         <token type="LiteralStringOther"/>
@@ -666,6 +684,13 @@
       <rule pattern="(?&lt;!\.)`">
         <token type="LiteralStringBacktick"/>
         <push state="simple-backtick"/>
+      </rule>
+      <rule pattern="%Q?\|">
+        <token type="LiteralStringOther"/>
+        <push state="pi-intp-string"/>
+      </rule>
+      <rule pattern="%q\|(?:\\.|[^\\|])*\|">
+        <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="%Q?\{">
         <token type="LiteralStringOther"/>

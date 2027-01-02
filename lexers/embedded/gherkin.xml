@@ -32,8 +32,9 @@
         <token type="Keyword"/>
         <pop depth="1"/>
       </rule>
-      <rule>
-        <include state="comments"/>
+      <rule pattern="(?&lt;=\|)[^\S\n]*#[^|\n]*$">
+        <token type="Comment"/>
+        <pop depth="1"/>
       </rule>
       <rule pattern="\\\|">
         <token type="LiteralString"/>
@@ -85,8 +86,9 @@
         <token type="Keyword"/>
         <pop depth="2"/>
       </rule>
-      <rule>
-        <include state="comments"/>
+      <rule pattern="(?&lt;=\|)[^\S\n]*#[^|\n]*$">
+        <token type="Comment"/>
+        <pop depth="2"/>
       </rule>
       <rule pattern="\\\|">
         <token type="NameVariable"/>
@@ -184,6 +186,9 @@
       </rule>
     </state>
     <state name="narrative">
+      <rule pattern="^[^\S\n]*#.*$">
+        <token type="Comment"/>
+      </rule>
       <rule>
         <include state="scenarioSectionsOnStack"/>
       </rule>

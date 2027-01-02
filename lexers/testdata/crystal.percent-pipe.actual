@@ -1,0 +1,4 @@
+a = %|it's "quoted" #{name} \| pipe|
+b = %Q|#{x}|
+c = %q|raw #{x}|
+list.each { |x| puts x % 3 }

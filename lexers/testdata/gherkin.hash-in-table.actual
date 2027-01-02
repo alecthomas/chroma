@@ -1,0 +1,14 @@
+Feature: colors
+  # a comment in the description
+  not a # comment
+
+  Scenario Outline: pick one
+    Given the colors
+      | name | value |
+      | red  | #f00  | # a comment
+      | #1   | \#    |
+    Then it works
+
+    Examples: # all of them
+      | issue # | name | # a comment
+      | #12     | red  |
