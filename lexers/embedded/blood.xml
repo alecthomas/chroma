@@ -1,0 +1,218 @@
+<lexer>
+  <config>
+    <name>Blood</name>
+    <alias>blood</alias>
+    <filename>*.blood</filename>
+    <mime_type>text/x-blood</mime_type>
+    <ensure_nl>true</ensure_nl>
+  </config>
+  <rules>
+    <state name="root">
+      <rule pattern="\A#![^\n]*\n">
+        <token type="CommentHashbang"/>
+      </rule>
+      <rule>
+        <include state="base"/>
+      </rule>
+    </state>
+    <state name="base">
+      <rule pattern="\s+">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule pattern="///[^\n]*">
+        <token type="LiteralStringDoc"/>
+      </rule>
+      <rule pattern="//[^\n]*">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule pattern="@#[0-9a-f]+\b|@#?[A-Za-z_]\w*(\.[A-Za-z_]\w*)*">
+        <token type="NameDecorator"/>
+      </rule>
+      <rule pattern="r(#*)&#34;[\w\W]*?&#34;\1">
+        <token type="LiteralString"/>
+      </rule>
+      <rule pattern="&#34;&#34;&#34;(?=[ \t]*\r?\n)">
+        <token type="LiteralStringDouble"/>
+        <push state="block_string"/>
+      </rule>
+      <rule pattern="([bc])(&#34;)">
+        <bygroups>
+          <token type="LiteralStringAffix"/>
+          <token type="LiteralStringDouble"/>
+        </bygroups>
+        <push state="bytes"/>
+      </rule>
+      <rule pattern="&#34;">
+        <token type="LiteralStringDouble"/>
+        <push state="string"/>
+      </rule>
+      <rule pattern="&#39;(\\([&#34;&#39;\\nrt0]|x[0-9a-fA-F]{2}|u\{\+?[0-9a-fA-F]+\})|[^\\&#39;\n\r])&#39;">
+        <token type="LiteralStringChar"/>
+      </rule>
+      <rule pattern="r#[A-Za-z_]\w*">
+        <token type="Name"/>
+      </rule>
+      <rule pattern="\$\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="\$([A-Za-z_]\w*|(?=\())">
+        <token type="NameVariable"/>
+      </rule>
+      <rule pattern="(namespace)(\s+)((?:r#)?[A-Za-z_]\w*(?:\.(?:r#)?[A-Za-z_]\w*)*)">
+        <bygroups>
+          <token type="KeywordNamespace"/>
+          <token type="TextWhitespace"/>
+          <token type="NameNamespace"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(fn)(\s+)((?:(?:r#)?[A-Za-z_]\w*\.)*)((?:r#)?[A-Za-z_]\w*)">
+        <bygroups>
+          <token type="KeywordDeclaration"/>
+          <token type="TextWhitespace"/>
+          <token type="NameClass"/>
+          <token type="NameFunction"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(?&lt;=(?&lt;!\.)\.)[a-z_]\w*">
+        <token type="NameAttribute"/>
+      </rule>
+      <rule pattern="(fn|struct|enum|trait|impl|service|layer|bundle|type|test|prop|namespace|let|const)\b">
+        <token type="KeywordDeclaration"/>
+      </rule>
+      <rule pattern="(pub|priv|mut|move|view|linear|shareable|extern|default|dyn|if|else|match|loop|while|for|in|continue|return|break|try|catch|defer|errdefer|provide|requires|ensures|needs|fails|where|from|assert|fail|quote)\b">
+        <token type="Keyword"/>
+      </rule>
+      <rule pattern="scope(?=\s*(\{|\(\s*max_concurrency\s*=))|with_timeout(?=\s*\()|(fork|all|race_ok|race)(?=\s*\{)">
+        <token type="Keyword"/>
+      </rule>
+      <rule pattern="is\b">
+        <token type="OperatorWord"/>
+      </rule>
+      <rule pattern="(true|false)\b">
+        <token type="KeywordConstant"/>
+      </rule>
+      <rule pattern="(self|Self)\b">
+        <token type="NameBuiltinPseudo"/>
+      </rule>
+      <rule pattern="(bool|str|[ui](8|16|32|64)|f(16|32|64))\b|(simd|buf)(?=\s*&lt;)">
+        <token type="KeywordType"/>
+      </rule>
+      <rule pattern="0[xX][0-9a-fA-F][0-9a-fA-F_]*([ui](8|16|32|64))?\b">
+        <token type="LiteralNumberHex"/>
+      </rule>
+      <rule pattern="0[oO][0-7][0-7_]*([ui](8|16|32|64))?\b">
+        <token type="LiteralNumberOct"/>
+      </rule>
+      <rule pattern="0[bB][01][01_]*([ui](8|16|32|64))?\b">
+        <token type="LiteralNumberBin"/>
+      </rule>
+      <rule pattern="[0-9][0-9_]*(\.[0-9][0-9_]*([eE][+-]?[0-9][0-9_]*)?(f32|f64)?|[eE][+-]?[0-9][0-9_]*(f32|f64)?|f32|f64)\b">
+        <token type="LiteralNumberFloat"/>
+      </rule>
+      <rule pattern="[0-9][0-9_]*([ui](8|16|32|64))?\b">
+        <token type="LiteralNumberInteger"/>
+      </rule>
+      <rule pattern="[A-Z]\w*">
+        <token type="NameClass"/>
+      </rule>
+      <rule pattern="[a-z_]\w*(?=\s*\()">
+        <token type="NameFunction"/>
+      </rule>
+      <rule pattern="[A-Za-z_]\w*">
+        <token type="Name"/>
+      </rule>
+      <rule pattern="\.\.[.=]?|[-+*/%&amp;|^!~=&lt;&gt;?]+">
+        <token type="Operator"/>
+      </rule>
+      <rule pattern="[\]\[(){}.,:;]">
+        <token type="Punctuation"/>
+      </rule>
+    </state>
+    <state name="escape">
+      <rule pattern="\\([&#34;&#39;\\nrt0]|x[0-9a-fA-F]{2}|u\{\+?[0-9a-fA-F]+\})">
+        <token type="LiteralStringEscape"/>
+      </rule>
+    </state>
+    <state name="text">
+      <rule>
+        <include state="escape"/>
+      </rule>
+      <rule pattern="\$\$">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="\$\{">
+        <token type="LiteralStringInterpol"/>
+        <push state="interpolation"/>
+      </rule>
+      <rule pattern="\$[A-Za-z_]\w*">
+        <token type="LiteralStringInterpol"/>
+      </rule>
+    </state>
+    <state name="string">
+      <rule pattern="&#34;">
+        <token type="LiteralStringDouble"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="text"/>
+      </rule>
+      <rule pattern="[^&#34;\\$]+|[\\$]">
+        <token type="LiteralStringDouble"/>
+      </rule>
+    </state>
+    <state name="block_string">
+      <rule pattern="(?&lt;=\n)([ \t]*)(&#34;&#34;&#34;)">
+        <bygroups>
+          <token type="TextWhitespace"/>
+          <token type="LiteralStringDouble"/>
+        </bygroups>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="text"/>
+      </rule>
+      <rule pattern="[^\\$\n]+|[\\$\n]">
+        <token type="LiteralStringDouble"/>
+      </rule>
+    </state>
+    <state name="bytes">
+      <rule pattern="&#34;">
+        <token type="LiteralStringDouble"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="escape"/>
+      </rule>
+      <rule pattern="[^&#34;\\]+|\\">
+        <token type="LiteralStringDouble"/>
+      </rule>
+    </state>
+    <state name="interpolation">
+      <rule pattern="\}">
+        <token type="LiteralStringInterpol"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="Punctuation"/>
+        <push state="braces"/>
+      </rule>
+      <rule>
+        <include state="base"/>
+      </rule>
+    </state>
+    <state name="braces">
+      <rule pattern="\}">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="\{">
+        <token type="Punctuation"/>
+        <push/>
+      </rule>
+      <rule>
+        <include state="base"/>
+      </rule>
+    </state>
+  </rules>
+</lexer>
