@@ -1,0 +1,6 @@
+Date.after?(date1, date2)
+DateTime.after?(start, DateTime.utc_now())
+alias!(Foo)
+def raise!(reason), do: Mix.raise(reason)
+x = nil!=y
+Enum.all?(list, &(&1 in [?a, ?b]))
