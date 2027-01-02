@@ -257,22 +257,22 @@
           <token type="Punctuation"/>
         </bygroups>
       </rule>
-      <rule words="fn do end after else rescue catch" suffix="\b">
+      <rule words="fn do end after else rescue catch" suffix="\b(?![?!](?:[\s(),./\[\]{}|;#]|$))">
         <token type="Keyword"/>
       </rule>
-      <rule words="not and or when in" suffix="\b">
+      <rule words="not and or when in" suffix="\b(?![?!](?:[\s(),./\[\]{}|;#]|$))">
         <token type="OperatorWord"/>
       </rule>
-      <rule words="case cond for if unless try receive raise reraise quote unquote unquote_splicing throw super while with" suffix="\b">
+      <rule words="case cond for if unless try receive raise reraise quote unquote unquote_splicing throw super while with" suffix="\b(?![?!](?:[\s(),./\[\]{}|;#]|$))">
         <token type="Keyword"/>
       </rule>
-      <rule words="def defp defmodule defprotocol defmacro defmacrop defdelegate defexception defstruct defimpl defcallback defguard defguardp defoverridable" suffix="\b">
+      <rule words="def defp defmodule defprotocol defmacro defmacrop defdelegate defexception defstruct defimpl defcallback defguard defguardp defoverridable" suffix="\b(?![?!](?:[\s(),./\[\]{}|;#]|$))">
         <token type="KeywordDeclaration"/>
       </rule>
-      <rule words="import require use alias" suffix="\b">
+      <rule words="import require use alias" suffix="\b(?![?!](?:[\s(),./\[\]{}|;#]|$))">
         <token type="KeywordNamespace"/>
       </rule>
-      <rule words="nil true false" suffix="\b">
+      <rule words="nil true false" suffix="\b(?![?!](?:[\s(),./\[\]{}|;#]|$))">
         <token type="NameConstant"/>
       </rule>
       <rule words="_ __MODULE__ __DIR__ __ENV__ __CALLER__ __STACKTRACE__" suffix="\b">
