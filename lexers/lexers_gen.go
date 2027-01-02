@@ -1265,6 +1265,7 @@ var embeddedLexers = []struct {
 			"application/x-forth",
 		},
 		CaseInsensitive: true,
+		Priority:        0.1,
 	}},
 	{"embedded/fortran.xml", chroma.Config{
 		Name: "Fortran",

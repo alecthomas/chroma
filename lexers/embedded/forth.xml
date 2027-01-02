@@ -7,6 +7,7 @@
     <filename>*.fs</filename>
     <mime_type>application/x-forth</mime_type>
     <case_insensitive>true</case_insensitive>
+    <priority>0.1</priority> <!-- Lower priority than FSharp for *.fs -->
   </config>
   <rules>
     <state name="root">
