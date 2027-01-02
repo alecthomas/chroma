@@ -402,6 +402,22 @@
         <token type="Punctuation"/>
         <push state="generics-specification"/>
       </rule>
+      <rule pattern="(?:[_\p{L}][_\p{L}\p{N}]*|\x60[^\x60\r\n]+\x60)(?=[?.])">
+        <token type="NameClass"/>
+      </rule>
+      <rule pattern="([_\p{L}][_\p{L}\p{N}]*|\x60[^\x60\r\n]+\x60)(&lt;)">
+        <bygroups>
+          <token type="NameClass"/>
+          <token type="Punctuation"/>
+        </bygroups>
+        <push state="receiver-type-arguments"/>
+      </rule>
+      <rule pattern="[?.]">
+        <token type="Punctuation"/>
+      </rule>
+      <rule pattern="(?=\()">
+        <pop depth="1"/>
+      </rule>
       <rule pattern="\x60[^\x60]+?\x60">
         <token type="NameFunction"/>
         <pop depth="1"/>
@@ -412,6 +428,22 @@
       </rule>
       <rule pattern="\s+">
         <token type="Text"/>
+      </rule>
+    </state>
+    <state name="receiver-type-arguments">
+      <rule pattern="-&gt;">
+        <token type="Operator"/>
+      </rule>
+      <rule pattern="&lt;">
+        <token type="Punctuation"/>
+        <push/>
+      </rule>
+      <rule pattern="&gt;">
+        <token type="Punctuation"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <include state="root"/>
       </rule>
     </state>
     <state name="rawstring">
