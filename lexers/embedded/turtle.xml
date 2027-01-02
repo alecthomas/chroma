@@ -133,7 +133,7 @@
           <token type="NameTag"/>
         </bygroups>
       </rule>
-      <rule pattern="#[^\n]+">
+      <rule pattern="#[^\n]*">
         <token type="Comment"/>
       </rule>
       <rule words="true false" prefix="\b" suffix="\b">

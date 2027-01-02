@@ -41,7 +41,7 @@
       <rule pattern="#![^\n]*">
         <token type="LiteralStringDoc"/>
       </rule>
-      <rule pattern="#[^!\n][^\n]*">
+      <rule pattern="#[^\n]*">
         <token type="CommentSingle"/>
       </rule>
       <rule pattern="&#34;">

@@ -47,7 +47,7 @@
       </rule>
     </state>
     <state name="commentsandwhitespace">
-      <rule pattern="//[^\n\r]+">
+      <rule pattern="//[^\n\r]*">
         <token type="CommentSingle"/>
       </rule>
       <rule pattern="/\*[\s\S]*?\*/">

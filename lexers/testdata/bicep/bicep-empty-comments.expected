@@ -1,0 +1,16 @@
+[
+  {"type":"CommentSingle","value":"//"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"CommentSingle","value":"// Storage account"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"CommentSingle","value":"//"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"KeywordDeclaration","value":"param"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"NameVariable","value":"name"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"NameVariable","value":"string"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"CommentSingle","value":"//"},
+  {"type":"TextWhitespace","value":"\n"}
+]

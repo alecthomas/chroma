@@ -1,0 +1,23 @@
+[
+  {"type":"CommentMultiline","value":"/* See https://reasonml.github.io/docs/en/comments-and-documentation */"},
+  {"type":"Text","value":"\n"},
+  {"type":"CommentMultiline","value":"/** a / b, a * b /* nested / comment */ and/or **/"},
+  {"type":"Text","value":"\n"},
+  {"type":"Keyword","value":"let"},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"half"},
+  {"type":"Text","value":" "},
+  {"type":"OperatorWord","value":"="},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"x"},
+  {"type":"Text","value":" "},
+  {"type":"OperatorWord","value":"=\u003e"},
+  {"type":"Text","value":" "},
+  {"type":"Name","value":"x"},
+  {"type":"Text","value":" "},
+  {"type":"Operator","value":"/"},
+  {"type":"Text","value":" "},
+  {"type":"LiteralNumberInteger","value":"2"},
+  {"type":"OperatorWord","value":";"},
+  {"type":"Text","value":"\n"}
+]

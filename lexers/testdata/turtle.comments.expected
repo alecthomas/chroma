@@ -1,0 +1,18 @@
+[
+  {"type":"Comment","value":"#"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"Comment","value":"# People"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"Comment","value":"#"},
+  {"type":"TextWhitespace","value":"\n"},
+  {"type":"NameVariable","value":"\u003c#alice\u003e"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"KeywordType","value":"a"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"NameVariable","value":"\u003c#Person\u003e"},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Punctuation","value":"."},
+  {"type":"TextWhitespace","value":" "},
+  {"type":"Comment","value":"#"},
+  {"type":"TextWhitespace","value":"\n"}
+]

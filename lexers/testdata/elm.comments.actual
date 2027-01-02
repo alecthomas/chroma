@@ -1,0 +1,8 @@
+{-| Move a point to the right.
+
+    move { x = 1, y = 2 } == { x = 2, y = 2 }
+
+{- A nested comment: {a} - b -}
+-}
+move point =
+    { point | x = point.x + 1 }
