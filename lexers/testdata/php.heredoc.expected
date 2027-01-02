@@ -1,6 +1,5 @@
 [
-  {"type":"Operator","value":"\u003c?"},
-  {"type":"NameOther","value":"php"},
+  {"type":"CommentPreproc","value":"\u003c?php"},
   {"type":"Text","value":"\n"},
   {"type":"NameOther","value":"run"},
   {"type":"Punctuation","value":"("},
