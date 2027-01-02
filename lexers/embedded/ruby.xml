@@ -350,6 +350,31 @@
       <rule pattern="__(FILE|LINE)__\b">
         <token type="NameBuiltinPseudo"/>
       </rule>
+      <rule pattern="(?&lt;!\w)(?:(&lt;&lt;[-~])|(&lt;&lt;))(?:(&#39;)|([&#34;`]?))([_\p{L}]\w*\b)((?(3)&#39;|\4))([^\n]*?)(?&lt;!\w)(?:(&lt;&lt;[-~])|(&lt;&lt;))(?:(&#39;)|([&#34;`]?))([_\p{L}]\w*\b)((?(10)&#39;|\11))([^\n]*\n)(?(3)(.*?^(?(1)[ \t]*))|(.*?^(?(1)[ \t]*)))(\5)(\n)(?(10)(.*?^(?(8)[ \t]*))|(.*?^(?(8)[ \t]*)))(\12)$">
+        <bygroups>
+          <token type="Operator"/>
+          <token type="Operator"/>
+          <token type="LiteralStringHeredoc"/>
+          <token type="LiteralStringHeredoc"/>
+          <token type="LiteralStringDelimiter"/>
+          <token type="LiteralStringHeredoc"/>
+          <usingself state="root"/>
+          <token type="Operator"/>
+          <token type="Operator"/>
+          <token type="LiteralStringHeredoc"/>
+          <token type="LiteralStringHeredoc"/>
+          <token type="LiteralStringDelimiter"/>
+          <token type="LiteralStringHeredoc"/>
+          <usingself state="root"/>
+          <token type="LiteralStringHeredoc"/>
+          <usingself state="heredoc"/>
+          <token type="LiteralStringDelimiter"/>
+          <token type="Text"/>
+          <token type="LiteralStringHeredoc"/>
+          <usingself state="heredoc"/>
+          <token type="LiteralStringDelimiter"/>
+        </bygroups>
+      </rule>
       <rule pattern="(?&lt;!\w)(&lt;&lt;[-~])(&#39;)([_\p{L}]\w*\b)(\2)([^\n]*\n)(.*?^[ \t]*)(\3)$">
         <bygroups>
           <token type="Operator"/>

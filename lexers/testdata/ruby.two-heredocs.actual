@@ -1,0 +1,13 @@
+assert_equal(<<~EXPECTED, <<~'ACTUAL', "message")
+  one #{name}
+EXPECTED
+  two #{not_interpolated}
+ACTUAL
+values = [<<A, <<-"B"].map(&:strip)
+  A
+it's #{first}
+A
+  #{second}
+  B
+list <<a, <<b
+done = true
