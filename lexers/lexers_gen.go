@@ -3887,6 +3887,15 @@ var embeddedLexers = []struct {
 		},
 		CaseInsensitive: true,
 	}},
+	{"embedded/stan.xml", chroma.Config{
+		Name: "Stan",
+		Aliases: []string{
+			"stan",
+		},
+		Filenames: []string{
+			"*.stan",
+		},
+	}},
 	{"embedded/standard_ml.xml", chroma.Config{
 		Name: "Standard ML",
 		Aliases: []string{
