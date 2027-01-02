@@ -1,0 +1,29 @@
+# One line strings, regular expressions, durations and raw bytes
+POST https://example.org/api/upload
+[Options]
+delay: 1500ms
+retry-interval: 2s
+max-time: 1h
+[MultipartFormData]
+avatar: file,images/my\ cat.jpg; image/jpeg
+report: file,{{dir}}/data.txt;
+HTTP 200
+[Captures]
+name: jsonpath "$.message" regex /Hello (.*)!/
+[Asserts]
+jsonpath "$.date" matches /^\d{4}-\d{2}-\d{2}$/
+header "Location" matches /^http:\/\/.*#top$/
+jsonpath "$.id" replaceRegex /\d/ "x" == `xxx "{{suffix}}" \``
+jsonpath "$.list" isList
+jsonpath "$.item" isObject
+jsonpath "$.price" == 1.5e-3
+jsonpath "$.start" toDate "%Y" dateFormat "%d" == "01"
+bytes charsetDecode "gb2312" utf8Encode toHex == "e4bda0"
+bytes startsWith hex,efbbbf;
+body == file,expected.bin;
+bytes == base64,SGVsbG8g
+V29ybGQh;
+
+POST https://example.org/api/echo
+`{"name": "{{user}}"}`
+HTTP 200
