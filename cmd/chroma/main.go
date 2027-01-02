@@ -104,7 +104,8 @@ func prepareLenient(r io.Reader, filename string) (string, chroma.Lexer, error) 
 }
 
 // prepareSpecific prepares contents and lexer for input, exiting if there is no specific lexer available for it.
-// Input is consumed only up to peekSize for lexer selection. With fullSize -1, consume r until EOF.
+// Input is consumed only up to peekSize for lexer selection. If fullSize is -1 or smaller than the peeked input
+// (pipes and /proc files report a size of 0), consume r until EOF.
 func prepareSpecific(ctx *kong.Context, r io.Reader, filename string, peekSize, fullSize int) (string, chroma.Lexer) {
 	data := make([]byte, peekSize)
 	n, err := io.ReadFull(r, data)
@@ -124,7 +125,7 @@ func prepareSpecific(ctx *kong.Context, r io.Reader, filename string, peekSize, 
 		return string(data[:n]), lexer
 	}
 	var ndata []byte
-	if fullSize == -1 {
+	if fullSize < n {
 		rest, err := io.ReadAll(r)
 		ctx.FatalIfErrorf(err)
 		ndata = make([]byte, n+len(rest))

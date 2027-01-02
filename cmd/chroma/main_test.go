@@ -4,7 +4,10 @@ import (
 	"iter"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
+
+	"github.com/alecthomas/kong"
 
 	"github.com/alecthomas/chroma/v3"
 )
@@ -71,5 +74,25 @@ func TestSelexerKeepsBuiltinXMLSelection(t *testing.T) {
 				t.Fatalf("expected built-in XML lexer for %q, got %v", name, lexer)
 			}
 		})
+	}
+}
+
+func TestPrepareSpecificReadsPastUnderstatedSize(t *testing.T) {
+	selector := cli.Lexer
+	t.Cleanup(func() { cli.Lexer = selector })
+	cli.Lexer = "autodetect"
+	ctx, err := kong.Must(&struct{}{}).Parse(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	input := "package main\n\n" + strings.Repeat("var x = 1\n", 200)
+	for _, size := range []int{-1, 0} {
+		contents, lexer := prepareSpecific(ctx, strings.NewReader(input), "main.go", 1024, size)
+		if lexer == nil || lexer.Config().Name != "Go" {
+			t.Fatalf("fullSize %d: expected Go lexer, got %v", size, lexer)
+		}
+		if contents != input {
+			t.Fatalf("fullSize %d: expected %d bytes, got %d", size, len(input), len(contents))
+		}
 	}
 }
